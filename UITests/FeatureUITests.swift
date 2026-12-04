@@ -271,7 +271,7 @@ final class FeatureUITests: XCTestCase {
         app.launchArguments = ["--screenshot-seed", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
         XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 30))
-        XCTAssertTrue(app.staticTexts["Vom Sofa zum 5K"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Einsteiger bis 5K"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["9-week program to run 5K. Start here — no fitness required."].exists)
     }
 }
