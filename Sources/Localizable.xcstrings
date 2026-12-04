@@ -16011,49 +16011,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I just finished %@ with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/c2k/"
+            "value": "I just finished %@ with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/starting-line/"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich habe gerade %@ mit Starting Line geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/c2k/"
+            "value": "Ich habe gerade %@ mit Starting Line geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/starting-line/"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acabo de terminar %@ con Starting Line, un entrenador de carrera gratuito y de código abierto, sin anuncios ni rastreo: https://hackerapps.com/apps/c2k/"
+            "value": "Acabo de terminar %@ con Starting Line, un entrenador de carrera gratuito y de código abierto, sin anuncios ni rastreo: https://hackerapps.com/apps/starting-line/"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je viens de terminer %@ avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/c2k/"
+            "value": "Je viens de terminer %@ avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/starting-line/"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acabo de rematar %@ con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/c2k/"
+            "value": "Acabo de rematar %@ con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/starting-line/"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acabei de concluir %@ com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/"
+            "value": "Acabei de concluir %@ com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/starting-line/"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Я только что завершил(а) программу «%@» в Starting Line — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/c2k/"
+            "value": "Я только что завершил(а) программу «%@» в Starting Line — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/starting-line/"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starting Line ile %@ programını bitirdim. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/"
+            "value": "Starting Line ile %@ programını bitirdim. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/starting-line/"
           }
         }
       }

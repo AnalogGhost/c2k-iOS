@@ -41,6 +41,6 @@ enum CelebrationTrigger {
 }
 
 enum ShareLinks {
-    static let website = URL(string: "https://hackerapps.com/apps/c2k/")!
+    static let website = URL(string: "https://hackerapps.com/apps/starting-line/")!
     static let writeReview = URL(string: "https://apps.apple.com/app/id6796435384?action=write-review")!
 }

@@ -30,7 +30,7 @@ struct ShareCardCanvas: View {
                     Text(subtitle).font(.system(size: 17, weight: .semibold)).opacity(0.9)
                 }
                 statsRow
-                Text(verbatim: "hackerapps.com/apps/c2k").font(.system(size: 12, weight: .medium)).opacity(0.75)
+                Text(verbatim: "hackerapps.com/apps/starting-line").font(.system(size: 12, weight: .medium)).opacity(0.75)
             }
             .foregroundStyle(.white)
             .shadow(color: .black.opacity(background == .sticker ? 0.7 : 0.35), radius: 4)
