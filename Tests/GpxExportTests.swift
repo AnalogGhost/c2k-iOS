@@ -51,7 +51,7 @@ final class GpxExportTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: firstURL.path))
         let contents = try String(contentsOf: secondURL, encoding: .utf8)
         XCTAssertTrue(contents.hasPrefix("<?xml"))
-        XCTAssertTrue(contents.contains("<name>C2K W3D2</name>"))
+        XCTAssertTrue(contents.contains("<name>Starting Line W3D2</name>"))
         XCTAssertTrue(contents.hasSuffix("</gpx>"))
     }
 }

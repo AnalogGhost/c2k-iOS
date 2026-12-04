@@ -19,8 +19,8 @@ final class ScreenshotTests: XCTestCase {
 
     func testScreenshots() {
         app.launch()
-        // "C2K" is the same in every language (it's the brand, not a localized key).
-        XCTAssertTrue(app.navigationBars["C2K"].waitForExistence(timeout: 30))
+        // "Starting Line" is the same in every language (it's the brand, not a localized key).
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 30))
         XCTAssertTrue(marker("home-streak").waitForExistence(timeout: 5),
                       "Seeded history is missing — ScreenshotSeed did not populate the store")
         snapshot("01_home")
@@ -76,7 +76,7 @@ final class ScreenshotTests: XCTestCase {
     func testProgressionSuggestionScreenshot() {
         app.launchArguments += ["--seed-early-stops"]
         app.launch()
-        XCTAssertTrue(app.navigationBars["C2K"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 30))
         XCTAssertTrue(marker("progression-suggestion").waitForExistence(timeout: 10),
                       "The step-back card is missing — --seed-early-stops did not seed two early stops")
         snapshot("08_progression")
@@ -102,6 +102,6 @@ final class ScreenshotTests: XCTestCase {
     /// Taps the leading (back) button of whatever nav bar is showing and waits for Home.
     private func goBack() {
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.navigationBars["C2K"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 10))
     }
 }

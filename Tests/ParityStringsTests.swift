@@ -56,7 +56,7 @@ final class ParityStringsTests: XCTestCase {
     // (or a language that drops one) shows up here rather than as English text on a German screen.
     // Units, symbols and brand names that read the same everywhere are allowed to stay English.
     func testEveryStringIsTranslatedInEveryLanguage() {
-        let sameEverywhere: Set<String> = ["C2K", "GitHub", "kg", "lb", "st", "m", "s", "min", "km", "kcal"]
+        let sameEverywhere: Set<String> = ["Starting Line", "GitHub", "kg", "lb", "st", "m", "s", "min", "km", "kcal"]
         var tables: [String: Set<String>] = [:]
         for language in Self.languages where language != "en" {
             guard let bundle = bundle(language) else { continue }
@@ -115,8 +115,8 @@ final class ParityStringsTests: XCTestCase {
         for language in Self.languages {
             for key in ["celebration_title", "celebration_share_text"] {
                 guard let format = string(key, language) else { XCTFail("\(key) missing in \(language)"); continue }
-                let text = String(format: format, "Couch to 5K")
-                XCTAssertTrue(text.contains("Couch to 5K"), "\(key)/\(language): \(text)")
+                let text = String(format: format, "Beginner to 5K")
+                XCTAssertTrue(text.contains("Beginner to 5K"), "\(key)/\(language): \(text)")
                 XCTAssertFalse(text.contains("%"), "\(key)/\(language): \(text)")
             }
             XCTAssertTrue(string("celebration_share_text", language)?.hasSuffix(ShareLinks.website.absoluteString) ?? false,

@@ -1,2 +1,2 @@
-• Novo: compartilhe qualquer treino como imagem com tempo, distância, ritmo e percurso. Escolha sua foto, uma cor, uma das 13 fotos incluídas ou uma figurinha transparente.
-• Ao concluir um programa, agora você vê os totais do programa inteiro e uma sugestão do que correr depois.
+• O C2K agora se chama Starting Line. Mesmo app, mesmos treinos: seu histórico e seu progresso continuam iguais.
+• Os programas têm novos nomes: Iniciação aos 5 km, De iniciante aos 5 km, De iniciante aos 10 km.

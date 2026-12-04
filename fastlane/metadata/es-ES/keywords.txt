@@ -1,1 +1,1 @@
-running,trotar,caminar,intervalos,temporizador,cinta,sin conexión,privacidad,entrenamiento,voz,gps
+principiante,correr,trotar,caminar,intervalos,entrenador,fitness,sin conexión,sin anuncios,gps,plan

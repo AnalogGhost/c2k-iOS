@@ -7,7 +7,7 @@ final class TranslationIntegrityTests: XCTestCase {
     private static let languages = ["de", "es", "fr", "gl", "pt-BR", "ru", "tr"]
 
     // Units and names that read the same in some languages, so those leave them untranslated.
-    private static let languageNeutral: Set<String> = ["C2K", "GitHub", "kg", "lb", "st", "m", "s", "min", "km", "kcal"]
+    private static let languageNeutral: Set<String> = ["Starting Line", "GitHub", "kg", "lb", "st", "m", "s", "min", "km", "kcal"]
 
     // The plural categories each language needs (CLDR, integers only).
     private static func pluralForms(_ language: String) -> Set<String> {

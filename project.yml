@@ -17,8 +17,8 @@ targets:
     info:
       path: Sources/App/Info.plist
       properties:
-        CFBundleName: C2K
-        CFBundleDisplayName: C2K
+        CFBundleName: Starting Line
+        CFBundleDisplayName: Starting Line
         # actool nests CFBundleIconName under CFBundlePrimaryIcon but doesn't emit
         # the top-level key App Store Connect's binary check (90713) requires.
         CFBundleIconName: AppIcon
@@ -35,7 +35,7 @@ targets:
           - audio
           - location
         NSLocationWhenInUseUsageDescription: >
-          C2K can track your distance and pace using GPS.
+          Starting Line can track your distance and pace using GPS.
           This is optional — the workout timer works without it.
         ITSAppUsesNonExemptEncryption: false
     settings:

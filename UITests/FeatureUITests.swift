@@ -16,7 +16,7 @@ final class FeatureUITests: XCTestCase {
     private func launch(_ extra: [String] = []) {
         app.launchArguments += extra
         app.launch()
-        XCTAssertTrue(app.navigationBars["C2K"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 30))
     }
 
     private func element(_ id: String) -> XCUIElement {
@@ -67,7 +67,7 @@ final class FeatureUITests: XCTestCase {
         let rate = element("settings-rate")
         scrollTo(rate, maxSwipes: 12)
         XCTAssertTrue(rate.isHittable)
-        XCTAssertTrue(rate.label.contains("Rate C2K"))
+        XCTAssertTrue(rate.label.contains("Rate Starting Line"))
     }
 
     func testChoosingTonesSwapsTheVoiceControlsForTestTones() {
@@ -205,7 +205,7 @@ final class FeatureUITests: XCTestCase {
 
     func testFinishingTheLastWorkoutCelebratesTheProgram() {
         finishWorkout(week: 9, day: 3)
-        XCTAssertEqual(element("workout-complete-title").label, "You finished Couch to 5K!")
+        XCTAssertEqual(element("workout-complete-title").label, "You finished Beginner to 5K!")
         // The seeded eight workouts plus this one.
         XCTAssertTrue(element("celebration-totals").label.contains("9, workouts"), element("celebration-totals").label)
         let shot = XCTAttachment(screenshot: app.screenshot())
@@ -260,7 +260,7 @@ final class FeatureUITests: XCTestCase {
     func testGuideHeadingsAreTranslated() {
         app.launchArguments = ["--screenshot-seed", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
-        XCTAssertTrue(app.navigationBars["C2K"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 30))
         open("nav-guide", screen: "screen-guide")
         XCTAssertTrue(app.staticTexts["BEVOR DU STARTEST"].exists || app.staticTexts["Bevor du startest"].exists,
                       "the Guide's first heading should be in German")
@@ -270,7 +270,7 @@ final class FeatureUITests: XCTestCase {
     func testProgramNamesAreTranslated() {
         app.launchArguments = ["--screenshot-seed", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
-        XCTAssertTrue(app.navigationBars["C2K"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.staticTexts["Vom Sofa zum 5K"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["9-week program to run 5K. Start here — no fitness required."].exists)
     }

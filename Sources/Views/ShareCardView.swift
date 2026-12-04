@@ -16,7 +16,7 @@ struct ShareCardCanvas: View {
         ZStack(alignment: .bottomLeading) {
             backdrop
             VStack(alignment: .leading, spacing: 16) {
-                Text(verbatim: "C2K").font(.system(size: 24, weight: .heavy, design: .rounded))
+                Text(verbatim: "Starting Line").font(.system(size: 24, weight: .heavy, design: .rounded))
                 Spacer(minLength: 0)
                 if route.count > 1 {
                     RouteOutlineShape(points: route)
@@ -120,7 +120,7 @@ struct ShareCardImage: Transferable {
 
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .png) { $0.image.pngData() ?? Data() }
-            .suggestedFileName("C2K.png")
+            .suggestedFileName("Starting Line.png")
     }
 }
 

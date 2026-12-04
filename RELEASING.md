@@ -1,4 +1,4 @@
-# Releasing C2K for iOS
+# Releasing Starting Line for iOS
 
 The release pipeline is [fastlane](https://fastlane.tools). It is **local-first**:
 releases are cut from a Mac with the App Store Connect API key on disk, and no

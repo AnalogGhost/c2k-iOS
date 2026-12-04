@@ -1,1 +1,1 @@
-joggen,laufen,gehen,intervall,timer,laufband,offline,datenschutz,training,programm,sprache,gps
+einsteiger,laufen,joggen,gehen,intervall,coach,trainer,fitness,offline,werbefrei,gps,trainingsplan

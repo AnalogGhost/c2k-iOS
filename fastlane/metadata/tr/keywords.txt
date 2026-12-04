@@ -1,1 +1,1 @@
-yürüyüş,aralık,zamanlayıcı,koşu bandı,çevrimdışı,gizlilik,antrenman,program,kardiyo,gps
+başlangıç,koşu,yürüyüş,aralık,koç,antrenör,fitness,çevrimdışı,reklamsız,gps,plan

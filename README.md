@@ -1,4 +1,6 @@
-# C2K — Couch to 5K
+# Starting Line — 5K & 10K Runs
+
+Starting Line was previously called C2K.
 
 A free, open-source running trainer for iOS 17+. No account, no subscription, no ads.
 
@@ -6,10 +8,10 @@ A free, open-source running trainer for iOS 17+. No account, no subscription, no
 
 | Program | Weeks | For |
 |---------|-------|-----|
-| Pre-C25K | 3 | Absolute beginners who find C25K Week 1 too hard |
-| Couch to 5K | 9 | Complete beginners |
-| Couch to 10K | 14 | Continues from C25K |
-| Bridge to 10K | 6 | C25K graduates not ready to jump to C210K |
+| 5K Starter | 3 | Absolute beginners who find Beginner to 5K Week 1 too hard |
+| Beginner to 5K | 9 | Complete beginners |
+| Beginner to 10K | 14 | Continues from Beginner to 5K |
+| Bridge to 10K | 6 | Beginner to 5K graduates not ready to jump to Beginner to 10K |
 | One Hour Runner | 13 | Running 30 → 60 minutes continuously |
 | 5K Improver | 8 | Runners who can already complete 5K |
 
@@ -44,7 +46,7 @@ App Store builds, store copy, and screenshots are automated with
 
 ## Support
 
-C2K is free, with no ads or tracking. If it's useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/AnalogGhost).
+Starting Line is free, with no ads or tracking. If it's useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/AnalogGhost).
 
 ## License
 

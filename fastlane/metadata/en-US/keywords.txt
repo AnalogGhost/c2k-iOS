@@ -1,1 +1,1 @@
-jogging,run,walk,interval,timer,treadmill,offline,privacy,training,program,voice,cardio,gps,fitness
+beginner,running,jogging,run walk,interval,coach,trainer,fitness,offline,no ads,gps tracker,plan

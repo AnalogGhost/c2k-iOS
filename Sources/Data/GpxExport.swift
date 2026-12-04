@@ -8,9 +8,9 @@ enum GpxExport {
     static func gpx(session: WorkoutSession, points: [RoutePoint]) -> String {
         var lines = [
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
-            "<gpx version=\"1.1\" creator=\"C2K\" xmlns=\"http://www.topografix.com/GPX/1/1\">",
+            "<gpx version=\"1.1\" creator=\"Starting Line\" xmlns=\"http://www.topografix.com/GPX/1/1\">",
             "  <trk>",
-            "    <name>C2K W\(session.week)D\(session.day)</name>",
+            "    <name>Starting Line W\(session.week)D\(session.day)</name>",
             "    <trkseg>",
         ]
         for point in points {

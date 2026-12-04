@@ -6,7 +6,7 @@ import SwiftUI
 final class ShareCardTests: XCTestCase {
 
     private func stats(duration: Int, distance: Double) -> ShareCardStats {
-        ShareCardStats(programName: "Couch to 5K", week: 3, day: 2, finishedProgram: false,
+        ShareCardStats(programName: "Beginner to 5K", week: 3, day: 2, finishedProgram: false,
                        durationSeconds: duration, distanceMeters: distance, date: .now)
     }
 

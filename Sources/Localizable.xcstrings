@@ -522,7 +522,7 @@
         }
       }
     },
-    "C2K": {
+    "Starting Line": {
       "extractionState": "manual",
       "comment": "App/home title — unchanged across all locales in Android too",
       "localizations": {}
@@ -1211,49 +1211,49 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K beginnt mit 30-Sekunden-Läufen und führt zurück zu Couch to 5K."
+            "value": "5K-Einstieg beginnt mit 30-Sekunden-Läufen und führt zurück zu „Einsteiger bis 5K“."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K starts with 30-second runs and leads back into Couch to 5K."
+            "value": "5K Starter starts with 30-second runs and leads back into Beginner to 5K."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K empieza con carreras de 30 segundos y te lleva de vuelta a Couch to 5K."
+            "value": "Iniciación al 5K empieza con carreras de 30 segundos y te lleva de vuelta a «De principiante a 5K»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K commence par des courses de 30 secondes et vous ramène vers Couch to 5K."
+            "value": "Initiation 5 km commence par des courses de 30 secondes et vous ramène vers « Débutant jusqu'au 5 km »."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K comeza con carreiras de 30 segundos e lévate de volta a Couch to 5K."
+            "value": "Iniciación ao 5K comeza con carreiras de 30 segundos e lévate de volta a «De principiante ao 5K»."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Pre-C25K começa com corridas de 30 segundos e leva você de volta ao Couch to 5K."
+            "value": "A Iniciação aos 5 km começa com corridas de 30 segundos e leva você de volta ao “De iniciante aos 5 km”."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K начинается с 30-секундных пробежек и возвращает вас к Couch to 5K."
+            "value": "«Подготовка к 5 км» начинается с 30-секундных пробежек и возвращает вас к программе «Бег на 5 км»."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K 30 saniyelik koşularla başlar ve sizi yeniden Couch to 5K'ya hazırlar."
+            "value": "5K Ön Hazırlık 30 saniyelik koşularla başlar ve sizi yeniden Yeni Başlayanlara 5K programına hazırlar."
           }
         }
       }
@@ -1317,49 +1317,49 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K ausprobieren"
+            "value": "5K-Einstieg ausprobieren"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try Pre-C25K"
+            "value": "Try 5K Starter"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Probar Pre-C25K"
+            "value": "Probar Iniciación al 5K"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essayer Pre-C25K"
+            "value": "Essayer Initiation 5 km"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Probar Pre-C25K"
+            "value": "Probar Iniciación ao 5K"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Experimentar Pre-C25K"
+            "value": "Experimentar Iniciação aos 5 km"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Попробовать Pre-C25K"
+            "value": "Попробовать «Подготовку к 5 км»"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K'yı dene"
+            "value": "5K Ön Hazırlık programını dene"
           }
         }
       }
@@ -5707,37 +5707,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For most people, yes — C25K is specifically designed for people starting from zero. If you have a heart condition, joint problems, or haven't been active for a long time and are over 40, a brief check with your doctor first is sensible but not always necessary.\n\nThe programme starts very gently precisely because it's aimed at complete beginners."
+            "value": "For most people, yes — Beginner to 5K is specifically designed for people starting from zero. If you have a heart condition, joint problems, or haven't been active for a long time and are over 40, a brief check with your doctor first is sensible but not always necessary.\n\nThe programme starts very gently precisely because it's aimed at complete beginners."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für die meisten Menschen ja – C25K wurde speziell für Einsteiger bei null entwickelt. Wenn du eine Herzerkrankung, Gelenkprobleme hast oder seit Langem inaktiv und über 40 bist, ist eine kurze Rücksprache mit deinem Arzt sinnvoll, aber nicht immer notwendig.\n\nDas Programm beginnt sehr behutsam, gerade weil es sich an komplette Anfänger richtet."
+            "value": "Für die meisten Menschen ja – dieses Programm wurde speziell für Einsteiger bei null entwickelt. Wenn du eine Herzerkrankung, Gelenkprobleme hast oder seit Langem inaktiv und über 40 bist, ist eine kurze Rücksprache mit deinem Arzt sinnvoll, aber nicht immer notwendig.\n\nDas Programm beginnt sehr behutsam, gerade weil es sich an komplette Anfänger richtet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para la mayoría de las personas, si — C25K se ha diseñado específicamente para personas que parten de cero. Si tienes problemas cardíacos, problemas en las articulaciones, o si tienes más de 40 años y llevas muchos años sin realizar ninguna actividad, te aconsejamos que lo consultes con tu médico de familia pero no siempre es necesario.\n\nEl programa comienza de un modo muy suave precisamente para ser asumible por principiantes."
+            "value": "Para la mayoría de las personas, sí — este programa se ha diseñado específicamente para personas que parten de cero. Si tienes problemas cardíacos, problemas en las articulaciones, o si tienes más de 40 años y llevas muchos años sin realizar ninguna actividad, te aconsejamos que lo consultes con tu médico de familia pero no siempre es necesario.\n\nEl programa comienza de un modo muy suave precisamente para ser asumible por principiantes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour la plupart des gens, oui — C25K est spécifiquement conçu pour les personnes qui partent de zéro. Si vous avez un problème cardiaque, des problèmes articulaires, ou si vous n'avez pas été actif depuis longtemps et avez plus de 40 ans, une brève consultation médicale au préalable est sage, sans être toujours nécessaire.\n\nLe programme commence très en douceur, précisément parce qu'il s'adresse à des débutants complets."
+            "value": "Pour la plupart des gens, oui — ce programme est spécifiquement conçu pour les personnes qui partent de zéro. Si vous avez un problème cardiaque, des problèmes articulaires, ou si vous n'avez pas été actif depuis longtemps et avez plus de 40 ans, une brève consultation médicale au préalable est sage, sans être toujours nécessaire.\n\nLe programme commence très en douceur, précisément parce qu'il s'adresse à des débutants complets."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para a maioría das persoas, si — C25K creouse de xeito específico para persoas que comezan desde cero. Se tes diagnosticado un problema cardíaco, problemas nas articulacións, ou tes máis de 40 anos e nunca fixeches ningunha actividade, unha consulta básica co médico de familia é aconsellable aínda que non requerida.\n\nO programa comeza de xeito moi suave preciamente porque está orientado a persoas sen experiencia."
+            "value": "Para a maioría das persoas, si — este programa creouse de xeito específico para persoas que comezan desde cero. Se tes diagnosticado un problema cardíaco, problemas nas articulacións, ou tes máis de 40 anos e nunca fixeches ningunha actividade, unha consulta básica co médico de familia é aconsellable aínda que non requerida.\n\nO programa comeza de xeito moi suave preciamente porque está orientado a persoas sen experiencia."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para a maioria das pessoas, sim — o C25K foi projetado especificamente para quem está começando do zero. Se você tem algum problema cardíaco, problemas nas articulações, ou não é ativo há muito tempo e tem mais de 40 anos, uma consulta médica rápida antes é sensata, mas nem sempre necessária.\n\nO programa começa de forma bem suave justamente porque é voltado para iniciantes completos."
+            "value": "Para a maioria das pessoas, sim — este programa foi projetado especificamente para quem está começando do zero. Se você tem algum problema cardíaco, problemas nas articulações, ou não é ativo há muito tempo e tem mais de 40 anos, uma consulta médica rápida antes é sensata, mas nem sempre necessária.\n\nO programa começa de forma bem suave justamente porque é voltado para iniciantes completos."
           }
         },
         "ru": {
@@ -5749,7 +5749,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çoğu insan için evet — C25K özellikle sıfırdan başlayanlar için tasarlanmıştır. Bir kalp rahatsızlığınız veya eklem probleminiz varsa ya da uzun süredir hareketsizseniz ve 40 yaşın üzerindeyseniz, önce doktorunuza danışmanız mantıklıdır ancak her zaman şart değildir.\n\nProgram, tam olarak yeni başlayanlara yönelik olduğu için çok hafif başlar."
+            "value": "Çoğu insan için evet — bu program özellikle sıfırdan başlayanlar için tasarlanmıştır. Bir kalp rahatsızlığınız veya eklem probleminiz varsa ya da uzun süredir hareketsizseniz ve 40 yaşın üzerindeyseniz, önce doktorunuza danışmanız mantıklıdır ancak her zaman şart değildir.\n\nProgram, tam olarak yeni başlayanlara yönelik olduğu için çok hafif başlar."
           }
         }
       }
@@ -6449,49 +6449,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fitness gains happen during rest, not during the run itself. Training creates small stresses in your muscles and connective tissue; the rest days are when your body repairs those stresses and comes back slightly stronger.\n\nThe C25K schedule has 3 sessions per week for this reason. Running every day as a beginner significantly increases the risk of overuse injuries — stress fractures, shin splints, and tendon problems that can sideline you for weeks."
+            "value": "Fitness gains happen during rest, not during the run itself. Training creates small stresses in your muscles and connective tissue; the rest days are when your body repairs those stresses and comes back slightly stronger.\n\nThe Beginner to 5K schedule has 3 sessions per week for this reason. Running every day as a beginner significantly increases the risk of overuse injuries — stress fractures, shin splints, and tendon problems that can sideline you for weeks."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fitnessfortschritte entstehen während der Erholung, nicht während des Laufens selbst. Training setzt kleine Reize in deinen Muskeln und im Bindegewebe; an den Ruhetagen repariert dein Körper diese Reize und wird dabei etwas stärker.\n\nAus diesem Grund umfasst der C25K-Plan 3 Einheiten pro Woche. Tägliches Laufen als Anfänger erhöht das Risiko von Überlastungsschäden deutlich – Ermüdungsbrüche, Schienbeinkantensyndrom und Sehnenprobleme, die dich wochenlang ausbremsen können."
+            "value": "Fitnessfortschritte entstehen während der Erholung, nicht während des Laufens selbst. Training setzt kleine Reize in deinen Muskeln und im Bindegewebe; an den Ruhetagen repariert dein Körper diese Reize und wird dabei etwas stärker.\n\nAus diesem Grund umfasst der Plan 3 Einheiten pro Woche. Tägliches Laufen als Anfänger erhöht das Risiko von Überlastungsschäden deutlich – Ermüdungsbrüche, Schienbeinkantensyndrom und Sehnenprobleme, die dich wochenlang ausbremsen können."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La forma se obtiene durante el descanso, no durante el entrenamiento en si mismo. El entrenamiento crea un pequeño estrés en tus músculos y tejido conectivo; los días de descanso los utiliza tu cuerpo para superar esos estresores y hacerse más fuerte.\n\nPor esta razón el programa C25K consta de 3 sesiones por semana. Correr a diario en las personas principiantes aumenta significativamente el riesgo de lesión por sobreuso  — fracturas de estrés, roturas musculares, problemas en los tendones pueden pararte durante semanas."
+            "value": "La forma se obtiene durante el descanso, no durante el entrenamiento en si mismo. El entrenamiento crea un pequeño estrés en tus músculos y tejido conectivo; los días de descanso los utiliza tu cuerpo para superar esos estresores y hacerse más fuerte.\n\nPor esta razón el programa consta de 3 sesiones por semana. Correr a diario en las personas principiantes aumenta significativamente el riesgo de lesión por sobreuso  — fracturas de estrés, roturas musculares, problemas en los tendones pueden pararte durante semanas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les progrès en forme physique se produisent pendant le repos, pas pendant la course elle-même. L'entraînement crée de petites contraintes dans vos muscles et tissus conjonctifs ; les jours de repos sont le moment où votre corps répare ces contraintes et en ressort un peu plus fort.\n\nC'est pour cette raison que le programme C25K compte 3 séances par semaine. Courir tous les jours en tant que débutant augmente considérablement le risque de blessures de surmenage — fractures de fatigue, périostites tibiales et problèmes de tendons, qui peuvent vous immobiliser pendant des semaines."
+            "value": "Les progrès en forme physique se produisent pendant le repos, pas pendant la course elle-même. L'entraînement crée de petites contraintes dans vos muscles et tissus conjonctifs ; les jours de repos sont le moment où votre corps répare ces contraintes et en ressort un peu plus fort.\n\nC'est pour cette raison que le programme compte 3 séances par semaine. Courir tous les jours en tant que débutant augmente considérablement le risque de blessures de surmenage — fractures de fatigue, périostites tibiales et problèmes de tendons, qui peuvent vous immobiliser pendant des semaines."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "O beneficio obténse durante o descanso, non durante o adestramento en si mesmo. Adestrando creas un pequeno estrés nos teus músculos e tecidos conectivos; nos días de descanso é cando o teu corpo repara ese dano e se fai máis forte.\n\nO prorama C25K inclúe 3 sesións por semana por esta razón. Correr a diario como persoa principiante aumenta significativamente o risco de lesión — fracturas de estrés, dor nas canelas, problemas nos tendóns poden deterte durante semanas."
+            "value": "O beneficio obténse durante o descanso, non durante o adestramento en si mesmo. Adestrando creas un pequeno estrés nos teus músculos e tecidos conectivos; nos días de descanso é cando o teu corpo repara ese dano e se fai máis forte.\n\nO programa inclúe 3 sesións por semana por esta razón. Correr a diario como persoa principiante aumenta significativamente o risco de lesión — fracturas de estrés, dor nas canelas, problemas nos tendóns poden deterte durante semanas."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os ganhos de condicionamento acontecem durante o descanso, não durante a corrida em si. O treino cria pequenos estresses nos seus músculos e tecidos conjuntivos; os dias de descanso são quando seu corpo repara esses estresses e volta um pouco mais forte.\n\nÉ por isso que o cronograma do C25K tem 3 sessões por semana. Correr todos os dias como iniciante aumenta significativamente o risco de lesões por excesso de uso — fraturas por estresse, canelite e problemas nos tendões que podem te tirar de ação por semanas."
+            "value": "Os ganhos de condicionamento acontecem durante o descanso, não durante a corrida em si. O treino cria pequenos estresses nos seus músculos e tecidos conjuntivos; os dias de descanso são quando seu corpo repara esses estresses e volta um pouco mais forte.\n\nÉ por isso que o cronograma do programa tem 3 sessões por semana. Correr todos os dias como iniciante aumenta significativamente o risco de lesões por excesso de uso — fraturas por estresse, canelite e problemas nos tendões que podem te tirar de ação por semanas."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Польза от упражнений наступает во время отдыха, не во время бега. Тренировки создают небольшие повреждения в ваших мышцах и соединительных тканях; дни отдыха нужны для того, чтобы в это время ваше тело устранило эти повреждения и вернулось в строй более сильным.\n\nРасписание программы C25K включает в себя 3 сессии в неделю именно по этой причине. Бег каждый день, когда вы новичок, значительно увеличивает риск травм, связанных с перенагрузкой — стрессовые переломы, боли в голенях и проблемы в сухожилиях,которые могут вывести вас из игры на недели."
+            "value": "Польза от упражнений наступает во время отдыха, не во время бега. Тренировки создают небольшие повреждения в ваших мышцах и соединительных тканях; дни отдыха нужны для того, чтобы в это время ваше тело устранило эти повреждения и вернулось в строй более сильным.\n\nРасписание программы «Бег на 5 км» включает в себя 3 сессии в неделю именно по этой причине. Бег каждый день, когда вы новичок, значительно увеличивает риск травм, связанных с перенагрузкой — стрессовые переломы, боли в голенях и проблемы в сухожилиях,которые могут вывести вас из игры на недели."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kondisyon kazanımları koşunun kendisinde değil, dinlenme sırasında gerçekleşir. Antrenman kaslarınızda ve bağ dokularınızda küçük mikro yıpranmalar oluşturur; dinlenme günleri vücudunuzun bu yıpranmaları onarıp biraz daha güçlü hale geldiği zamandır.\n\nC25K programının haftada 3 seans olmasının nedeni budur. Yeni başlayan biri olarak her gün koşmak, aşırı kullanım sakatlıkları (stres kırıkları, kaval kemiği ağrısı ve tendon sorunları) riskini önemli ölçüde artırır ve sizi haftalarca kenarda bırakabilir."
+            "value": "Kondisyon kazanımları koşunun kendisinde değil, dinlenme sırasında gerçekleşir. Antrenman kaslarınızda ve bağ dokularınızda küçük mikro yıpranmalar oluşturur; dinlenme günleri vücudunuzun bu yıpranmaları onarıp biraz daha güçlü hale geldiği zamandır.\n\nProgramın haftada 3 seans olmasının nedeni budur. Yeni başlayan biri olarak her gün koşmak, aşırı kullanım sakatlıkları (stres kırıkları, kaval kemiği ağrısı ve tendon sorunları) riskini önemli ölçüde artırır ve sizi haftalarca kenarda bırakabilir."
           }
         }
       }
@@ -6555,49 +6555,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rest doesn't have to mean doing nothing. Light activity — walking, stretching, or bodyweight strength work — keeps blood flowing to sore muscles without adding running-specific stress, and can speed up recovery compared to total inactivity.\n\nBodyweight strength exercises like squats, lunges, planks, and calf raises are especially useful alongside C25K: they build the hip, core, and ankle stability that running alone doesn't train, and stronger stabilizing muscles are one of the best defenses against common beginner-runner injuries like shin splints and runner's knee. Two or three short sessions a week — 15–20 minutes — is plenty; this program's running schedule is already your main training stimulus."
+            "value": "Rest doesn't have to mean doing nothing. Light activity — walking, stretching, or bodyweight strength work — keeps blood flowing to sore muscles without adding running-specific stress, and can speed up recovery compared to total inactivity.\n\nBodyweight strength exercises like squats, lunges, planks, and calf raises are especially useful alongside Beginner to 5K: they build the hip, core, and ankle stability that running alone doesn't train, and stronger stabilizing muscles are one of the best defenses against common beginner-runner injuries like shin splints and runner's knee. Two or three short sessions a week — 15–20 minutes — is plenty; this program's running schedule is already your main training stimulus."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ruhe muss nicht bedeuten, gar nichts zu tun. Leichte Aktivität – Gehen, Dehnen oder Krafttraining mit dem eigenen Körpergewicht – hält die Durchblutung in schmerzenden Muskeln aufrecht, ohne laufspezifische Belastung hinzuzufügen, und kann die Erholung im Vergleich zu völliger Inaktivität beschleunigen.\n\nKrafttraining mit dem eigenen Körpergewicht wie Kniebeugen, Ausfallschritte, Planks und Wadenheben ist besonders sinnvoll ergänzend zu C25K: Es stärkt die Stabilität von Hüfte, Rumpf und Sprunggelenk, die das reine Laufen nicht trainiert, und stärkere stabilisierende Muskeln sind einer der besten Schutzmechanismen gegen typische Anfängerverletzungen wie das Schienbeinkantensyndrom oder das Läuferknie. Zwei bis drei kurze Einheiten pro Woche – 15–20 Minuten – reichen aus; der Laufplan dieses Programms ist bereits dein Haupttrainingsreiz."
+            "value": "Ruhe muss nicht bedeuten, gar nichts zu tun. Leichte Aktivität – Gehen, Dehnen oder Krafttraining mit dem eigenen Körpergewicht – hält die Durchblutung in schmerzenden Muskeln aufrecht, ohne laufspezifische Belastung hinzuzufügen, und kann die Erholung im Vergleich zu völliger Inaktivität beschleunigen.\n\nKrafttraining mit dem eigenen Körpergewicht wie Kniebeugen, Ausfallschritte, Planks und Wadenheben ist besonders sinnvoll ergänzend zum Programm: Es stärkt die Stabilität von Hüfte, Rumpf und Sprunggelenk, die das reine Laufen nicht trainiert, und stärkere stabilisierende Muskeln sind einer der besten Schutzmechanismen gegen typische Anfängerverletzungen wie das Schienbeinkantensyndrom oder das Läuferknie. Zwei bis drei kurze Einheiten pro Woche – 15–20 Minuten – reichen aus; der Laufplan dieses Programms ist bereits dein Haupttrainingsreiz."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descansar no significa no hacer nada. La actividad ligera — caminar, estirar o hacer ejercicios de fuerza con el propio peso corporal — mantiene el flujo sanguíneo hacia los músculos doloridos sin añadir el estrés propio de correr, y puede acelerar la recuperación en comparación con la inactividad total.\n\nLos ejercicios de fuerza con el peso corporal como sentadillas, zancadas, planchas y elevaciones de talones son especialmente útiles junto al C25K: desarrollan la estabilidad de cadera, core y tobillo que correr por sí solo no entrena, y unos músculos estabilizadores más fuertes son una de las mejores defensas contra lesiones habituales en corredores principiantes como las fracturas de estrés en la espinilla o la rodilla del corredor. Dos o tres sesiones cortas por semana — de 15 a 20 minutos — son suficientes; el programa de carrera ya es tu principal estímulo de entrenamiento."
+            "value": "Descansar no significa no hacer nada. La actividad ligera — caminar, estirar o hacer ejercicios de fuerza con el propio peso corporal — mantiene el flujo sanguíneo hacia los músculos doloridos sin añadir el estrés propio de correr, y puede acelerar la recuperación en comparación con la inactividad total.\n\nLos ejercicios de fuerza con el peso corporal como sentadillas, zancadas, planchas y elevaciones de talones son especialmente útiles junto al programa: desarrollan la estabilidad de cadera, core y tobillo que correr por sí solo no entrena, y unos músculos estabilizadores más fuertes son una de las mejores defensas contra lesiones habituales en corredores principiantes como las fracturas de estrés en la espinilla o la rodilla del corredor. Dos o tres sesiones cortas por semana — de 15 a 20 minutos — son suficientes; el programa de carrera ya es tu principal estímulo de entrenamiento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le repos ne signifie pas ne rien faire du tout. Une activité légère — marche, étirements ou exercices de renforcement au poids du corps — maintient la circulation sanguine dans les muscles endoloris sans ajouter de contrainte spécifique à la course, et peut accélérer la récupération par rapport à une inactivité totale.\n\nLes exercices de renforcement au poids du corps comme les squats, les fentes, les planches et les montées sur pointes sont particulièrement utiles en complément du C25K : ils développent la stabilité des hanches, du tronc et des chevilles que la course seule n'entraîne pas, et des muscles stabilisateurs plus forts constituent l'une des meilleures défenses contre les blessures courantes chez les débutants, comme les périostites tibiales ou le genou du coureur. Deux ou trois courtes séances par semaine — 15 à 20 minutes — suffisent ; le programme de course est déjà votre principal stimulus d'entraînement."
+            "value": "Le repos ne signifie pas ne rien faire du tout. Une activité légère — marche, étirements ou exercices de renforcement au poids du corps — maintient la circulation sanguine dans les muscles endoloris sans ajouter de contrainte spécifique à la course, et peut accélérer la récupération par rapport à une inactivité totale.\n\nLes exercices de renforcement au poids du corps comme les squats, les fentes, les planches et les montées sur pointes sont particulièrement utiles en complément du programme : ils développent la stabilité des hanches, du tronc et des chevilles que la course seule n'entraîne pas, et des muscles stabilisateurs plus forts constituent l'une des meilleures défenses contre les blessures courantes chez les débutants, comme les périostites tibiales ou le genou du coureur. Deux ou trois courtes séances par semaine — 15 à 20 minutes — suffisent ; le programme de course est déjà votre principal stimulus d'entraînement."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descansar non significa non facer nada. A actividade lixeira — camiñar, estirar ou facer exercicios de forza co propio peso corporal — mantén o fluxo sanguíneo cara aos músculos doridos sen engadir o estrés propio de correr, e pode acelerar a recuperación en comparación coa inactividade total.\n\nOs exercicios de forza co peso corporal como sentadillas, zancadas, pranchas e elevacións de talóns son especialmente útiles xunto ao C25K: desenvolven a estabilidade de cadeira, core e nocello que correr por si só non adestra, e uns músculos estabilizadores máis fortes son unha das mellores defensas contra lesións habituais en corredores principiantes como a dor nas canelas ou o xeonllo do corredor. Dúas ou tres sesións curtas por semana — de 15 a 20 minutos — son suficientes; o programa de carreira xa é o teu principal estímulo de adestramento."
+            "value": "Descansar non significa non facer nada. A actividade lixeira — camiñar, estirar ou facer exercicios de forza co propio peso corporal — mantén o fluxo sanguíneo cara aos músculos doridos sen engadir o estrés propio de correr, e pode acelerar a recuperación en comparación coa inactividade total.\n\nOs exercicios de forza co peso corporal como sentadillas, zancadas, pranchas e elevacións de talóns son especialmente útiles xunto ao programa: desenvolven a estabilidade de cadeira, core e nocello que correr por si só non adestra, e uns músculos estabilizadores máis fortes son unha das mellores defensas contra lesións habituais en corredores principiantes como a dor nas canelas ou o xeonllo do corredor. Dúas ou tres sesións curtas por semana — de 15 a 20 minutos — son suficientes; o programa de carreira xa é o teu principal estímulo de adestramento."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descansar não precisa significar não fazer nada. Atividades leves — caminhar, alongar ou fazer exercícios de força com o peso do corpo — mantêm o fluxo sanguíneo nos músculos doloridos sem adicionar o estresse específico da corrida, e podem acelerar a recuperação em comparação com a inatividade total.\n\nExercícios de força com o peso do corpo, como agachamentos, avanços, pranchas e elevações de panturrilha, são especialmente úteis junto com o C25K: eles desenvolvem a estabilidade de quadril, core e tornozelo que a corrida sozinha não treina, e músculos estabilizadores mais fortes são uma das melhores defesas contra lesões comuns em corredores iniciantes, como canelite e dor no joelho do corredor. Duas ou três sessões curtas por semana — de 15 a 20 minutos — já são suficientes; o cronograma de corrida deste programa já é seu principal estímulo de treino."
+            "value": "Descansar não precisa significar não fazer nada. Atividades leves — caminhar, alongar ou fazer exercícios de força com o peso do corpo — mantêm o fluxo sanguíneo nos músculos doloridos sem adicionar o estresse específico da corrida, e podem acelerar a recuperação em comparação com a inatividade total.\n\nExercícios de força com o peso do corpo, como agachamentos, avanços, pranchas e elevações de panturrilha, são especialmente úteis junto com o programa: eles desenvolvem a estabilidade de quadril, core e tornozelo que a corrida sozinha não treina, e músculos estabilizadores mais fortes são uma das melhores defesas contra lesões comuns em corredores iniciantes, como canelite e dor no joelho do corredor. Duas ou três sessões curtas por semana — de 15 a 20 minutos — já são suficientes; o cronograma de corrida deste programa já é seu principal estímulo de treino."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дни отдыха не означают, что не нужно ничего не делать. Лёгкая активность — ходьба, растяжка или калистетика — помогает крови приливать к болящим мышцам без добавления специфичной для бега нагрузки, и позволит ускорить восстановление по сравнению с полным отсутствуем активности.\n\nКалистетические упражнения вроде приседаний, выпадов, планки и подъёма на носки особенно эффективны вместе с программой C25K: они улучшают стабильность мышц бёдер, центра и лодыжек, которая не тренируется одним бегом, а сильные стабилизирующие мышцы это одни из самых лучших защит против типичных травм у новичков вроде боли в голенях и коленях. Две или три коротких сессии в неделю по 15–20 минут более чем достаточно — расписание данной программы уже является вашим основным тренировочным стимулом."
+            "value": "Дни отдыха не означают, что не нужно ничего не делать. Лёгкая активность — ходьба, растяжка или калистетика — помогает крови приливать к болящим мышцам без добавления специфичной для бега нагрузки, и позволит ускорить восстановление по сравнению с полным отсутствуем активности.\n\nКалистетические упражнения вроде приседаний, выпадов, планки и подъёма на носки особенно эффективны вместе с программой «Бег на 5 км»: они улучшают стабильность мышц бёдер, центра и лодыжек, которая не тренируется одним бегом, а сильные стабилизирующие мышцы это одни из самых лучших защит против типичных травм у новичков вроде боли в голенях и коленях. Две или три коротких сессии в неделю по 15–20 минут более чем достаточно — расписание данной программы уже является вашим основным тренировочным стимулом."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dinlenmek hiçbir şey yapmamak anlamına gelmez. Hafif aktiviteler — yürüyüş, esneme veya vücut ağırlığıyla kuvvet çalışmaları — koşuya özgü stres yaratmadan ağrıyan kaslara kan akışını sürdürür ve tamamen hareketsiz kalmaya kıyasla toparlanmayı hızlandırabilir.\n\nSquat, lunge, plank ve calf raise gibi vücut ağırlığı egzersizleri C25K ile birlikte özellikle faydalıdır: tek başına koşunun çalıştırmadığı kalça, karın (core) ve ayak bileği stabilitesini güçlendirir. Güçlü dengeleyici kaslar, kaval kemiği ağrısı ve koşucu dizi gibi yaygın sakatlıklara karşı en iyi savunmadır. Haftada iki veya üç kısa seans (15–20 dakika) yeterlidir; ana antrenman uyarınız zaten koşu programıdır."
+            "value": "Dinlenmek hiçbir şey yapmamak anlamına gelmez. Hafif aktiviteler — yürüyüş, esneme veya vücut ağırlığıyla kuvvet çalışmaları — koşuya özgü stres yaratmadan ağrıyan kaslara kan akışını sürdürür ve tamamen hareketsiz kalmaya kıyasla toparlanmayı hızlandırabilir.\n\nSquat, lunge, plank ve calf raise gibi vücut ağırlığı egzersizleri programla birlikte özellikle faydalıdır: tek başına koşunun çalıştırmadığı kalça, karın (core) ve ayak bileği stabilitesini güçlendirir. Güçlü dengeleyici kaslar, kaval kemiği ağrısı ve koşucu dizi gibi yaygın sakatlıklara karşı en iyi savunmadır. Haftada iki veya üç kısa seans (15–20 dakika) yeterlidir; ana antrenman uyarınız zaten koşu programıdır."
           }
         }
       }
@@ -6661,49 +6661,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move on, even if a session felt hard — as long as you completed it. C25K is designed with gradual enough progression that almost everyone can move forward each week.\n\nRepeat a day only if you couldn't complete the run intervals at all — for example, if you had to stop mid-interval several times (not just at the natural end of an interval). Feeling tired, slow, or out of breath is not a reason to repeat. That's just what Week 2 feels like."
+            "value": "Move on, even if a session felt hard — as long as you completed it. Beginner to 5K is designed with gradual enough progression that almost everyone can move forward each week.\n\nRepeat a day only if you couldn't complete the run intervals at all — for example, if you had to stop mid-interval several times (not just at the natural end of an interval). Feeling tired, slow, or out of breath is not a reason to repeat. That's just what Week 2 feels like."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mach weiter, auch wenn sich eine Einheit hart angefühlt hat – solange du sie abgeschlossen hast. C25K ist so behutsam aufgebaut, dass fast jeder jede Woche vorankommt.\n\nWiederhole einen Tag nur, wenn du die Laufintervalle überhaupt nicht schaffen konntest – zum Beispiel, wenn du mehrmals mitten im Intervall anhalten musstest (nicht nur am natürlichen Ende eines Intervalls). Müdigkeit, Langsamkeit oder Atemnot sind kein Grund zur Wiederholung. So fühlt sich Woche 2 nun mal an."
+            "value": "Mach weiter, auch wenn sich eine Einheit hart angefühlt hat – solange du sie abgeschlossen hast. Das Programm ist so behutsam aufgebaut, dass fast jeder jede Woche vorankommt.\n\nWiederhole einen Tag nur, wenn du die Laufintervalle überhaupt nicht schaffen konntest – zum Beispiel, wenn du mehrmals mitten im Intervall anhalten musstest (nicht nur am natürlichen Ende eines Intervalls). Müdigkeit, Langsamkeit oder Atemnot sind kein Grund zur Wiederholung. So fühlt sich Woche 2 nun mal an."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continúa, incluso si una sesión ha resultado dura — siempre que la hayas completado. C25K está diseñada forma suficientemente gradual para que casi todo el mundo pueda superar cada semana.\n\nRepite un día sólo si no has podido completar los intervalos de ningún modo — por ejemplo, si has tenido que detenerte varias veces a mitad los intervalos (no sólo lo normal al final de los intervalos). Sentir fatiga, lentitud, o falta de respiración no es razón para repetir el entrenamiento. Así es como se siente la semana 2."
+            "value": "Continúa, incluso si una sesión ha resultado dura — siempre que la hayas completado. El programa está diseñado de forma suficientemente gradual para que casi todo el mundo pueda superar cada semana.\n\nRepite un día sólo si no has podido completar los intervalos de ningún modo — por ejemplo, si has tenido que detenerte varias veces a mitad los intervalos (no sólo lo normal al final de los intervalos). Sentir fatiga, lentitud, o falta de respiración no es razón para repetir el entrenamiento. Así es como se siente la semana 2."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continuez, même si une séance vous a semblé difficile — du moment que vous l'avez terminée. C25K est conçu avec une progression suffisamment progressive pour que presque tout le monde puisse avancer chaque semaine.\n\nNe refaites un jour que si vous n'avez pas du tout réussi à terminer les intervalles de course — par exemple, si vous avez dû vous arrêter à plusieurs reprises en plein milieu d'un intervalle (pas seulement à la fin naturelle d'un intervalle). Se sentir fatigué, lent ou essoufflé n'est pas une raison de refaire. C'est simplement ce que l'on ressent en semaine 2."
+            "value": "Continuez, même si une séance vous a semblé difficile — du moment que vous l'avez terminée. Le programme est conçu avec une progression suffisamment progressive pour que presque tout le monde puisse avancer chaque semaine.\n\nNe refaites un jour que si vous n'avez pas du tout réussi à terminer les intervalles de course — par exemple, si vous avez dû vous arrêter à plusieurs reprises en plein milieu d'un intervalle (pas seulement à la fin naturelle d'un intervalle). Se sentir fatigué, lent ou essoufflé n'est pas une raison de refaire. C'est simplement ce que l'on ressent en semaine 2."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continúa, incluso se unha sesión resultou difícil — sempre que a tiveses completado. C25K deseñouse dun xeito gradual para que case todo o mundo poida avanzar semana a semana.\n\nRepite un día só se non puideches completar os intervalos de ningún xeito  — por exemplo, se tiveches que parar varias veces a metade do intervalo (no só de xeito natural ao finalizar o intervalo). Sentir fatiga, lentitude ou falta de aire non é razón para repetir. Isto é habitual na segunda semana."
+            "value": "Continúa, incluso se unha sesión resultou difícil — sempre que a tiveses completado. O programa deseñouse dun xeito gradual para que case todo o mundo poida avanzar semana a semana.\n\nRepite un día só se non puideches completar os intervalos de ningún xeito  — por exemplo, se tiveches que parar varias veces a metade do intervalo (no só de xeito natural ao finalizar o intervalo). Sentir fatiga, lentitude ou falta de aire non é razón para repetir. Isto é habitual na segunda semana."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siga em frente, mesmo que uma sessão tenha parecido difícil — desde que você a tenha concluído. O C25K é projetado com uma progressão gradual o suficiente para que quase todo mundo consiga avançar a cada semana.\n\nRepita um dia apenas se você não conseguiu completar os intervalos de corrida de jeito nenhum — por exemplo, se teve que parar no meio do intervalo várias vezes (não apenas no final natural de um intervalo). Sentir-se cansado, lento ou sem fôlego não é motivo para repetir. É simplesmente como a Semana 2 é."
+            "value": "Siga em frente, mesmo que uma sessão tenha parecido difícil — desde que você a tenha concluído. O programa é projetado com uma progressão gradual o suficiente para que quase todo mundo consiga avançar a cada semana.\n\nRepita um dia apenas se você não conseguiu completar os intervalos de corrida de jeito nenhum — por exemplo, se teve que parar no meio do intervalo várias vezes (não apenas no final natural de um intervalo). Sentir-se cansado, lento ou sem fôlego não é motivo para repetir. É simplesmente como a Semana 2 é."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Двигайтесь дальше, даже если сессия ощущалась тяжело — пока вы можете завершить её. Программа C25K включает лёгкое постепенное усложнение в течение недели, которое должно быть почти всем по плечу.\n\nПовторяйте день только в том случае, если вы совсем не смогли завершить интервалы бега, например, если вы останавливались посреди интервала несколько раз (а не в конце интервала как положено). Чувство усталости, медленности или нехватки воздуха — не причина повторять. Так просто ощущается неделя 2."
+            "value": "Двигайтесь дальше, даже если сессия ощущалась тяжело — пока вы можете завершить её. Программа «Бег на 5 км» включает лёгкое постепенное усложнение в течение недели, которое должно быть почти всем по плечу.\n\nПовторяйте день только в том случае, если вы совсем не смогли завершить интервалы бега, например, если вы останавливались посреди интервала несколько раз (а не в конце интервала как положено). Чувство усталости, медленности или нехватки воздуха — не причина повторять. Так просто ощущается неделя 2."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seans zor hissettirse bile tamamladığınız sürece devam edin. C25K, neredeyse herkesin her hafta ilerleyebileceği kadar kademeli bir tempoyla tasarlanmıştır.\n\nBir günü yalnızca koşu aralıklarını hiç tamamlayamadıysanız tekrarlayın — örneğin aralıkların ortasında birkaç kez durmak zorunda kaldıysanız. Yorgun, yavaş veya nefessiz hissetmek tekrarlamak için bir neden değildir; 2. Hafta zaten böyle hissettirir."
+            "value": "Seans zor hissettirse bile tamamladığınız sürece devam edin. Program, neredeyse herkesin her hafta ilerleyebileceği kadar kademeli bir tempoyla tasarlanmıştır.\n\nBir günü yalnızca koşu aralıklarını hiç tamamlayamadıysanız tekrarlayın — örneğin aralıkların ortasında birkaç kez durmak zorunda kaldıysanız. Yorgun, yavaş veya nefessiz hissetmek tekrarlamak için bir neden değildir; 2. Hafta zaten böyle hissettirir."
           }
         }
       }
@@ -6979,49 +6979,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The capacity of your heart and lungs to deliver oxygen to your muscles during sustained exercise. C25K specifically builds aerobic fitness — the foundation of all endurance activity."
+            "value": "The capacity of your heart and lungs to deliver oxygen to your muscles during sustained exercise. Beginner to 5K specifically builds aerobic fitness — the foundation of all endurance activity."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Fähigkeit von Herz und Lunge, deine Muskeln während anhaltender Belastung mit Sauerstoff zu versorgen. C25K baut gezielt aerobe Fitness auf – die Grundlage jeder Ausdaueraktivität."
+            "value": "Die Fähigkeit von Herz und Lunge, deine Muskeln während anhaltender Belastung mit Sauerstoff zu versorgen. Das Programm baut gezielt aerobe Fitness auf – die Grundlage jeder Ausdaueraktivität."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es la capacidad de tu corazón y pulmones para llevar oxígeno a tus músculos durante un ejercicio continuado. C25K crea de un modo específico capacidad aeróbica — el fundamento de cualquier actividad de resistencia."
+            "value": "Es la capacidad de tu corazón y pulmones para llevar oxígeno a tus músculos durante un ejercicio continuado. El programa crea de un modo específico capacidad aeróbica — el fundamento de cualquier actividad de resistencia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La capacité de votre cœur et de vos poumons à apporter de l'oxygène à vos muscles pendant un effort prolongé. C25K développe spécifiquement l'endurance aérobie — le fondement de toute activité d'endurance."
+            "value": "La capacité de votre cœur et de vos poumons à apporter de l'oxygène à vos muscles pendant un effort prolongé. Le programme développe spécifiquement l'endurance aérobie — le fondement de toute activité d'endurance."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "A capacidade do teu corazón e pulmóns para entregar osíxeno aos teus músculos durante o exercicio sostido. C25K crea de xeito específico condición aeróbica, que é o fundamento de calquera actividade aeróbica."
+            "value": "A capacidade do teu corazón e pulmóns para entregar osíxeno aos teus músculos durante o exercicio sostido. O programa crea de xeito específico condición aeróbica, que é o fundamento de calquera actividade aeróbica."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A capacidade do seu coração e pulmões de fornecer oxigênio aos músculos durante um exercício prolongado. O C25K constrói especificamente o condicionamento aeróbico — a base de toda atividade de resistência."
+            "value": "A capacidade do seu coração e pulmões de fornecer oxigênio aos músculos durante um exercício prolongado. O programa constrói especificamente o condicionamento aeróbico — a base de toda atividade de resistência."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Возможности вашего сердца и лёгких по доставке кислорода к вашим мышцам во время продолжительных тренировок. Программа C25K специально ориентирована на аэробную выносливость — основу всех других видов выносливости."
+            "value": "Возможности вашего сердца и лёгких по доставке кислорода к вашим мышцам во время продолжительных тренировок. Программа «Бег на 5 км» специально ориентирована на аэробную выносливость — основу всех других видов выносливости."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kalbinizin ve akciğerlerinizin sürekli egzersiz sırasında kaslarınıza oksijen iletme kapasitesi. C25K özellikle aerobik kondisyonu — tüm dayanıklılık aktivitelerinin temelini — geliştirir."
+            "value": "Kalbinizin ve akciğerlerinizin sürekli egzersiz sırasında kaslarınıza oksijen iletme kapasitesi. Program özellikle aerobik kondisyonu — tüm dayanıklılık aktivitelerinin temelini — geliştirir."
           }
         }
       }
@@ -7085,49 +7085,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A period of effort at a specific intensity for a set duration. Each C25K session is structured as a series of run and walk intervals — for example, eight repetitions of \"run 60 seconds, walk 90 seconds.\""
+            "value": "A period of effort at a specific intensity for a set duration. Each Beginner to 5K session is structured as a series of run and walk intervals — for example, eight repetitions of \"run 60 seconds, walk 90 seconds.\""
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Zeitabschnitt mit einer bestimmten Intensität über eine festgelegte Dauer. Jede C25K-Einheit besteht aus einer Reihe von Lauf- und Gehintervallen – zum Beispiel acht Wiederholungen von „60 Sekunden laufen, 90 Sekunden gehen“."
+            "value": "Ein Zeitabschnitt mit einer bestimmten Intensität über eine festgelegte Dauer. Jede Einheit des Programms besteht aus einer Reihe von Lauf- und Gehintervallen – zum Beispiel acht Wiederholungen von „60 Sekunden laufen, 90 Sekunden gehen“."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un período de esfuerzo realizado a una intensidad concreta durante una duración esablecida. Cada sesión C25K se estrucutura como una serie de intervalos que alternan correr y caminar — por ejemplo, ocho repeticiiones de \"corre 60 segundos, camina durante 90 segundos.\""
+            "value": "Un período de esfuerzo realizado a una intensidad concreta durante una duración esablecida. Cada sesión del programa se estrucutura como una serie de intervalos que alternan correr y caminar — por ejemplo, ocho repeticiiones de \"corre 60 segundos, camina durante 90 segundos.\""
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une période d'effort à une intensité donnée pendant une durée fixe. Chaque séance C25K est structurée comme une série d'intervalles de course et de marche — par exemple, huit répétitions de « courir 60 secondes, marcher 90 secondes »."
+            "value": "Une période d'effort à une intensité donnée pendant une durée fixe. Chaque séance du programme est structurée comme une série d'intervalles de course et de marche — par exemple, huit répétitions de « courir 60 secondes, marcher 90 secondes »."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un período de esforzo realizado a certa intensidade durante unha duración establecida. Cada sesión de C25K está estructurada como unha serie de intervalos correndo e camiñando — por exemplo, oito repeticións de «corre 60 segundos, camiña durante 90 segundos»"
+            "value": "Un período de esforzo realizado a certa intensidade durante unha duración establecida. Cada sesión do programa está estructurada como unha serie de intervalos correndo e camiñando — por exemplo, oito repeticións de «corre 60 segundos, camiña durante 90 segundos»"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um período de esforço em uma intensidade específica por uma duração determinada. Cada sessão do C25K é estruturada como uma série de intervalos de corrida e caminhada — por exemplo, oito repetições de \"correr 60 segundos, caminhar 90 segundos\"."
+            "value": "Um período de esforço em uma intensidade específica por uma duração determinada. Cada sessão do programa é estruturada como uma série de intervalos de corrida e caminhada — por exemplo, oito repetições de \"correr 60 segundos, caminhar 90 segundos\"."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Период приложения усилий конкретной интенсивности в течение указанного периода времени. Каждая сессия программы C25K структурирована в виде серии из интервалов бега и ходьбы — например, 8 повторений «60 секунд бега, 90 секунд ходьбы»."
+            "value": "Период приложения усилий конкретной интенсивности в течение указанного периода времени. Каждая сессия программы «Бег на 5 км» структурирована в виде серии из интервалов бега и ходьбы — например, 8 повторений «60 секунд бега, 90 секунд ходьбы»."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Belirli bir süre boyunca belirli bir yoğunlukta yapılan efor dönemi. Her C25K seansı bir dizi koşu ve yürüme aralığı olarak yapılandırılmıştır — örneğin sekiz kez \"60 saniye koş, 90 saniye yürü\"."
+            "value": "Belirli bir süre boyunca belirli bir yoğunlukta yapılan efor dönemi. Programın her seansı bir dizi koşu ve yürüme aralığı olarak yapılandırılmıştır — örneğin sekiz kez \"60 saniye koş, 90 saniye yürü\"."
           }
         }
       }
@@ -7191,49 +7191,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How fast you're running, usually expressed as minutes per kilometre or mile — for example, 7:30 per km means it takes 7 minutes and 30 seconds to run one kilometre.\n\nFor most of C25K, pace doesn't matter. Completing the intervals does. Ignore pace entirely until you've finished the programme."
+            "value": "How fast you're running, usually expressed as minutes per kilometre or mile — for example, 7:30 per km means it takes 7 minutes and 30 seconds to run one kilometre.\n\nFor most of Beginner to 5K, pace doesn't matter. Completing the intervals does. Ignore pace entirely until you've finished the programme."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie schnell du läufst, meist angegeben in Minuten pro Kilometer oder Meile – zum Beispiel bedeutet 7:30 pro km, dass du 7 Minuten und 30 Sekunden für einen Kilometer brauchst.\n\nFür den größten Teil von C25K spielt das Tempo keine Rolle. Die Intervalle zu schaffen zählt. Ignoriere das Tempo komplett, bis du das Programm abgeschlossen hast."
+            "value": "Wie schnell du läufst, meist angegeben in Minuten pro Kilometer oder Meile – zum Beispiel bedeutet 7:30 pro km, dass du 7 Minuten und 30 Sekunden für einen Kilometer brauchst.\n\nFür den größten Teil des Programms spielt das Tempo keine Rolle. Die Intervalle zu schaffen zählt. Ignoriere das Tempo komplett, bis du das Programm abgeschlossen hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La velocidad a la que corres, normalmente expresada en minutos por kilómetro o milla — ejemplo, 7:30 por km significa que te ha llevado 7 minutos y 30 segundos correr un kilómetro.\n\nPara casi todo C25K el ritmo no importa. Completar los intervalos si. Ignora el ritmo totalmente hasta el final del programa."
+            "value": "La velocidad a la que corres, normalmente expresada en minutos por kilómetro o milla — ejemplo, 7:30 por km significa que te ha llevado 7 minutos y 30 segundos correr un kilómetro.\n\nDurante casi todo el programa el ritmo no importa. Completar los intervalos si. Ignora el ritmo totalmente hasta el final del programa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La vitesse à laquelle vous courez, généralement exprimée en minutes par kilomètre ou par mile — par exemple, 7:30 par km signifie qu'il vous faut 7 minutes et 30 secondes pour courir un kilomètre.\n\nPour la majeure partie de C25K, l'allure n'a pas d'importance. Terminer les intervalles, oui. Ignorez complètement l'allure jusqu'à ce que vous ayez fini le programme."
+            "value": "La vitesse à laquelle vous courez, généralement exprimée en minutes par kilomètre ou par mile — par exemple, 7:30 par km signifie qu'il vous faut 7 minutes et 30 secondes pour courir un kilomètre.\n\nPour la majeure partie du programme, l'allure n'a pas d'importance. Terminer les intervalles, oui. Ignorez complètement l'allure jusqu'à ce que vous ayez fini le programme."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "A velocidade á que corres, normalmente expresada como mintuos por quilómetro ou milla — por exemplo, 7:30 por km significa que che leva 7 minutos e 30 segundos completar un quilómetro.\n\nPara o programa C25K o ritmo non importa. O que importa é completar os intervalos. Ignora o ritmo totalmente ata que finalices o programa."
+            "value": "A velocidade á que corres, normalmente expresada como mintuos por quilómetro ou milla — por exemplo, 7:30 por km significa que che leva 7 minutos e 30 segundos completar un quilómetro.\n\nNa maior parte do programa o ritmo non importa. O que importa é completar os intervalos. Ignora o ritmo totalmente ata que finalices o programa."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A velocidade com que você está correndo, geralmente expressa em minutos por quilômetro ou milha — por exemplo, 7:30 por km significa que você leva 7 minutos e 30 segundos para correr um quilômetro.\n\nNa maior parte do C25K, o ritmo não importa. Completar os intervalos, sim. Ignore o ritmo completamente até terminar o programa."
+            "value": "A velocidade com que você está correndo, geralmente expressa em minutos por quilômetro ou milha — por exemplo, 7:30 por km significa que você leva 7 minutos e 30 segundos para correr um quilômetro.\n\nNa maior parte do programa, o ritmo não importa. Completar os intervalos, sim. Ignore o ritmo completamente até terminar o programa."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Как быстро вы бежите, обычно выражен в виде минут на километр или милю — например, 7:30 на км означает, что бег на один километр занимает 7 минут и 30 секунд.\n\nДля большей части программ C25K темп не важен. Важно именно завершение интервалов. Игнорируйте темп полностью до тех пор, пока не завершите программу."
+            "value": "Как быстро вы бежите, обычно выражен в виде минут на километр или милю — например, 7:30 на км означает, что бег на один километр занимает 7 минут и 30 секунд.\n\nДля большей части программы «Бег на 5 км» темп не важен. Важно именно завершение интервалов. Игнорируйте темп полностью до тех пор, пока не завершите программу."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne kadar hızlı koştuğunuz; genellikle kilometre veya mil başına dakika olarak ifade edilir — örneğin 7:30 / km, bir kilometreyi koşmanın 7 dakika 30 saniye sürdüğü anlamına gelir.\n\nC25K'nın büyük bölümünde tempo önemli değildir; önemli olan aralıkları tamamlamaktır. Programı bitirene kadar tempoyu tamamen göz ardı edin."
+            "value": "Ne kadar hızlı koştuğunuz; genellikle kilometre veya mil başına dakika olarak ifade edilir — örneğin 7:30 / km, bir kilometreyi koşmanın 7 dakika 30 saniye sürdüğü anlamına gelir.\n\nProgramın büyük bölümünde tempo önemli değildir; önemli olan aralıkları tamamlamaktır. Programı bitirene kadar tempoyu tamamen göz ardı edin."
           }
         }
       }
@@ -7509,49 +7509,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A simple 1–10 scale for how hard an effort feels, where 1 is sitting still and 10 is an all-out sprint you couldn't sustain for more than a few seconds.\n\nMost of your C25K running should feel like a 5–6: clearly working, but sustainable. Conversational pace."
+            "value": "A simple 1–10 scale for how hard an effort feels, where 1 is sitting still and 10 is an all-out sprint you couldn't sustain for more than a few seconds.\n\nMost of your Beginner to 5K running should feel like a 5–6: clearly working, but sustainable. Conversational pace."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine einfache Skala von 1 bis 10 dafür, wie anstrengend sich eine Belastung anfühlt, wobei 1 Stillsitzen und 10 ein Sprint mit voller Kraft ist, den du nur wenige Sekunden durchhalten könntest.\n\nDer Großteil deines C25K-Laufens sollte sich wie eine 5–6 anfühlen: spürbar anstrengend, aber tragbar. Unterhaltungstempo."
+            "value": "Eine einfache Skala von 1 bis 10 dafür, wie anstrengend sich eine Belastung anfühlt, wobei 1 Stillsitzen und 10 ein Sprint mit voller Kraft ist, den du nur wenige Sekunden durchhalten könntest.\n\nDer Großteil deines Laufens im Programm sollte sich wie eine 5–6 anfühlen: spürbar anstrengend, aber tragbar. Unterhaltungstempo."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valorar en una escala del 1 al 10 el esfuerzo percibido durante el ejercicio, siendo 1 permanecer parado y 10 un esprint a velocidad máxima que no podrías aguantar más de unos segundos.\n\nLa mayoría del programa C25K debería sentirse como un 5–6: claramente hacer un trabajo, pero sostenible. Ritmo conversacional."
+            "value": "Valorar en una escala del 1 al 10 el esfuerzo percibido durante el ejercicio, siendo 1 permanecer parado y 10 un esprint a velocidad máxima que no podrías aguantar más de unos segundos.\n\nLa mayoría del programa debería sentirse como un 5–6: claramente hacer un trabajo, pero sostenible. Ritmo conversacional."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une échelle simple de 1 à 10 pour évaluer la difficulté ressentie d'un effort, où 1 correspond à être assis immobile et 10 à un sprint maximal que vous ne pourriez tenir que quelques secondes.\n\nLa majeure partie de votre course C25K devrait se situer autour de 5–6 : un effort clair, mais tenable. L'allure conversationnelle."
+            "value": "Une échelle simple de 1 à 10 pour évaluer la difficulté ressentie d'un effort, où 1 correspond à être assis immobile et 10 à un sprint maximal que vous ne pourriez tenir que quelques secondes.\n\nLa majeure partie de votre course dans le programme devrait se situer autour de 5–6 : un effort clair, mais tenable. L'allure conversationnelle."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unha escala simple do 1 ao 10 para describir o esforzo percibido, onde 1 é permanecer inmóvil e 10 é un esprint a tope que non poderías manter máis duns segundos.\n\nA maioría do programa C25K debería sentirse como un 5–6: notando claramente o esforzo, pero de xeito sustentable. Ritmo conversacional."
+            "value": "Unha escala simple do 1 ao 10 para describir o esforzo percibido, onde 1 é permanecer inmóvil e 10 é un esprint a tope que non poderías manter máis duns segundos.\n\nA maioría do programa debería sentirse como un 5–6: notando claramente o esforzo, pero de xeito sustentable. Ritmo conversacional."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma escala simples de 1 a 10 de quão difícil um esforço parece, onde 1 é ficar parado sentado e 10 é um sprint máximo que você não conseguiria sustentar por mais de alguns segundos.\n\nA maior parte da sua corrida no C25K deve parecer um 5–6: claramente um esforço, mas sustentável. Ritmo de conversa."
+            "value": "Uma escala simples de 1 a 10 de quão difícil um esforço parece, onde 1 é ficar parado sentado e 10 é um sprint máximo que você não conseguiria sustentar por mais de alguns segundos.\n\nA maior parte da sua corrida no programa deve parecer um 5–6: claramente um esforço, mas sustentável. Ritmo de conversa."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Простая шкала от 1 до 10 по оценке прилагаемых усилий, где 1 означает сидение на месте, а 10 означает спринт максимальной интенсивности, который вы не можете поддерживать больше нескольких секунд.\n\nБольшая часть бега по программе C25K должна ощущаться на 5–6: вы прикладываете усилия, но спокойной поддерживаете их. Разговорный темп."
+            "value": "Простая шкала от 1 до 10 по оценке прилагаемых усилий, где 1 означает сидение на месте, а 10 означает спринт максимальной интенсивности, который вы не можете поддерживать больше нескольких секунд.\n\nБольшая часть бега по программе «Бег на 5 км» должна ощущаться на 5–6: вы прикладываете усилия, но спокойной поддерживаете их. Разговорный темп."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir eforun ne kadar zor hissettirdiğini gösteren 1–10 arası basit bir ölçek; 1 hareketsiz oturmak, 10 ise birkaç saniyeden fazla sürdüremeyeceğiniz tam güçte bir sprinttir.\n\nC25K koşularınızın çoğu 5–6 gibi hissettirmelidir: belirgin şekilde çalışılan ama sürdürülebilir bir tempo. Konuşma temposu."
+            "value": "Bir eforun ne kadar zor hissettirdiğini gösteren 1–10 arası basit bir ölçek; 1 hareketsiz oturmak, 10 ise birkaç saniyeden fazla sürdüremeyeceğiniz tam güçte bir sprinttir.\n\nProgramdaki koşularınızın çoğu 5–6 gibi hissettirmelidir: belirgin şekilde çalışılan ama sürdürülebilir bir tempo. Konuşma temposu."
           }
         }
       }
@@ -9794,37 +9794,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Re-establishing the habit after C25K. Run easy, no need to push yet."
+            "value": "Re-establishing the habit after Beginner to 5K. Run easy, no need to push yet."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Gewohnheit nach C25K neu aufbauen. Lauf locker, noch musst du dich nicht anstrengen."
+            "value": "Die Gewohnheit nach „Einsteiger bis 5K“ neu aufbauen. Lauf locker, noch musst du dich nicht anstrengen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retomando el hábito después del C25K. Corre con suavidad, todavía no es necesario forzar."
+            "value": "Retomando el hábito después de «De principiante a 5K». Corre con suavidad, todavía no es necesario forzar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "On rétablit l'habitude après le C25K. Courez tranquillement, pas besoin de forcer encore."
+            "value": "On rétablit l'habitude après « Débutant jusqu'au 5 km ». Courez tranquillement, pas besoin de forcer encore."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retomando o hábito após o C25K. Tómao con calma, non é o momento de forzar."
+            "value": "Retomando o hábito após «De principiante ao 5K». Tómao con calma, non é o momento de forzar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restabelecendo o hábito depois do C25K. Corra tranquilo, ainda não precisa forçar."
+            "value": "Restabelecendo o hábito depois do “De iniciante aos 5 km”. Corra tranquilo, ainda não precisa forçar."
           }
         },
         "ru": {
@@ -9836,7 +9836,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C25K'dan sonra alışkanlığı yeniden pekiştiriyoruz. Rahat koşun, henüz zorlamaya gerek yok."
+            "value": "Yeni Başlayanlara 5K'ten sonra alışkanlığı yeniden pekiştiriyoruz. Rahat koşun, henüz zorlamaya gerek yok."
           }
         }
       }
@@ -10059,37 +10059,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "60 minutes — the B210K finish line. Well done!"
+            "value": "60 minutes — the Bridge to 10K finish line. Well done!"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "60 Minuten — die B210K-Ziellinie. Gut gemacht!"
+            "value": "60 Minuten — die Ziellinie von „Brücke zu 10K“. Gut gemacht!"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "60 minutos — la línea de meta del B210K. Bien hecho!"
+            "value": "60 minutos — la línea de meta de «Cambiar a 10K». Bien hecho!"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "60 minutes — la ligne d'arrivée du B210K. Bien joué !"
+            "value": "60 minutes — la ligne d'arrivée de « Pont vers 10K ». Bien joué !"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "60 minutos — a liña de meta do B210K. Ben feito!"
+            "value": "60 minutos — a liña de meta de «Cambiar ao 10K». Ben feito!"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "60 minutos — a linha de chegada do B210K. Muito bem!"
+            "value": "60 minutos — a linha de chegada da “Ponte para os 10K”. Muito bem!"
           }
         },
         "ru": {
@@ -10101,7 +10101,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "60 dakika — B210K bitiş çizgisi. Tebrikler!"
+            "value": "60 dakika — 10K'ya Köprü bitiş çizgisi. Tebrikler!"
           }
         }
       }
@@ -11430,49 +11430,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "C2K voice announcements are working."
+            "value": "Starting Line voice announcements are working."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Sprachansagen von C2K funktionieren."
+            "value": "Die Sprachansagen von Starting Line funktionieren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los avisos de voz de C2K funcionan."
+            "value": "Los avisos de voz de Starting Line funcionan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les annonces vocales de C2K fonctionnent."
+            "value": "Les annonces vocales de Starting Line fonctionnent."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os avisos de voz de C2K funcionan."
+            "value": "Os avisos de voz de Starting Line funcionan."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os avisos de voz do C2K estão funcionando."
+            "value": "Os avisos de voz do Starting Line estão funcionando."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Голосовые объявления C2K работают."
+            "value": "Голосовые объявления Starting Line работают."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C2K sesli duyuruları çalışıyor."
+            "value": "Starting Line sesli duyuruları çalışıyor."
           }
         }
       }
@@ -12119,49 +12119,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "C2K needs to restart to change the language."
+            "value": "Starting Line needs to restart to change the language."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "C2K muss neu gestartet werden, um die Sprache zu ändern."
+            "value": "Starting Line muss neu gestartet werden, um die Sprache zu ändern."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "C2K debe reiniciarse para cambiar el idioma."
+            "value": "Starting Line debe reiniciarse para cambiar el idioma."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "C2K doit redémarrer pour changer de langue."
+            "value": "Starting Line doit redémarrer pour changer de langue."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "C2K debe reiniciarse para cambiar o idioma."
+            "value": "Starting Line debe reiniciarse para cambiar o idioma."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O C2K precisa reiniciar para mudar o idioma."
+            "value": "O Starting Line precisa reiniciar para mudar o idioma."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Для смены языка C2K нужно перезапустить."
+            "value": "Для смены языка Starting Line нужно перезапустить."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dili değiştirmek için C2K'nin yeniden başlaması gerekiyor."
+            "value": "Dili değiştirmek için Starting Line'ın yeniden başlaması gerekiyor."
           }
         }
       }
@@ -13720,49 +13720,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This file isn't a C2K backup"
+            "value": "This file isn't a Starting Line backup"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Datei ist keine C2K-Sicherung"
+            "value": "Diese Datei ist keine Starting-Line-Sicherung"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este archivo no es una copia de seguridad de C2K"
+            "value": "Este archivo no es una copia de seguridad de Starting Line"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce fichier n'est pas une sauvegarde C2K"
+            "value": "Ce fichier n'est pas une sauvegarde Starting Line"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este ficheiro non é unha copia de seguranza de C2K"
+            "value": "Este ficheiro non é unha copia de seguranza de Starting Line"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este arquivo não é um backup do C2K"
+            "value": "Este arquivo não é um backup do Starting Line"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот файл не является резервной копией C2K"
+            "value": "Этот файл не является резервной копией Starting Line"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu dosya bir C2K yedeği değil"
+            "value": "Bu dosya bir Starting Line yedeği değil"
           }
         }
       }
@@ -13773,49 +13773,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This backup is from a newer version of C2K. Update the app and try again."
+            "value": "This backup is from a newer version of Starting Line. Update the app and try again."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Sicherung stammt aus einer neueren Version von C2K. Aktualisiere die App und versuche es erneut."
+            "value": "Diese Sicherung stammt aus einer neueren Version von Starting Line. Aktualisiere die App und versuche es erneut."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta copia es de una versión más reciente de C2K. Actualiza la app e inténtalo de nuevo."
+            "value": "Esta copia es de una versión más reciente de Starting Line. Actualiza la app e inténtalo de nuevo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette sauvegarde provient d'une version plus récente de C2K. Mettez l'application à jour et réessayez."
+            "value": "Cette sauvegarde provient d'une version plus récente de Starting Line. Mettez l'application à jour et réessayez."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta copia é dunha versión máis recente de C2K. Actualiza a app e téntao de novo."
+            "value": "Esta copia é dunha versión máis recente de Starting Line. Actualiza a app e téntao de novo."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este backup é de uma versão mais recente do C2K. Atualize o app e tente novamente."
+            "value": "Este backup é de uma versão mais recente do Starting Line. Atualize o app e tente novamente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эта копия создана более новой версией C2K. Обновите приложение и попробуйте снова."
+            "value": "Эта копия создана более новой версией Starting Line. Обновите приложение и попробуйте снова."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu yedek C2K'nın daha yeni bir sürümünden. Uygulamayı güncelleyip tekrar deneyin."
+            "value": "Bu yedek Starting Line'ın daha yeni bir sürümünden. Uygulamayı güncelleyip tekrar deneyin."
           }
         }
       }
@@ -14218,43 +14218,43 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K"
+            "value": "5K-Einstieg"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K"
+            "value": "5K Starter"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K"
+            "value": "Iniciación al 5K"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pré-C25K"
+            "value": "Initiation 5 km"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre-C25K"
+            "value": "Iniciación ao 5K"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pré-C25K"
+            "value": "Iniciação aos 5 km"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пре-Бег на 5 км"
+            "value": "Подготовка к 5 км"
           }
         },
         "tr": {
@@ -14271,37 +14271,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "3-wöchiger Einstieg für Anfänger, denen Woche 1 von C25K zu schwer ist. Führt anschließend zu C25K."
+            "value": "3-wöchiger Einstieg für Anfänger, denen Woche 1 von „Einsteiger bis 5K“ zu schwer ist. Führt anschließend zu „Einsteiger bis 5K“."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "3-week starter for beginners who find C25K Week 1 too hard. Graduates into C25K."
+            "value": "3-week starter for beginners who find Beginner to 5K Week 1 too hard. Graduates into Beginner to 5K."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "3 semanas de iniciación para principiantes que encuentran la semana 1 de C25K demasiado difícil. Finaliza en C25K."
+            "value": "3 semanas de iniciación para principiantes que encuentran la semana 1 de «De principiante a 5K» demasiado difícil. Lleva a «De principiante a 5K»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Programme d'initiation de 3 semaines pour les débutants qui trouvent la semaine 1 de C25K trop difficile. Débouche sur C25K."
+            "value": "Programme d'initiation de 3 semaines pour les débutants qui trouvent la semaine 1 de « Débutant jusqu'au 5 km » trop difficile. Débouche sur « Débutant jusqu'au 5 km »."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "3 semanas de iniciación para principiantes que atopan a semana 1 de C25K demasiado difícil. Termina en C25K."
+            "value": "3 semanas de iniciación para principiantes que atopan a semana 1 de «De principiante ao 5K» demasiado difícil. Leva a «De principiante ao 5K»."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Programa introdutório de 3 semanas para iniciantes que acham a semana 1 do C25K muito difícil. Continua no C25K."
+            "value": "Programa introdutório de 3 semanas para iniciantes que acham a semana 1 do “De iniciante aos 5 km” muito difícil. Continua no “De iniciante aos 5 km”."
           }
         },
         "ru": {
@@ -14313,7 +14313,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C25K 1. Haftayı çok zor bulan yeni başlayanlar için 3 haftalık başlangıç. C25K'ya geçiş sağlar."
+            "value": "Yeni Başlayanlara 5K programının 1. haftasını çok zor bulan yeni başlayanlar için 3 haftalık başlangıç. Yeni Başlayanlara 5K programına geçiş sağlar."
           }
         }
       }
@@ -14324,49 +14324,49 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vom Sofa zum 5K"
+            "value": "Einsteiger bis 5K"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couch to 5K"
+            "value": "Beginner to 5K"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Del sofá a 5K"
+            "value": "De principiante a 5K"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du canapé au 5 km"
+            "value": "Débutant jusqu'au 5 km"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do sofá ao 5K"
+            "value": "De principiante ao 5K"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do sofá aos 5 km"
+            "value": "De iniciante aos 5 km"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Бег на 5 км (C25K)"
+            "value": "Бег на 5 км"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Koltuğundan 5K'ya"
+            "value": "Yeni Başlayanlara 5K"
           }
         }
       }
@@ -14430,49 +14430,49 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vom Sofa zum 10K"
+            "value": "Einsteiger bis 10K"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couch to 10K"
+            "value": "Beginner to 10K"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Del sofá a 10K"
+            "value": "De principiante a 10K"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du canapé au 10 km"
+            "value": "Débutant jusqu'au 10 km"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do sofá ao 10K"
+            "value": "De principiante ao 10K"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do sofá aos 10 km"
+            "value": "De iniciante aos 10 km"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Бег на 10 км (C210K)"
+            "value": "Бег на 10 км"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Koltuğundan 10K'ya"
+            "value": "Yeni Başlayanlara 10K"
           }
         }
       }
@@ -14589,37 +14589,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "6-wöchige Brücke für C25K-Absolventen, die noch nicht bereit sind, direkt zu C210K zu wechseln."
+            "value": "6-wöchige Brücke für Absolventen von „Einsteiger bis 5K“, die noch nicht bereit sind, direkt zu „Einsteiger bis 10K“ zu wechseln."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "6-week bridge for C25K graduates not ready to jump straight to C210K."
+            "value": "6-week bridge for Beginner to 5K graduates not ready to jump straight to Beginner to 10K."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "transición de 6 semanas para quienes han realizado C25K pero que no se sienten preparados para ir directamente a C210K."
+            "value": "transición de 6 semanas para quienes han completado «De principiante a 5K» pero no se sienten preparados para ir directamente a «De principiante a 10K»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transition de 6 semaines pour les diplômés de C25K qui ne sont pas encore prêts à passer directement au C210K."
+            "value": "Transition de 6 semaines pour ceux qui ont terminé « Débutant jusqu'au 5 km » mais ne sont pas encore prêts à passer directement à « Débutant jusqu'au 10 km »."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "transición de 6 semanas para persoas que completaron C25K pero que non van directas ao C210K."
+            "value": "transición de 6 semanas para persoas que completaron «De principiante ao 5K» pero que non van directas a «De principiante ao 10K»."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ponte de 6 semanas para quem concluiu o C25K, mas ainda não está pronto para partir direto para o C210K."
+            "value": "Ponte de 6 semanas para quem concluiu o “De iniciante aos 5 km”, mas ainda não está pronto para partir direto para o “De iniciante aos 10 km”."
           }
         },
         "ru": {
@@ -14631,7 +14631,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C25K mezunları olup doğrudan C210K'ya geçmeye hazır olmayanlar için 6 haftalık köprü programı."
+            "value": "Yeni Başlayanlara 5K programını bitirip doğrudan Yeni Başlayanlara 10K programına geçmeye hazır olmayanlar için 6 haftalık köprü programı."
           }
         }
       }
@@ -14854,37 +14854,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nach Abschluss von C25K"
+            "value": "Nach Abschluss von „Einsteiger bis 5K“"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After completing C25K"
+            "value": "After completing Beginner to 5K"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Después de completar C25K"
+            "value": "Después de completar «De principiante a 5K»"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Après avoir terminé C25K"
+            "value": "Après avoir terminé « Débutant jusqu'au 5 km »"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Despois de completar C25K"
+            "value": "Despois de completar «De principiante ao 5K»"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Após concluir o C25K"
+            "value": "Após concluir o “De iniciante aos 5 km”"
           }
         },
         "ru": {
@@ -14896,7 +14896,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C25K tamamlandıktan sonra"
+            "value": "Yeni Başlayanlara 5K tamamlandıktan sonra"
           }
         }
       }
@@ -14907,37 +14907,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nach Abschluss von B210K oder C25K"
+            "value": "Nach Abschluss von „Brücke zu 10K“ oder „Einsteiger bis 5K“"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After completing B210K or C25K"
+            "value": "After completing Bridge to 10K or Beginner to 5K"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Después de completar B210K o C25K"
+            "value": "Después de completar «Cambiar a 10K» o «De principiante a 5K»"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Après avoir terminé B210K ou C25K"
+            "value": "Après avoir terminé « Pont vers 10K » ou « Débutant jusqu'au 5 km »"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Despois de completar B210K ou C25K"
+            "value": "Despois de completar «Cambiar ao 10K» ou «De principiante ao 5K»"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Após concluir o B210K ou o C25K"
+            "value": "Após concluir a “Ponte para os 10K” ou o “De iniciante aos 5 km”"
           }
         },
         "ru": {
@@ -14949,7 +14949,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "B210K veya C25K tamamlandıktan sonra"
+            "value": "10K'ya Köprü veya Yeni Başlayanlara 5K tamamlandıktan sonra"
           }
         }
       }
@@ -16011,49 +16011,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I just finished %@ with C2K, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/c2k/"
+            "value": "I just finished %@ with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/c2k/"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich habe gerade %@ mit C2K geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/c2k/"
+            "value": "Ich habe gerade %@ mit Starting Line geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/c2k/"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acabo de terminar %@ con C2K, un entrenador de carrera gratuito y de código abierto, sin anuncios ni rastreo: https://hackerapps.com/apps/c2k/"
+            "value": "Acabo de terminar %@ con Starting Line, un entrenador de carrera gratuito y de código abierto, sin anuncios ni rastreo: https://hackerapps.com/apps/c2k/"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je viens de terminer %@ avec C2K, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/c2k/"
+            "value": "Je viens de terminer %@ avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/c2k/"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acabo de rematar %@ con C2K, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/c2k/"
+            "value": "Acabo de rematar %@ con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/c2k/"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acabei de concluir %@ com o C2K, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/"
+            "value": "Acabei de concluir %@ com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Я только что завершил(а) программу «%@» в C2K — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/c2k/"
+            "value": "Я только что завершил(а) программу «%@» в Starting Line — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/c2k/"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C2K ile %@ programını bitirdim. C2K reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/"
+            "value": "Starting Line ile %@ programını bitirdim. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/"
           }
         }
       }
@@ -16065,49 +16065,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rate C2K"
+            "value": "Rate Starting Line"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "C2K bewerten"
+            "value": "Starting Line bewerten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valorar C2K"
+            "value": "Valorar Starting Line"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noter C2K"
+            "value": "Noter Starting Line"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valorar C2K"
+            "value": "Valorar Starting Line"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avaliar o C2K"
+            "value": "Avaliar o Starting Line"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оценить C2K"
+            "value": "Оценить Starting Line"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C2K'yı değerlendir"
+            "value": "Starting Line'ı değerlendir"
           }
         }
       }

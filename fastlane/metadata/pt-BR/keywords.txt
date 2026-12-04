@@ -1,1 +1,1 @@
-correr,caminhada,intervalo,cronômetro,esteira,offline,privacidade,treino,programa,voz,cardio,gps
+iniciante,correr,corrida,caminhada,intervalo,treinador,fitness,offline,sem anúncios,gps,plano

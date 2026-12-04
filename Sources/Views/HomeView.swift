@@ -89,7 +89,7 @@ struct HomeView: View {
                     }
                 }
             }
-            .navigationTitle("C2K")
+            .navigationTitle("Starting Line")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { path.append(.contributors) } label: {

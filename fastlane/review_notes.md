@@ -35,19 +35,19 @@ content exists in this app, so none of those need to appear in the recording.
 
 - iPhone 17, iOS 26.6
 
-(C2K is restricted to iPhone via `TARGETED_DEVICE_FAMILY`, so an iPad isn't
+(Starting Line is restricted to iPhone via `TARGETED_DEVICE_FAMILY`, so an iPad isn't
 a relevant test target for this app.)
 
 **3. App description and target audience**
 
-C2K is a free, open-source running trainer that guides users from zero
+Starting Line is a free, open-source running trainer that guides users from zero
 running ability to running 5K, 10K, and beyond, using structured
-run/walk interval programs (based on the well-known "Couch to 5K" method)
+run/walk interval programs
 with audible voice coaching for each interval.
 
 Target audience: beginner and intermediate runners who want a structured,
 guided program rather than an unstructured GPS tracker — from complete
-beginners (Pre-C25K, Couch to 5K) through to runners building up long-run
+beginners (5K Starter, Beginner to 5K) through to runners building up long-run
 endurance (One Hour Runner, 5K Improver). The app solves the problem of
 knowing when to run vs. walk and for how long during a training plan,
 announced by voice so the runner doesn't need to look at the screen.
@@ -78,6 +78,6 @@ features, content, or pricing differences (the app has no purchases at all).
 
 **7. Regulated industry / protected material**
 
-Not applicable. C2K is a general-fitness training app, not a medical or
+Not applicable. Starting Line is a general-fitness training app, not a medical or
 regulated-industry product, and contains no licensed or protected
 third-party material.

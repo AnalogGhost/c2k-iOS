@@ -79,8 +79,8 @@ enum Programs {
         ]
         return WorkoutPlan(
             programId: idPreC25K,
-            displayName: "Pre-C25K",
-            description: "3-week starter for beginners who find Week 1 of C25K too hard. Graduates into C25K.",
+            displayName: "5K Starter",
+            description: "3-week starter for beginners who find Week 1 of Beginner to 5K too hard. Graduates into Beginner to 5K.",
             weeks: weeks,
             prerequisite: nil
         )
@@ -112,7 +112,7 @@ enum Programs {
         ]
         return WorkoutPlan(
             programId: idC25K,
-            displayName: "Couch to 5K",
+            displayName: "Beginner to 5K",
             description: "9-week program to run 5K. Start here — no fitness required.",
             weeks: weeks,
             prerequisite: nil
@@ -132,10 +132,10 @@ enum Programs {
         ]
         return WorkoutPlan(
             programId: idC210K,
-            displayName: "Couch to 10K",
-            description: "14-week program to run 10K. Continues where C25K ends.",
+            displayName: "Beginner to 10K",
+            description: "14-week program to run 10K. Continues where Beginner to 5K ends.",
             weeks: weeks,
-            prerequisite: "After completing C25K"
+            prerequisite: "After completing Beginner to 5K"
         )
     }
 
@@ -153,9 +153,9 @@ enum Programs {
         return WorkoutPlan(
             programId: idB210K,
             displayName: "Bridge to 10K",
-            description: "6-week bridge for C25K graduates not ready to jump straight to C210K.",
+            description: "6-week bridge for Beginner to 5K graduates not ready to jump straight to Beginner to 10K.",
             weeks: weeks,
-            prerequisite: "After completing C25K"
+            prerequisite: "After completing Beginner to 5K"
         )
     }
 
@@ -169,7 +169,7 @@ enum Programs {
             displayName: "One Hour Runner",
             description: "13-week progression from 30 to 60 minutes of continuous running.",
             weeks: weeks,
-            prerequisite: "After completing B210K or C25K"
+            prerequisite: "After completing Bridge to 10K or Beginner to 5K"
         )
     }
 
