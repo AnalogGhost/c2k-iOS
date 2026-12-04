@@ -1,12 +1,14 @@
-# Privacy Policy for C2K
+# Privacy Policy for Starting Line
 
-*Last updated: July 30, 2026*
+*Last updated: December 4, 2026*
 
-C2K is a free, open-source running trainer app for iOS. It does not collect, store, or transmit any personal data.
+Starting Line was previously called C2K. Only the name has changed; this policy is otherwise the same. The current copy is at https://hackerapps.com/apps/starting-line/privacy/ios/.
+
+Starting Line is a free, open-source running trainer app for iOS. It does not collect, store, or transmit any personal data.
 
 ## Data collection
 
-C2K collects no personal information. No account is required to use the app.
+Starting Line collects no personal information. No account is required to use the app.
 
 ## Local storage
 
@@ -18,7 +20,7 @@ If you enable GPS tracking, location data is used solely to calculate distance a
 
 ## Third parties
 
-C2K contains no ads, no analytics, no crash reporting, and no third-party SDKs. It makes no network requests.
+Starting Line contains no ads, no analytics, no crash reporting, and no third-party SDKs. It makes no network requests.
 
 ## Contact
 
