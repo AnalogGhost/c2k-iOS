@@ -37,6 +37,15 @@ final class ShareCardTests: XCTestCase {
         XCTAssertEqual(stats.date, session.startedAt)
     }
 
+    func testAFinishedCustomWorkoutIsNeverAFinishedProgram() {
+        let session = WorkoutSession(programId: "CUSTOM_180_60_8_11", week: 1, day: 1)
+        session.completed = true
+        let stats = ShareCardStats.of(session: session)
+        XCTAssertFalse(stats.finishedProgram)
+        XCTAssertNil(stats.weekDayLabel)
+        XCTAssertEqual(stats.programName, "Run 3:00, walk 1:00 × 8")
+    }
+
     func testAStoppedLastDayOrAnOrdinaryDayIsNot() {
         let stopped = WorkoutSession(programId: Programs.idC25K, week: 9, day: 3)
         stopped.completed = false

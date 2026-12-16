@@ -3,11 +3,11 @@ import XCTest
 
 final class ProgramsTests: XCTestCase {
 
-    func testAllReturnsAllSixPrograms() {
+    func testAllReturnsEveryProgram() {
         let ids = Set(Programs.all().map(\.programId))
         XCTAssertEqual(ids, [
             Programs.idPreC25K, Programs.idC25K, Programs.idC210K,
-            Programs.idB210K, Programs.idOHR, Programs.idFiveKI,
+            Programs.idB210K, Programs.idOHR, Programs.idFiveKI, Programs.idBHM,
         ])
     }
 
@@ -24,6 +24,57 @@ final class ProgramsTests: XCTestCase {
         XCTAssertEqual(Programs.b210K.totalWeeks, 6)
         XCTAssertEqual(Programs.oneHourRunner.totalWeeks, 13)
         XCTAssertEqual(Programs.fiveKImprover.totalWeeks, 8)
+        XCTAssertEqual(Programs.bridgeToHalf.totalWeeks, 12)
+    }
+
+    // MARK: - Bridge to Half Marathon
+
+    private func minutes(_ type: IntervalType, _ day: WorkoutDay) -> Int {
+        day.intervals.filter { $0.type == type }.map(\.durationSeconds).reduce(0, +) / 60
+    }
+
+    func testBridgeToHalfShortDaysAreContinuousRuns() {
+        for week in Programs.bridgeToHalf.weeks {
+            for day in week.prefix(2) {
+                XCTAssertEqual(day.intervals.map(\.type), [.warmup, .run, .cooldown], "W\(day.week)D\(day.day)")
+            }
+        }
+    }
+
+    func testBridgeToHalfLongRunsWalkOneMinuteEveryNine() {
+        let longRuns = Programs.bridgeToHalf.weeks.map { $0[2] }
+        let totals = longRuns.map { minutes(.run, $0) + minutes(.walk, $0) }
+        XCTAssertEqual(totals, [65, 70, 77, 60, 84, 92, 100, 75, 110, 120, 75, 60])
+        for day in longRuns {
+            let middle = day.intervals.dropFirst().dropLast()
+            XCTAssertEqual(day.intervals.first?.type, .warmup)
+            XCTAssertEqual(day.intervals.last?.type, .cooldown)
+            XCTAssertEqual(middle.last?.type, .run, "long run ends on a run, W\(day.week)")
+            for interval in middle.dropLast() {
+                XCTAssertEqual(interval.durationSeconds, interval.type == .run ? 540 : 60, "W\(day.week)")
+            }
+            XCTAssertTrue((300...840).contains(middle.last!.durationSeconds), "W\(day.week)")
+        }
+    }
+
+    func testBridgeToHalfPeaksAtTwoHoursInWeekTenThenTapers() {
+        let longest = Programs.bridgeToHalf.weeks.map { $0[2].totalDurationSeconds }
+        XCTAssertEqual(longest.firstIndex(of: longest.max()!), 9)
+        XCTAssertEqual(longest[9], (120 + 10) * 60)
+        XCTAssertTrue(longest[10] < longest[9] && longest[11] < longest[10])
+    }
+
+    // Frandsen et al., BJSM 2025: a single run more than 10% longer than the longest of the
+    // previous 30 days went with more overuse injuries. The first long run starts from the
+    // 60-minute run the prerequisite asks for.
+    func testBridgeToHalfNoLongRunJumpsMoreThanTenPercentOverTheLastThirtyDays() {
+        let longRuns = [60 * 60] + Programs.bridgeToHalf.weeks.map { week in
+            week[2].intervals.filter { $0.type == .run || $0.type == .walk }.map(\.durationSeconds).reduce(0, +)
+        }
+        for i in 1..<longRuns.count {
+            let previous = longRuns[max(0, i - 4)..<i].max()!
+            XCTAssertLessThanOrEqual(Double(longRuns[i]), Double(previous) * 1.1, "week \(i)")
+        }
     }
 
     func testEveryWeekHasThreeDays() {

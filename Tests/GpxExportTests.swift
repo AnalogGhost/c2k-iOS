@@ -26,6 +26,22 @@ final class GpxExportTests: XCTestCase {
         ))
     }
 
+    func testACustomWorkoutIsNamedByItsPattern() {
+        let s = WorkoutSession(programId: "CUSTOM_180_60_8_11", week: 1, day: 1)
+        container.mainContext.insert(s)
+        let gpx = GpxExport.gpx(session: s, points: [])
+        XCTAssertTrue(gpx.contains("<name>Starting Line Run 3:00, walk 1:00 × 8</name>"), gpx)
+    }
+
+    func testCsvQuotesACustomWorkoutNameSoItsCommaStaysInOneColumn() {
+        let program = session(startedAt: Date(timeIntervalSince1970: 0))
+        let custom = WorkoutSession(programId: "CUSTOM_180_60_8_11", week: 1, day: 1)
+        container.mainContext.insert(custom)
+        let rows = buildCsv(sessions: [program, custom]).components(separatedBy: "\n")
+        XCTAssertTrue(rows[1].hasPrefix("Beginner to 5K,3,2,"), rows[1])
+        XCTAssertTrue(rows[2].hasPrefix("\"Run 3:00, walk 1:00 × 8\",1,1,"), rows[2])
+    }
+
     func testFileNameHasWeekDayAndLocalStartTime() {
         // 2026-11-16T10:30:00Z
         let s = session(startedAt: Date(timeIntervalSince1970: 1_794_825_000))

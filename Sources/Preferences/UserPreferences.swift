@@ -48,6 +48,29 @@ final class UserPreferences {
         didSet { defaults.set(lastProgramId, forKey: "last_program_id") }
     }
 
+    /// The runner's saved custom workouts, newest first.
+    var customWorkouts: [CustomWorkout] = UserPreferences.decodeCustomWorkouts(
+        UserDefaults.standard.stringArray(forKey: "custom_workouts")
+    ) {
+        didSet { defaults.set(customWorkouts.map(\.id), forKey: "custom_workouts") }
+    }
+
+    static let maxCustomWorkouts = 20
+
+    /// Saves `workout` to the top of the list, moving it up if it's already there.
+    func saveCustomWorkout(_ workout: CustomWorkout) {
+        customWorkouts = Array(([workout] + customWorkouts.filter { $0 != workout }).prefix(Self.maxCustomWorkouts))
+    }
+
+    func deleteCustomWorkout(_ workout: CustomWorkout) {
+        customWorkouts.removeAll { $0 == workout }
+    }
+
+    static func decodeCustomWorkouts(_ stored: [String]?) -> [CustomWorkout] {
+        var seen = Set<CustomWorkout>()
+        return (stored ?? []).compactMap(CustomWorkout.parse).filter { seen.insert($0).inserted }
+    }
+
     var ttsVolume: Float = {
         (UserDefaults.standard.object(forKey: "tts_volume") as? Float) ?? 1.0
     }() {

@@ -30,7 +30,7 @@ struct WorkoutView: View {
     private var isLandscape: Bool { verticalSizeClass == .compact }
 
     private var navigationTitleText: String {
-        let weekDay = String(format: String(localized: "history_week_day"), week, day)
+        guard let weekDay = Programs.weekDayLabel(programId: programId, week: week, day: day) else { return programName }
         return String(format: String(localized: "workout_title"), programName, weekDay)
     }
 
@@ -163,7 +163,7 @@ struct WorkoutView: View {
         let stats = ShareCardStats(programName: programName, week: week, day: day,
                                    finishedProgram: celebration == .programFinished,
                                    durationSeconds: elapsed, distanceMeters: workoutManager.distanceMeters,
-                                   date: .now)
+                                   date: .now, custom: CustomWorkout.isCustom(programId))
         shareCard = (stats, RouteOutline.normalized(points))
     }
 

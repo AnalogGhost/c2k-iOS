@@ -105,6 +105,15 @@ final class BackupTests: XCTestCase {
         XCTAssertEqual(try transfer(from: source, to: target), 1)
     }
 
+    func testCustomWorkoutsSurviveExportAndImport() throws {
+        let (source, sourceContext) = try makeRepository()
+        let (target, targetContext) = try makeRepository()
+        addSession(sourceContext, startedAt: 1_000_000, programId: "CUSTOM_180_60_8_11")
+        addSession(sourceContext, startedAt: 2_000_000, programId: "CUSTOM_not_valid")
+        XCTAssertEqual(try transfer(from: source, to: target), 1)
+        XCTAssertEqual(sessions(targetContext).map(\.programId), ["CUSTOM_180_60_8_11"])
+    }
+
     func testAFileThatIsNotABackupIsRejected() {
         for text in ["not json", #"{"sessions": []}"#,
                      #"{"format": "c2k-backup", "version": 1, "sessions": [{"programId": "C25K"}]}"#] {

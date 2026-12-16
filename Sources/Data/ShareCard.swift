@@ -11,6 +11,12 @@ struct ShareCardStats: Equatable {
     let durationSeconds: Int
     let distanceMeters: Double
     let date: Date
+    /// A custom workout, which has no week or day to show.
+    var custom = false
+
+    var weekDayLabel: String? {
+        custom ? nil : String(format: String(localized: "history_week_day"), week, day)
+    }
 
     /// Average pace over the whole workout, walks included, or nil without a usable distance.
     var paceSecondsPerKm: Int? {
@@ -22,9 +28,9 @@ struct ShareCardStats: Equatable {
         let plan = Programs.byId(session.programId)
         let lastDay = session.week == plan.totalWeeks && session.day == plan.weeks.last?.last?.day
         return ShareCardStats(programName: plan.localizedName, week: session.week, day: session.day,
-                              finishedProgram: session.completed && lastDay,
+                              finishedProgram: session.completed && lastDay && !CustomWorkout.isCustom(session.programId),
                               durationSeconds: session.durationSeconds, distanceMeters: session.distanceMeters,
-                              date: session.startedAt)
+                              date: session.startedAt, custom: CustomWorkout.isCustom(session.programId))
     }
 }
 

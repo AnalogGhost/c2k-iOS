@@ -4,7 +4,7 @@ import XCTest
 // UserPreferences reads and writes UserDefaults.standard directly, so these tests save the
 // keys they touch and put them back afterwards.
 final class UserPreferencesTests: XCTestCase {
-    private let keys = ["periodic_time_cues", "periodic_time_cue_interval", "skip_warmup_cooldown", "skip_warmup", "skip_cooldown", "countdown_warning_2_enabled", "cue_style", "repeated_week", "progression_dismissed_at", "smartwatch_cues"]
+    private let keys = ["periodic_time_cues", "periodic_time_cue_interval", "skip_warmup_cooldown", "skip_warmup", "skip_cooldown", "countdown_warning_2_enabled", "cue_style", "repeated_week", "progression_dismissed_at", "smartwatch_cues", "custom_workouts"]
     private var saved: [String: Any] = [:]
 
     override func setUp() {
@@ -143,5 +143,24 @@ final class UserPreferencesTests: XCTestCase {
         let reloaded = UserPreferences()
         XCTAssertFalse(reloaded.skipWarmup)
         XCTAssertFalse(reloaded.periodicTimeCues)
+    }
+
+    func testSavingACustomWorkoutPutsItFirstMovesARepeatUpAndKeepsTheNewest20() {
+        let prefs = UserPreferences()
+        let a = CustomWorkout(runSeconds: 180, walkSeconds: 60, repeats: 8)!
+        let b = a.with(repeats: 3)
+        prefs.saveCustomWorkout(a)
+        prefs.saveCustomWorkout(b)
+        XCTAssertEqual(prefs.customWorkouts, [b, a])
+        prefs.saveCustomWorkout(a)
+        XCTAssertEqual(prefs.customWorkouts, [a, b])
+        XCTAssertEqual(UserPreferences().customWorkouts, [a, b], "saved across launches")
+
+        for n in 1...25 { prefs.saveCustomWorkout(a.with(repeats: n)) }
+        XCTAssertEqual(prefs.customWorkouts.count, UserPreferences.maxCustomWorkouts)
+        XCTAssertEqual(prefs.customWorkouts.first?.repeats, 25)
+
+        prefs.deleteCustomWorkout(a.with(repeats: 25))
+        XCTAssertFalse(prefs.customWorkouts.contains(a.with(repeats: 25)))
     }
 }

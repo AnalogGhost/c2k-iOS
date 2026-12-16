@@ -38,13 +38,19 @@ final class ProgramSummaryTests: XCTestCase {
 
     // MARK: - Next programs
 
-    func testEveryProgramButOneHourRunnerSuggestsAnother() {
+    func testEveryProgramButBridgeToHalfSuggestsAnother() {
         for plan in Programs.all() {
             let next = Programs.nextPrograms(after: plan.programId)
             XCTAssertFalse(next.contains(plan.programId), plan.programId)
-            XCTAssertEqual(next.isEmpty, plan.programId == Programs.idOHR, plan.programId)
+            XCTAssertEqual(next.isEmpty, plan.programId == Programs.idBHM, plan.programId)
             for id in next { XCTAssertTrue(Programs.all().contains { $0.programId == id }, id) }
         }
+    }
+
+    func testOneHourRunnerAndTheTenKProgramsLeadToBridgeToHalf() {
+        XCTAssertEqual(Programs.nextPrograms(after: Programs.idOHR), [Programs.idBHM])
+        XCTAssertTrue(Programs.nextPrograms(after: Programs.idB210K).contains(Programs.idBHM))
+        XCTAssertTrue(Programs.nextPrograms(after: Programs.idC210K).contains(Programs.idBHM))
     }
 
     func testPreC25KLeadsToCouchTo5K() {

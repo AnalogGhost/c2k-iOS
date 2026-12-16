@@ -49,7 +49,7 @@ struct ShareCardCanvas: View {
     private var subtitle: String {
         let date = stats.date.formatted(date: .abbreviated, time: .omitted)
         if stats.finishedProgram { return date }
-        let weekDay = String(format: String(localized: "history_week_day"), stats.week, stats.day)
+        guard let weekDay = stats.weekDayLabel else { return date }
         return "\(weekDay)  ·  \(date)"
     }
 

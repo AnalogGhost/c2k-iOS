@@ -176,15 +176,14 @@ final class SessionRepository {
     /// Adds a backup's workouts to the history, all or none. Merges rather than replaces: a
     /// workout already here (same program and start time) is skipped, so importing the same file
     /// twice, or into a phone that's already been used, does no harm. Workouts from a program this
-    /// version doesn't have are skipped too. Returns how many workouts were added.
+    /// version doesn't have are skipped too (custom workouts are kept). Returns how many workouts were added.
     func importBackup(_ backup: Backup) throws -> Int {
         struct Key: Hashable { let programId: String; let startedAt: Int64 }
         let existingSessions = try context.fetch(FetchDescriptor<WorkoutSession>())
         var existing = Set(existingSessions.map { Key(programId: $0.programId, startedAt: $0.startedAt.millisecondsSince1970) })
-        let knownPrograms = Set(Programs.all().map(\.programId))
         var added = 0
         for item in backup.sessions {
-            guard knownPrograms.contains(item.programId), item.week >= 1, item.day >= 1,
+            guard Programs.isKnown(item.programId), item.week >= 1, item.day >= 1,
                   existing.insert(Key(programId: item.programId, startedAt: item.startedAt)).inserted
             else { continue }
             let session = WorkoutSession(programId: item.programId, week: item.week, day: item.day)

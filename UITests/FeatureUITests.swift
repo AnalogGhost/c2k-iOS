@@ -220,6 +220,83 @@ final class FeatureUITests: XCTestCase {
         XCTAssertTrue(app.buttons["day-1-1"].waitForExistence(timeout: 10), "Bridge to 10K didn't open")
     }
 
+    func testBridgeToHalfMarathonIsListedAndOpens() {
+        launch()
+        let card = app.buttons["program-BHM"]
+        scrollTo(card)
+        XCTAssertTrue(card.isHittable)
+        XCTAssertTrue(app.buttons["program-custom"].exists)
+        let list = XCTAttachment(screenshot: app.screenshot())
+        list.name = "bhm-home"; list.lifetime = .keepAlways
+        add(list)
+
+        card.tap()
+        XCTAssertTrue(app.buttons["day-1-3"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Bridge to Half Marathon"].exists)
+        app.buttons["day-1-3"].tap()
+        XCTAssertTrue(app.buttons["start-workout"].waitForExistence(timeout: 10))
+        let preview = XCTAttachment(screenshot: app.screenshot())
+        preview.name = "bhm-long-run"; preview.lifetime = .keepAlways
+        add(preview)
+    }
+
+    func testACustomWorkoutRunsWithoutACelebration() {
+        launch(["--fast-workout"])
+        let custom = app.buttons["program-custom"]
+        scrollTo(custom)
+        custom.tap()
+        XCTAssertTrue(element("custom-run-value").waitForExistence(timeout: 10))
+        XCTAssertEqual(element("custom-run-value").label, "1:00")
+        app.buttons["custom-run-more"].tap()
+        app.buttons["custom-repeats-less"].tap()
+        XCTAssertEqual(element("custom-run-value").label, "1:30")
+        XCTAssertEqual(element("custom-repeats-value").label, "× 7")
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "custom-workout"; shot.lifetime = .keepAlways
+        add(shot)
+
+        app.buttons["custom-start"].tap()
+        XCTAssertTrue(element("workout-complete-title").waitForExistence(timeout: 60), "the workout didn't finish")
+        XCTAssertEqual(element("workout-complete-title").label, "Workout Complete!")
+        XCTAssertFalse(element("celebration-totals").exists)
+        let done = XCTAttachment(screenshot: app.screenshot())
+        done.name = "custom-workout-done"; done.lifetime = .keepAlways
+        add(done)
+
+        // Back home: the recent row names the pattern, with no week and day.
+        let name = "Run 1:30, walk 1:30 × 7"
+        app.buttons["Done"].tap()
+        let recent = app.staticTexts[name]
+        scrollTo(recent, maxSwipes: 12)
+        XCTAssertTrue(recent.waitForExistence(timeout: 10), "no recent row for the custom workout")
+        XCTAssertFalse(app.staticTexts["Week 1, Day 1  ·  \(name)"].exists)
+
+        // History lists it the same way.
+        open("nav-history", screen: "screen-history")
+        let row = app.staticTexts[name]
+        scrollTo(row, maxSwipes: 12)
+        XCTAssertTrue(row.exists, "no history row for the custom workout")
+        let history = XCTAttachment(screenshot: app.screenshot())
+        history.name = "custom-workout-history"; history.lifetime = .keepAlways
+        add(history)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        // The builder saved it: it loads back into the editor and can be swiped away.
+        let custom2 = app.buttons["program-custom"]
+        scrollTo(custom2)
+        custom2.tap()
+        let saved = app.staticTexts[name].firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 10), "the workout wasn't saved")
+        let savedShot = XCTAttachment(screenshot: app.screenshot())
+        savedShot.name = "custom-workout-saved"; savedShot.lifetime = .keepAlways
+        add(savedShot)
+        saved.swipeLeft()
+        app.buttons["Delete workout"].tap()
+        let gone = NSPredicate(format: "exists == false")
+        expectation(for: gone, evaluatedWith: app.staticTexts["Saved workouts"])
+        waitForExpectations(timeout: 5)
+    }
+
     func testAnOrdinaryWorkoutIsNotCelebrated() {
         finishWorkout(week: 4, day: 1)
         XCTAssertEqual(element("workout-complete-title").label, "Workout Complete!")

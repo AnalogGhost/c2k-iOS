@@ -18,6 +18,8 @@ enum CelebrationTrigger {
     static func celebration(after state: WorkoutState, plan: WorkoutPlan, week: Int, day: Int,
                             weekThreeCelebrated: Bool) -> Celebration? {
         guard case .completed(_, _, let skippedRun) = state, !skippedRun else { return nil }
+        // A custom workout is a one-day plan; finishing it isn't finishing a program.
+        if CustomWorkout.isCustom(plan.programId) { return nil }
         if isLastDay(of: plan, week: week, day: day) { return .programFinished }
         if !weekThreeCelebrated, plan.weeks.count >= 3, week == 3, day == plan.weeks[2].last?.day {
             return .weekThree

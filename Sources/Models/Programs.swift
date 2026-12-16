@@ -6,6 +6,7 @@ enum Programs {
     static let idB210K = "B210K"
     static let idOHR   = "OHR"
     static let idFiveKI = "5KI"
+    static let idBHM   = "BHM"
 
     static let preC25K       = buildPreC25K()
     static let c25K          = buildC25K()
@@ -13,6 +14,7 @@ enum Programs {
     static let b210K         = buildB210K()
     static let oneHourRunner = buildOneHourRunner()
     static let fiveKImprover = buildFiveKImprover()
+    static let bridgeToHalf  = buildBridgeToHalf()
 
     static func byId(_ id: String) -> WorkoutPlan {
         switch id {
@@ -22,8 +24,28 @@ enum Programs {
         case idB210K:  return b210K
         case idOHR:    return oneHourRunner
         case idFiveKI: return fiveKImprover
-        default: fatalError("Unknown program: \(id)")
+        case idBHM:    return bridgeToHalf
+        default:
+            guard let custom = CustomWorkout.parse(id) else { fatalError("Unknown program: \(id)") }
+            return custom.plan
         }
+    }
+
+    /// Whether this version can run `id`: a built-in program or a valid custom workout.
+    static func isKnown(_ id: String) -> Bool {
+        all().contains { $0.programId == id } || CustomWorkout.parse(id) != nil
+    }
+
+    /// The name a runner sees for any program id: a built-in program's translated name, a custom
+    /// workout's pattern, or the raw id for a program this version doesn't have.
+    static func localizedName(for id: String) -> String {
+        isKnown(id) ? byId(id).localizedName : id
+    }
+
+    /// "Week 2, Day 3", or nil for a custom workout, which has no weeks.
+    static func weekDayLabel(programId: String, week: Int, day: Int) -> String? {
+        CustomWorkout.isCustom(programId) ? nil
+            : String(format: String(localized: "history_week_day"), week, day)
     }
 
     /// The programs to suggest once `programId` is finished, the closest fit first.
@@ -31,14 +53,15 @@ enum Programs {
         switch programId {
         case idPreC25K:        return [idC25K]
         case idC25K:           return [idB210K, idFiveKI]
-        case idB210K, idC210K: return [idOHR, idFiveKI]
+        case idB210K, idC210K: return [idOHR, idBHM, idFiveKI]
+        case idOHR:            return [idBHM]
         case idFiveKI:         return [idB210K]
         default:               return []
         }
     }
 
     static func all() -> [WorkoutPlan] {
-        [preC25K, c25K, c210K, b210K, oneHourRunner, fiveKImprover]
+        [preC25K, c25K, c210K, b210K, oneHourRunner, fiveKImprover, bridgeToHalf]
     }
 
     // MARK: - Helpers
@@ -192,6 +215,51 @@ enum Programs {
             description: "8-week speed and stamina program for runners who can already complete 5K.",
             weeks: weeks,
             prerequisite: "For runners who can already complete 5K"
+        )
+    }
+
+    // MARK: - Bridge to Half Marathon
+    // 12 weeks for runners who can already run for 60 minutes (issue #55). Two shorter
+    // continuous runs and one long run a week. The long run has a 1-minute walk after every
+    // 9 minutes of running and builds to 2 hours in week 10, then tapers over weeks 11-12 so
+    // a runner could race at the end. Weeks 4 and 8 are lighter. No long run is more than 10%
+    // longer than the longest of the previous 30 days: single-run spikes beyond that went with
+    // more overuse injuries in Frandsen et al., BJSM 2025.
+
+    /// A long run of `minutes` in total: run 9 / walk 1 blocks, ending on a 5–14 minute run.
+    private static func longRun(_ minutes: Int) -> [Interval] {
+        let blocks = (minutes - 5) / 10
+        var result = [warmup()]
+        for _ in 0..<blocks { result += [run(540), walk(60)] }
+        result += [run((minutes - blocks * 10) * 60), cooldown()]
+        return result
+    }
+
+    private static func shortRun(_ minutes: Int) -> [Interval] {
+        [warmup(), run(minutes * 60), cooldown()]
+    }
+
+    private static func buildBridgeToHalf() -> WorkoutPlan {
+        // (day 1, day 2, long run) in minutes, excluding warm-up and cool-down.
+        let schedule: [(Int, Int, Int)] = [
+            (30, 30, 65), (30, 35, 70), (35, 35, 77),
+            (30, 30, 60),   // lighter
+            (35, 40, 84), (40, 40, 92), (40, 40, 100),
+            (30, 30, 75),   // lighter
+            (40, 45, 110),
+            (40, 40, 120),  // longest
+            (30, 35, 75),   // taper
+            (30, 30, 60),   // taper
+        ]
+        let weeks = schedule.enumerated().map { i, minutes in
+            [day(i + 1, 1, shortRun(minutes.0)), day(i + 1, 2, shortRun(minutes.1)), day(i + 1, 3, longRun(minutes.2))]
+        }
+        return WorkoutPlan(
+            programId: idBHM,
+            displayName: "Bridge to Half Marathon",
+            description: "12-week bridge from a 60-minute run to a 2-hour long run, the base for a first half marathon.",
+            weeks: weeks,
+            prerequisite: "For runners who can run for 60 minutes"
         )
     }
 }

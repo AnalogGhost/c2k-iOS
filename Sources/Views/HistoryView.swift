@@ -238,17 +238,17 @@ private struct SessionRow: View {
     let onShare: () -> Void
 
     private var displayName: String {
-        Programs.all().first(where: { $0.programId == session.programId })?.localizedName ?? session.programId
+        Programs.localizedName(for: session.programId)
     }
 
     var body: some View {
-        let weekDay = String(format: String(localized: "history_week_day"), session.week, session.day)
+        let weekDay = Programs.weekDayLabel(programId: session.programId, week: session.week, day: session.day)
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 if session.completed {
                     Image(systemName: "checkmark.circle.fill").foregroundColor(.greenText)
                 }
-                Text("\(displayName)  ·  \(weekDay)")
+                Text(weekDay.map { "\(displayName)  ·  \($0)" } ?? displayName)
                     .font(.headline)
                 Spacer()
                 if session.distanceMeters > 0 {
@@ -287,10 +287,12 @@ func formatDuration(_ totalSeconds: Int) -> String {
         : String(format: "%d:%02d", m, s)
 }
 
-private func buildCsv(sessions: [WorkoutSession]) -> String {
+func buildCsv(sessions: [WorkoutSession]) -> String {
     let header = "Program,Week,Day,Date,Duration,Distance_m,Completed"
     let rows = sessions.map { s in
-        let name = Programs.all().first(where: { $0.programId == s.programId })?.displayName ?? s.programId
+        let name = Programs.all().first(where: { $0.programId == s.programId })?.displayName
+            ?? CustomWorkout.parse(s.programId).map { "\"\($0.englishName)\"" }
+            ?? s.programId
         let date = s.startedAt.formatted(.iso8601.year().month().day().time(includingFractionalSeconds: false))
         return "\(name),\(s.week),\(s.day),\(date),\(formatDuration(s.durationSeconds)),\(Int(s.distanceMeters)),\(s.completed)"
     }

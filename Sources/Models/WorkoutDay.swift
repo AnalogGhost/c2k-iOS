@@ -29,8 +29,10 @@ struct WorkoutPlan {
 
     /// The day as it will actually be run: the one place the skip warm-up/cool-down preferences
     /// are applied, so the program grid, preview sheet, and the workout itself can't disagree.
+    /// A custom workout's own warm-up and cool-down switches already say what the runner wants.
     func workoutDay(week: Int, day: Int, skipWarmup: Bool, skipCooldown: Bool) -> WorkoutDay {
-        weeks[week - 1][day - 1].skipping(warmup: skipWarmup, cooldown: skipCooldown)
+        let day = weeks[week - 1][day - 1]
+        return CustomWorkout.isCustom(programId) ? day : day.skipping(warmup: skipWarmup, cooldown: skipCooldown)
     }
 
     /// The (week, day) to suggest next: the first uncompleted day *after* the latest completed

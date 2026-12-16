@@ -79,6 +79,19 @@ struct HomeView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("program-\(plan.programId)")
                     }
+                    Button {
+                        path.append(.customWorkout)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("custom_workout_title").font(.headline)
+                            Text("custom_workout_desc")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("program-custom")
                 }
 
                 if !recentSessions.isEmpty {
@@ -132,6 +145,8 @@ struct HomeView: View {
                     GuideView()
                 case .contributors:
                     ContributorsView()
+                case .customWorkout:
+                    CustomWorkoutView(path: $path)
                 }
             }
         }
@@ -273,11 +288,10 @@ private struct RecentSessionRow: View {
     let session: WorkoutSession
 
     var body: some View {
-        let displayName = Programs.all().first(where: { $0.programId == session.programId })?.localizedName
-            ?? session.programId
-        let weekDay = String(format: String(localized: "history_week_day"), session.week, session.day)
+        let displayName = Programs.localizedName(for: session.programId)
+        let weekDay = Programs.weekDayLabel(programId: session.programId, week: session.week, day: session.day)
         HStack {
-            Text("\(weekDay)  ·  \(displayName)")
+            Text(weekDay.map { "\($0)  ·  \(displayName)" } ?? displayName)
                 .font(.subheadline)
             Spacer()
             Text(session.startedAt, style: .date)
@@ -294,4 +308,5 @@ enum AppRoute: Hashable {
     case settings
     case guide
     case contributors
+    case customWorkout
 }

@@ -28,6 +28,11 @@ enum CoachingTips {
         6: "coaching_5ki_w6", 8: "coaching_5ki_w8",
     ]
 
+    private static let bhm: [Int: String] = [
+        1: "coaching_bhm_w1", 4: "coaching_bhm_w4", 6: "coaching_bhm_w6",
+        10: "coaching_bhm_w10", 12: "coaching_bhm_w12",
+    ]
+
     static func tip(programId: String, week: Int) -> String? {
         let key: String?
         switch programId {
@@ -36,6 +41,7 @@ enum CoachingTips {
         case Programs.idB210K:  key = b210k[week]
         case Programs.idOHR:    key = ohr[week]
         case Programs.idFiveKI: key = fiveKi[week]
+        case Programs.idBHM:    key = bhm[week]
         default: key = nil
         }
         return key.map { NSLocalizedString($0, comment: "") }
