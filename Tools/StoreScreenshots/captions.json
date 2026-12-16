@@ -15,7 +15,7 @@
     "en-US": [
       ["{Run.}|Walk.|Repeat.", "Beginner to 5K coaching that tells you when to switch."],
       ["No account.|{No trackers.}", "No sign-up, no ads, no analytics. Your runs stay on your iPhone."],
-      ["A plan|for every|{stage.}", "Six programs, from 30-second runs to a full hour."],
+      ["A plan|for every|{stage.}", "Seven programs, from 30-second runs to a 2-hour long run."],
       ["Tough week?|{Step back.}", "Stop the same workout early twice and Starting Line suggests the week before."],
       ["Cues over|your {music.}", "Spoken cues or vibration. Your music dips, then returns."],
       ["Your watch|{buzzes too.}", "Alerts arrive as notifications. No watch app needed."],
@@ -26,7 +26,7 @@
     "de-DE": [
       ["{Laufen.}|Gehen.|Wiederholen.", "Vom ersten Lauf bis 5 km, mit Ansagen für jeden Wechsel."],
       ["Kein Konto.|{Keine Tracker.}", "Keine Anmeldung, keine Werbung, keine Analyse. Deine Läufe bleiben auf deinem iPhone."],
-      ["Ein Plan|für jede|{Stufe.}", "Sechs Programme, von 30-Sekunden-Läufen bis zu einer vollen Stunde."],
+      ["Ein Plan|für jede|{Stufe.}", "Sieben Programme, von 30-Sekunden-Läufen bis zu einem 2-Stunden-Lauf."],
       ["Zu hart?|{Woche wiederholen.}", "Brichst du dasselbe Training zweimal ab, schlägt Starting Line die Woche davor vor."],
       ["Ansagen über|deiner {Musik.}", "Sprachansagen oder Vibration. Die Musik wird leiser und kommt zurück."],
       ["Auch deine|Uhr {vibriert.}", "Hinweise kommen als Benachrichtigung. Keine Uhr-App nötig."],
@@ -37,7 +37,7 @@
     "es-ES": [
       ["{Corre.}|Camina.|Repite.", "De tu primera carrera a los 5K, con avisos que te dicen cuándo cambiar."],
       ["Sin cuenta.|{Sin rastreadores.}", "Sin registro, sin anuncios, sin analíticas. Tus carreras se quedan en tu iPhone."],
-      ["Un plan|para cada|{etapa.}", "Seis programas, de carreras de 30 segundos a una hora completa."],
+      ["Un plan|para cada|{etapa.}", "Siete programas, de carreras de 30 segundos a una tirada larga de 2 horas."],
       ["¿Semana dura?|{Da un paso atrás.}", "Si dejas el mismo entrenamiento a medias dos veces, Starting Line te sugiere la semana anterior."],
       ["Avisos sobre|tu {música.}", "Voz o vibración. Tu música baja y luego vuelve."],
       ["Tu reloj|{también vibra.}", "Los avisos llegan como notificaciones. Sin app para el reloj."],
@@ -48,7 +48,7 @@
     "fr-FR": [
       ["{Courez.}|Marchez.|Recommencez.", "De la première course au 5 km, avec des signaux qui vous disent quand changer."],
       ["Sans compte.|{Sans traqueurs.}", "Ni inscription, ni pub, ni statistiques d'usage. Vos sorties restent sur votre iPhone."],
-      ["Un plan|pour chaque|{étape.}", "Six programmes, de 30 secondes de course à une heure complète."],
+      ["Un plan|pour chaque|{étape.}", "Sept programmes, de 30 secondes de course à une sortie longue de 2 heures."],
       ["Semaine dure ?|{Un pas en arrière.}", "Arrêtez deux fois la même séance avant la fin et Starting Line propose la semaine précédente."],
       ["Des signaux|sur votre {musique.}", "Voix ou vibration. Votre musique baisse, puis revient."],
       ["Votre montre|{vibre aussi.}", "Les alertes arrivent en notifications. Aucune app de montre requise."],
@@ -59,7 +59,7 @@
     "pt-BR": [
       ["{Corra.}|Caminhe.|Repita.", "Da primeira corrida aos 5K, com avisos que dizem quando trocar."],
       ["Sem conta.|{Sem rastreadores.}", "Sem cadastro, sem anúncios, sem análises. Suas corridas ficam no seu iPhone."],
-      ["Um plano|para cada|{fase.}", "Seis programas, de corridas de 30 segundos a uma hora inteira."],
+      ["Um plano|para cada|{fase.}", "Sete programas, de corridas de 30 segundos a um longão de 2 horas."],
       ["Semana difícil?|{Dê um passo atrás.}", "Interrompa o mesmo treino cedo duas vezes e o Starting Line sugere a semana anterior."],
       ["Avisos sobre|sua {música.}", "Voz ou vibração. Sua música abaixa e depois volta."],
       ["Seu relógio|{vibra também.}", "Os alertas chegam como notificações. Sem app no relógio."],
@@ -70,7 +70,7 @@
     "ru": [
       ["{Бег.}|Шаг.|Повтор.", "От первой пробежки до 5 км: подсказки скажут, когда сменить темп."],
       ["Без аккаунта.|{Без трекеров.}", "Без регистрации, рекламы и аналитики. Ваши пробежки остаются на iPhone."],
-      ["План|для каждого|{этапа.}", "Шесть программ: от 30-секундных пробежек до целого часа."],
+      ["План|для каждого|{этапа.}", "Семь программ: от 30-секундных пробежек до 2-часовой длительной."],
       ["Тяжёлая неделя?|{Шаг назад.}", "Дважды прервёте одну и ту же тренировку — Starting Line предложит предыдущую неделю."],
       ["Подсказки|поверх {музыки.}", "Голос или вибрация. Музыка стихает, а потом возвращается."],
       ["Часы тоже|{вибрируют.}", "Оповещения приходят как уведомления. Приложение для часов не нужно."],
@@ -81,7 +81,7 @@
     "tr": [
       ["{Koş.}|Yürü.|Tekrarla.", "İlk koşudan 5K'ya, ne zaman geçeceğini söyleyen uyarılarla."],
       ["Hesap yok.|{İzleyici yok.}", "Kayıt yok, reklam yok, analiz yok. Koşuların iPhone'unda kalır."],
-      ["Her seviye|için bir|{plan.}", "30 saniyelik koşulardan tam bir saate, altı program."],
+      ["Her seviye|için bir|{plan.}", "30 saniyelik koşulardan 2 saatlik uzun koşuya, yedi program."],
       ["Zor bir hafta mı?|{Bir adım geri.}", "Aynı antrenmanı iki kez erken bırakırsan Starting Line bir önceki haftayı önerir."],
       ["Uyarılar|müziğin {üstünde.}", "Ses veya titreşim. Müzik kısılır, sonra geri gelir."],
       ["Saatin de|{titreşir.}", "Uyarılar bildirim olarak gelir. Saat uygulaması gerekmez."],

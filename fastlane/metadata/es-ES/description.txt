@@ -1,4 +1,4 @@
-Starting Line es un entrenador de carrera sin conexión que lleva a principiantes desde su primera carrera hasta correr 5K, 10K y más allá. Incluye los seis programas de entrenamiento, sin suscripción, sin compras dentro de la app y sin cuenta. Las indicaciones por voz te guían en cada entrenamiento sin tener que mirar el móvil, y tus entrenamientos se quedan en tu dispositivo salvo que exportes una copia de seguridad. Starting Line es gratuito y de código abierto, sin anuncios ni rastreo.
+Starting Line es un entrenador de carrera sin conexión que lleva a principiantes desde su primera carrera hasta correr 5K, 10K y más allá. Incluye los siete programas de entrenamiento, sin suscripción, sin compras dentro de la app y sin cuenta. Las indicaciones por voz te guían en cada entrenamiento sin tener que mirar el móvil, y tus entrenamientos se quedan en tu dispositivo salvo que exportes una copia de seguridad. Starting Line es gratuito y de código abierto, sin anuncios ni rastreo.
 
 Programas:
 • Iniciación al 5K — inicio suave de 3 semanas para principiantes absolutos
@@ -6,6 +6,7 @@ Programas:
 • Cambiar a 10K — puente de 6 semanas para quienes completaron De principiante a 5K
 • De principiante a 10K — programa de 14 semanas, continúa desde De principiante a 5K
 • One Hour Runner — progresión de 13 semanas de 30 a 60 minutos de carrera continua
+• Bridge to Half Marathon — puente de 12 semanas de una carrera de 60 minutos a una tirada larga de 2 horas
 • 5K Improver — programa de 8 semanas de velocidad y resistencia para corredores que ya pueden completar 5K
 
 Características:
@@ -20,6 +21,7 @@ Características:
 • Controles en la pantalla bloqueada — ver el progreso del intervalo y pausar/reanudar desde la pantalla bloqueada o el Centro de Control
 • Registro con GPS (opcional) — graba la distancia y ritmo; funciona igualmente sin GPS
 • Modo cinta de correr — para entrenar en interiores sin GPS
+• Entrenamientos personalizados — elige tu tiempo de carrera, de caminata y las repeticiones
 • Omite el calentamiento o el enfriamiento — en Ajustes o con un toque durante el entrenamiento
 • Muévete entre intervalos — avanza, o vuelve atrás para repetir una carrera, durante el entrenamiento
 • Historial de entrenamientos — registro de sesiones con distancia total, tiempo, mejor ritmo, carrera más larga y calorías estimadas

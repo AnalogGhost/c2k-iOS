@@ -1,4 +1,4 @@
-Starting Line est un coach de course hors ligne qui accompagne les débutants de leur première course jusqu'à courir 5 km, 10 km et au-delà. Les six programmes d'entraînement sont inclus, sans abonnement, sans achat intégré et sans compte. Les annonces vocales vous guident à chaque séance sans regarder votre téléphone, et vos séances restent sur votre appareil, sauf si vous exportez une sauvegarde. Starting Line est gratuit et open source, sans publicité ni suivi.
+Starting Line est un coach de course hors ligne qui accompagne les débutants de leur première course jusqu'à courir 5 km, 10 km et au-delà. Les sept programmes d'entraînement sont inclus, sans abonnement, sans achat intégré et sans compte. Les annonces vocales vous guident à chaque séance sans regarder votre téléphone, et vos séances restent sur votre appareil, sauf si vous exportez une sauvegarde. Starting Line est gratuit et open source, sans publicité ni suivi.
 
 Programmes :
 • Initiation 5 km — démarrage en douceur de 3 semaines pour les débutants absolus
@@ -6,6 +6,7 @@ Programmes :
 • Pont vers 10K — pont de 6 semaines après le programme 5 km
 • Débutant jusqu'au 10 km — programme de 14 semaines, suite du programme 5 km
 • One Hour Runner — progression de 13 semaines de 30 à 60 minutes de course continue
+• Bridge to Half Marathon — passerelle de 12 semaines d'une course de 60 minutes à une sortie longue de 2 heures
 • 5K Improver — programme de 8 semaines de vitesse et d'endurance pour les coureurs qui peuvent déjà courir 5 km
 
 Fonctionnalités :
@@ -20,6 +21,7 @@ Fonctionnalités :
 • Commandes sur l'écran verrouillé — progression de l'intervalle et pause/reprise depuis l'écran verrouillé ou le Centre de contrôle
 • Suivi GPS (optionnel) — enregistre la distance et l'allure ; fonctionne aussi sans GPS
 • Mode tapis de course — pour courir en intérieur sans GPS
+• Séances personnalisées — choisissez votre temps de course, de marche et le nombre de répétitions
 • Ignorez l'échauffement ou la récupération — dans les Réglages ou d'un simple appui pendant la séance
 • Passez d'un intervalle à l'autre — avancez, ou revenez en arrière pour refaire une course, pendant la séance
 • Historique d'entraînement — journal des séances avec distance totale, temps, meilleure allure, course la plus longue et calories estimées
