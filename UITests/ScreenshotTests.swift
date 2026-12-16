@@ -32,10 +32,11 @@ final class ScreenshotTests: XCTestCase {
         snapshot("05_history")
 
         // The share image for the newest workout, which the seed gives a route to draw.
-        let share = app.buttons["history-share"].firstMatch
-        XCTAssertTrue(share.waitForExistence(timeout: 10))
-        for _ in 0..<8 where !share.isHittable { app.swipeUp() }
-        share.tap()
+        let menu = app.buttons["session-menu"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        for _ in 0..<8 where !menu.isHittable { app.swipeUp() }
+        menu.tap()
+        tap(app.buttons["session-share"])
         waitForScreen("share-card-sheet")
         XCTAssertTrue(app.buttons["share-card-share"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 1)       // let the rendered image replace the spinner

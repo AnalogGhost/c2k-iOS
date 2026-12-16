@@ -11,6 +11,9 @@ struct HomeView: View {
 
     @State private var path: [AppRoute] = []
     @State private var showContinuePreview = false
+    // A recent run's menu (issue #56).
+    @State private var shareTarget: WorkoutSession?
+    @State private var deleteTarget: WorkoutSession?
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -38,10 +41,23 @@ struct HomeView: View {
 
                 if !workoutManager.isRunning, let next = nextWorkout {
                     Section {
-                        Button {
-                            showContinuePreview = true
-                        } label: {
-                            Label(continueWorkoutText(next), systemImage: "play.fill")
+                        HStack {
+                            Button {
+                                showContinuePreview = true
+                            } label: {
+                                Label(continueWorkoutText(next), systemImage: "play.fill")
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.borderless)
+                            Button {
+                                prefs.lastProgramId = nil
+                            } label: {
+                                Image(systemName: "xmark").foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel(Text("home_continue_dismiss"))
+                            .accessibilityIdentifier("home-continue-dismiss")
                         }
                     }
                     .sheet(isPresented: $showContinuePreview) {
@@ -71,7 +87,6 @@ struct HomeView: View {
                 Section("Choose a program") {
                     ForEach(Programs.all(), id: \.programId) { plan in
                         Button {
-                            prefs.lastProgramId = plan.programId
                             path.append(.program(programId: plan.programId))
                         } label: {
                             ProgramRow(plan: plan)
@@ -97,12 +112,22 @@ struct HomeView: View {
                 if !recentSessions.isEmpty {
                     Section("Recent workouts") {
                         ForEach(recentSessions, id: \.id) { session in
-                            RecentSessionRow(session: session)
+                            Menu {
+                                SessionMenuItems(session: session, shareTarget: $shareTarget,
+                                                 deleteTarget: $deleteTarget)
+                            } label: {
+                                RecentSessionRow(session: session)
+                                    .foregroundStyle(.primary)
+                                    .contentShape(Rectangle())
+                            }
+                            .accessibilityHint(Text("cd_more_options"))
+                            .accessibilityIdentifier("home-recent-session")
                         }
                     }
                 }
             }
             .navigationTitle("Starting Line")
+            .sessionActions(shareTarget: $shareTarget, deleteTarget: $deleteTarget)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { path.append(.contributors) } label: {

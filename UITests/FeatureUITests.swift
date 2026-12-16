@@ -28,6 +28,16 @@ final class FeatureUITests: XCTestCase {
         XCTAssertTrue(element(screen).waitForExistence(timeout: 10), "\(screen) didn't open")
     }
 
+    /// Scrolls until `target` is in the top two-thirds of the screen, clear of the bottom edge,
+    /// where a tap on a small button can miss.
+    private func scrollToMiddle(_ target: XCUIElement, maxSwipes: Int = 10) {
+        var swipes = 0
+        while (!target.isHittable || target.frame.maxY > app.frame.height * 0.66) && swipes < maxSwipes {
+            app.swipeUp(velocity: .slow)
+            swipes += 1
+        }
+    }
+
     private func scrollTo(_ target: XCUIElement, maxSwipes: Int = 8) {
         var swipes = 0
         while !target.isHittable && swipes < maxSwipes {
@@ -131,6 +141,45 @@ final class FeatureUITests: XCTestCase {
     }
 
     // MARK: - Step back
+
+    // MARK: - Removing runs and the Continue card (issue #56)
+
+    func testARunCanBeDeletedFromItsMenuInHistory() {
+        launch()
+        open("nav-history", screen: "screen-history")
+        let menu = app.buttons["session-menu"].firstMatch
+        scrollToMiddle(menu)
+        // The first run's start time, to check it's gone afterwards. The list is lazy, so
+        // counting rows says nothing.
+        let started = app.staticTexts["session-date"].firstMatch.label
+        menu.tap()
+        XCTAssertTrue(app.buttons["session-share"].waitForExistence(timeout: 5))
+        app.buttons["session-delete"].tap()
+        // The confirmation's own Delete button.
+        let confirm = app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        let gone = app.staticTexts.matching(NSPredicate(format: "label == %@", started)).firstMatch
+        XCTAssertFalse(gone.waitForExistence(timeout: 3), "\(started) should have been deleted")
+    }
+
+    func testARecentRunOnHomeOpensTheSameMenu() {
+        launch()
+        let recent = app.buttons["home-recent-session"].firstMatch
+        scrollTo(recent, maxSwipes: 10)
+        recent.tap()
+        XCTAssertTrue(app.buttons["session-share"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["session-delete"].exists)
+    }
+
+    func testTheContinueCardCanBeDismissed() {
+        launch()
+        let dismiss = app.buttons["home-continue-dismiss"]
+        XCTAssertTrue(dismiss.waitForExistence(timeout: 10))
+        dismiss.tap()
+        XCTAssertFalse(dismiss.waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Continue'")).firstMatch.exists)
+    }
 
     func testNoStepBackSuggestionWithoutEarlyStops() {
         launch()
@@ -322,9 +371,10 @@ final class FeatureUITests: XCTestCase {
     func testAWorkoutInHistoryCanBeShared() {
         launch()
         open("nav-history", screen: "screen-history")
-        let share = app.buttons["history-share"].firstMatch
-        scrollTo(share, maxSwipes: 10)
-        share.tap()
+        let menu = app.buttons["session-menu"].firstMatch
+        scrollToMiddle(menu)
+        menu.tap()
+        app.buttons["session-share"].tap()
         XCTAssertTrue(element("share-card-sheet").waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["share-card-share"].waitForExistence(timeout: 5))
         let shot = XCTAttachment(screenshot: app.screenshot())

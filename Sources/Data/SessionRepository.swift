@@ -73,6 +73,16 @@ final class SessionRepository {
         try? context.save()
     }
 
+    /// Deletes a run. Deleting the only run in the program the home screen's Continue card points
+    /// at (often a test run, issue #56) also takes the card away.
+    func deleteSession(_ session: WorkoutSession, prefs: UserPreferences) {
+        let programId = session.programId
+        deleteSession(id: session.id)
+        if prefs.lastProgramId == programId && sessions(programId: programId).isEmpty {
+            prefs.lastProgramId = nil
+        }
+    }
+
     func deleteSession(id: UUID) {
         guard let session = fetchSession(id: id) else { return }
         let sessionId = session.id

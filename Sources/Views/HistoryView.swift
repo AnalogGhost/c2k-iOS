@@ -9,7 +9,6 @@ struct HistoryView: View {
     private var sessions: [WorkoutSession]
 
     @State private var deleteTarget: WorkoutSession?
-    @State private var showDeleteConfirm = false
     @State private var shareTarget: WorkoutSession?
 
     var body: some View {
@@ -58,13 +57,10 @@ struct HistoryView: View {
 
                     Section("Sessions") {
                         ForEach(sessions, id: \.id) { session in
-                            SessionRow(session: session,
-                                       onExportGpx: { exportGpx(session: session) },
-                                       onShare: { shareTarget = session })
+                            SessionRow(session: session, shareTarget: $shareTarget, deleteTarget: $deleteTarget)
                             .swipeActions(edge: .trailing) {
                                 Button(role: .destructive) {
                                     deleteTarget = session
-                                    showDeleteConfirm = true
                                 } label: {
                                     Label("Delete", systemImage: "trash")
                                 }
@@ -88,32 +84,7 @@ struct HistoryView: View {
                 }
             }
         }
-        .sheet(item: $shareTarget) { session in
-            ShareCardSheet(stats: .of(session: session),
-                           route: RouteOutline.normalized(SessionRepository(context: context).routePoints(sessionId: session.id)))
-        }
-        .confirmationDialog("Delete workout?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
-            Button("Delete", role: .destructive) {
-                if let session = deleteTarget {
-                    SessionRepository(context: context).deleteSession(id: session.id)
-                }
-                deleteTarget = nil
-            }
-            Button("Cancel", role: .cancel) { deleteTarget = nil }
-        } message: {
-            Text("This will permanently remove this session from your history.")
-        }
-    }
-
-    private func exportGpx(session: WorkoutSession) {
-        let points = SessionRepository(context: context).routePoints(sessionId: session.id)
-        guard !points.isEmpty else { return }
-        guard let file = try? GpxExport.writeFile(session: session, points: points) else { return }
-        let av = UIActivityViewController(activityItems: [file], applicationActivities: nil)
-        if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let root = scene.windows.first?.rootViewController {
-            root.present(av, animated: true)
-        }
+        .sessionActions(shareTarget: $shareTarget, deleteTarget: $deleteTarget)
     }
 }
 
@@ -234,8 +205,8 @@ struct StatItem: View {
 
 private struct SessionRow: View {
     let session: WorkoutSession
-    let onExportGpx: () -> Void
-    let onShare: () -> Void
+    @Binding var shareTarget: WorkoutSession?
+    @Binding var deleteTarget: WorkoutSession?
 
     private var displayName: String {
         Programs.localizedName(for: session.programId)
@@ -251,22 +222,18 @@ private struct SessionRow: View {
                 Text(weekDay.map { "\(displayName)  ·  \($0)" } ?? displayName)
                     .font(.headline)
                 Spacer()
-                if session.distanceMeters > 0 {
-                    Button(action: onExportGpx) {
-                        Image(systemName: "map").foregroundColor(.accentColor)
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.trailing, 12)
+                Menu {
+                    SessionMenuItems(session: session, shareTarget: $shareTarget, deleteTarget: $deleteTarget)
+                } label: {
+                    Image(systemName: "ellipsis.circle").font(.title3).foregroundColor(.accentColor)
                 }
-                Button(action: onShare) {
-                    Image(systemName: "square.and.arrow.up").foregroundColor(.accentColor)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(String(localized: "share_card_title"))
-                .accessibilityIdentifier("history-share")
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text("cd_more_options"))
+                .accessibilityIdentifier("session-menu")
             }
             Text(session.startedAt.formatted(date: .abbreviated, time: .shortened))
                 .font(.subheadline).foregroundStyle(.secondary)
+                .accessibilityIdentifier("session-date")
             if session.distanceMeters > 0 {
                 Text("\(distanceText(session.distanceMeters))  ·  \(formatDuration(session.durationSeconds))")
                     .font(.subheadline)

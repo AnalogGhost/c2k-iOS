@@ -132,6 +132,9 @@ struct WorkoutView: View {
 
     private func startWorkoutIfNeeded() {
         guard !workoutManager.isRunning else { return }
+        // Points the home screen's Continue card here. Set as a workout starts, not when a program
+        // is opened, so browsing doesn't leave a card behind (issue #56). Matches Android.
+        if !CustomWorkout.isCustom(programId) { prefs.lastProgramId = programId }
         let repo = SessionRepository(context: context)
         workoutManager.start(
             programId: programId, week: week, day: day,

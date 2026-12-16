@@ -25,6 +25,32 @@ final class SessionRepositoryTests: XCTestCase {
         XCTAssertEqual(completed, [WeekDay(week: 1, day: 1)])
     }
 
+    func testDeletingTheOnlyRunInTheContinueProgramClearsIt() throws {
+        let prefs = UserPreferences()
+        let saved = prefs.lastProgramId
+        defer { prefs.lastProgramId = saved }
+        prefs.lastProgramId = "C25K"
+        let first = repo.startSession(programId: "C25K", week: 1, day: 1)
+        let second = repo.startSession(programId: "C25K", week: 1, day: 2)
+
+        repo.deleteSession(try XCTUnwrap(repo.sessions(programId: "C25K").first { $0.id == first }), prefs: prefs)
+        XCTAssertEqual(prefs.lastProgramId, "C25K", "a run is left, so Continue stays")
+
+        repo.deleteSession(try XCTUnwrap(repo.sessions(programId: "C25K").first { $0.id == second }), prefs: prefs)
+        XCTAssertNil(prefs.lastProgramId)
+    }
+
+    func testDeletingARunInAnotherProgramLeavesContinueAlone() {
+        let prefs = UserPreferences()
+        let saved = prefs.lastProgramId
+        defer { prefs.lastProgramId = saved }
+        prefs.lastProgramId = "C25K"
+        let id = repo.startSession(programId: "B210K", week: 1, day: 1)
+
+        repo.deleteSession(repo.sessions(programId: "B210K").first { $0.id == id }!, prefs: prefs)
+        XCTAssertEqual(prefs.lastProgramId, "C25K")
+    }
+
     func testDeleteSessionRemovesItAndItsRoutePoints() {
         let id = repo.startSession(programId: "C25K", week: 1, day: 1)
         repo.addRoutePoint(RoutePoint(sessionId: id, update: LocationUpdate(
