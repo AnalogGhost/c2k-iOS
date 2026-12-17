@@ -1,2 +1,3 @@
-• C2K heißt jetzt Starting Line. Dieselbe App, dieselben Trainings – dein Verlauf und dein Fortschritt bleiben erhalten.
-• Programme haben neue Namen: 5K-Einstieg, Einsteiger bis 5K, Einsteiger bis 10K.
+• Neues Programm: Brücke zum Halbmarathon. 12 Wochen, drei Läufe pro Woche, vom 60-Minuten-Lauf bis zum 2-Stunden-Lauf. Vorgeschlagen nach Ein-Stunden-Läufer, Brücke zu 10K und Einsteiger bis 10K.
+• Eigene Trainings: Laufzeit, Gehzeit, Wiederholungen und Aufwärmen selbst festlegen. Die letzten 20 bleiben gespeichert.
+• Läufe im Verlauf über ein Menü löschen, teilen oder exportieren, oder auf dem Startbildschirm antippen. Die Karte „Fortsetzen“ lässt sich jetzt ausblenden.
