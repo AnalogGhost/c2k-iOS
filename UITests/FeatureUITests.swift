@@ -122,12 +122,40 @@ final class FeatureUITests: XCTestCase {
 
         // The warm-up switch carries its caption in its label too.
         let warmup = app.switches.matching(NSPredicate(format: "label BEGINSWITH 'Skip warm-up'")).firstMatch
-        scrollTo(warmup)
+        // Mid-screen, so the cool-down switch below it is on screen too.
+        scrollToMiddle(warmup, maxSwipes: 15)
         XCTAssertTrue(warmup.exists)
         XCTAssertTrue(app.switches["Skip cool-down"].exists)
         warmup.switches.firstMatch.tap()
         XCTAssertEqual(warmup.value as? String, "1")
         XCTAssertEqual(app.switches["Skip cool-down"].value as? String, "0")
+    }
+
+    // MARK: - Run reminders
+
+    func testTurningOnRemindersShowsTheDaysAndTime() {
+        launch()
+        open("nav-settings", screen: "screen-settings")
+
+        let toggle = app.switches["settings-reminders"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.switches.firstMatch.tap()
+        // The first time, iOS asks for notification permission.
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
+
+        let monday = element("reminder-day-2")
+        XCTAssertTrue(monday.waitForExistence(timeout: 5), "the weekday buttons should appear")
+        XCTAssertTrue(element("settings-reminder-time").exists)
+        XCTAssertEqual(toggle.value as? String, "1")
+        // Monday, Wednesday and Friday to start with.
+        XCTAssertTrue(monday.isSelected)
+        XCTAssertFalse(element("reminder-day-3").isSelected)
+        monday.tap()
+        XCTAssertFalse(monday.isSelected)
+
+        toggle.switches.firstMatch.tap()
+        XCTAssertFalse(monday.waitForExistence(timeout: 2))
     }
 
     // MARK: - History

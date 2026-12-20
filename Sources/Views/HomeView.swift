@@ -14,6 +14,7 @@ struct HomeView: View {
     // A recent run's menu (issue #56).
     @State private var shareTarget: WorkoutSession?
     @State private var deleteTarget: WorkoutSession?
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -127,6 +128,15 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("Starting Line")
+            // Reminders are scheduled two weeks ahead with today's next workout in their text, so
+            // they're redone whenever that could change, and on return to the app for a new day.
+            .task(id: reminderInputs) {
+                await RunReminderScheduler.shared.reschedule(prefs: prefs, sessions: allSessions)
+            }
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active else { return }
+                Task { await RunReminderScheduler.shared.reschedule(prefs: prefs, sessions: allSessions) }
+            }
             .sessionActions(shareTarget: $shareTarget, deleteTarget: $deleteTarget)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -194,21 +204,17 @@ struct HomeView: View {
     }
 
     private var nextWorkout: NextWorkout? {
-        guard let programId = prefs.lastProgramId else { return nil }
-        guard let plan = Programs.all().first(where: { $0.programId == programId }) else { return nil }
-        let repo = SessionRepository(context: context)
-        let completed = repo.completedDays(programId: programId)
-        // A week the runner chose to repeat comes first; once it's done again, the plan's usual
-        // next workout (the day they were stuck on) takes over.
-        guard let wd = ProgressionAdvisor.nextInRepeatedWeek(plan: plan, repeated: prefs.repeatedWeek, sessions: allSessions)
-            ?? plan.nextWorkout(completedDays: completed) else { return nil }
-        return NextWorkout(
-            programId: programId,
-            displayName: plan.localizedName,
-            week: wd.week,
-            day: wd.day,
-            workoutDay: plan.workoutDay(week: wd.week, day: wd.day, skipWarmup: prefs.skipWarmup, skipCooldown: prefs.skipCooldown)
-        )
+        prefs.nextWorkout(sessions: allSessions)
+    }
+
+    /// Changes whenever the reminders' times or text could: the settings, the program, a run.
+    private var reminderInputs: String {
+        let latest = allSessions.first
+        return [
+            "\(prefs.remindersEnabled)", prefs.reminderWeekdays.sorted().description, "\(prefs.reminderMinuteOfDay)",
+            prefs.lastProgramId ?? "", "\(prefs.repeatedWeek.map { "\($0.week)\($0.since)" } ?? "")",
+            "\(allSessions.count)", "\(latest?.completedAt?.timeIntervalSince1970 ?? 0)", "\(latest?.completed ?? false)",
+        ].joined(separator: "|")
     }
 }
 
@@ -272,14 +278,6 @@ private struct ProgressionSuggestionCard: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("progression-suggestion")
     }
-}
-
-private struct NextWorkout {
-    let programId: String
-    let displayName: String
-    let week: Int
-    let day: Int
-    let workoutDay: WorkoutDay
 }
 
 private struct ProgramRow: View {

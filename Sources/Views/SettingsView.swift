@@ -42,6 +42,8 @@ struct SettingsView: View {
                 .font(.footnote)
             }
 
+            RemindersSection()
+
             Section("Voice") {
                 Toggle("settings_tts_enabled", isOn: $prefs.ttsEnabled)
 

@@ -198,6 +198,23 @@ final class UserPreferences {
         didSet { defaults.set(gpsDistancesRecomputed, forKey: "gps_distances_recomputed") }
     }
 
+    var remindersEnabled: Bool = (UserDefaults.standard.object(forKey: "reminders_enabled") as? Bool) ?? false {
+        didSet { defaults.set(remindersEnabled, forKey: "reminders_enabled") }
+    }
+
+    /// Calendar weekdays to remind on, 1 = Sunday … 7 = Saturday. Empty when the runner unpicks every day.
+    var reminderWeekdays: Set<Int> = RunReminders.decodeWeekdays(UserDefaults.standard.array(forKey: "reminder_weekdays") as? [Int]) {
+        didSet { defaults.set(reminderWeekdays.sorted(), forKey: "reminder_weekdays") }
+    }
+
+    /// Minutes after local midnight.
+    var reminderMinuteOfDay: Int = {
+        let v = UserDefaults.standard.object(forKey: "reminder_minute_of_day") as? Int
+        return v.flatMap { (0..<(24 * 60)).contains($0) ? $0 : nil } ?? RunReminders.defaultMinuteOfDay
+    }() {
+        didSet { defaults.set(reminderMinuteOfDay, forKey: "reminder_minute_of_day") }
+    }
+
     // Round-trips through the AppleLanguages override, which iOS reads at launch — so a
     // change only takes effect after the app restarts.
     var appLanguage: AppLanguage = LanguageController.current() {
