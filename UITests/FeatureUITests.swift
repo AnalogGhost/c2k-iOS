@@ -158,6 +158,57 @@ final class FeatureUITests: XCTestCase {
         XCTAssertFalse(monday.waitForExistence(timeout: 2))
     }
 
+    // MARK: - Program picker
+
+    private func launchNewRunner() {
+        app.launchArguments += ["--seed-new-runner"]
+        app.launch()
+    }
+
+    func testANewRunnerIsAskedAndTakenToTheirProgram() {
+        launchNewRunner()
+
+        let halfHour = app.buttons["picker-level-half-hour"]
+        XCTAssertTrue(halfHour.waitForExistence(timeout: 30), "a new runner should see the picker")
+        halfHour.tap()
+        app.buttons["picker-goal-longer"].tap()
+        XCTAssertTrue(element("picker-result-OHR").waitForExistence(timeout: 5))
+        app.buttons["picker-choose"].tap()
+
+        XCTAssertTrue(app.navigationBars["One Hour Runner"].waitForExistence(timeout: 10))
+        // Back goes home, not to the picker.
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["picker-level-none"].exists)
+    }
+
+    func testSkippingThePickerShowsEveryProgram() {
+        launchNewRunner()
+
+        let skip = app.buttons["picker-skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 30))
+        skip.tap()
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["picker-level-none"].exists)
+    }
+
+    func testHelpMeChooseOpensThePickerAndBackReturnsToTheQuestion() {
+        launch()
+        // An existing runner isn't shown the picker on launch.
+        XCTAssertFalse(app.buttons["picker-level-none"].exists)
+
+        let help = app.buttons["home-help-me-choose"]
+        scrollTo(help)
+        help.tap()
+        let none = app.buttons["picker-level-none"]
+        XCTAssertTrue(none.waitForExistence(timeout: 5))
+        none.tap()
+        XCTAssertTrue(element("picker-result-PRE_C25K").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("picker-result-PRE_C25K").label.contains("5K Starter"))
+        app.buttons["picker-back"].tap()
+        XCTAssertTrue(none.waitForExistence(timeout: 5))
+    }
+
     // MARK: - History
 
     func testHistoryShowsTheWeeklyStreakAndUnits() {

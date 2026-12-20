@@ -22,9 +22,10 @@ enum ScreenshotSeed {
         for key in ["cue_style", "countdown_warning_2_enabled", "skip_warmup", "skip_cooldown",
                     "skip_warmup_cooldown", "smartwatch_cues", "vibration_enabled",
                     "repeated_week", "progression_dismissed_at", "tts_enabled", "week3_celebrated",
-                    "reminders_enabled", "reminder_weekdays", "reminder_minute_of_day"] {
+                    "reminders_enabled", "reminder_weekdays", "reminder_minute_of_day", "program_picker_done"] {
             d.removeObject(forKey: key)
         }
+        if CommandLine.arguments.contains("--seed-new-runner") { d.removeObject(forKey: "last_program_id") }
     }
 
     /// A loop round a park for the newest workout, so the share image has a route to draw.
@@ -47,6 +48,8 @@ enum ScreenshotSeed {
     static func seedHistory(context: ModelContext) {
         try? context.delete(model: RoutePoint.self)
         try? context.delete(model: WorkoutSession.self)
+        // `--seed-new-runner`: no history and no program, as on first launch (UI tests).
+        if CommandLine.arguments.contains("--seed-new-runner") { return }
 
         let programId = Programs.idC25K
         let calendar = Calendar.current

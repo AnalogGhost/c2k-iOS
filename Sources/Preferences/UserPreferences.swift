@@ -215,6 +215,11 @@ final class UserPreferences {
         didSet { defaults.set(reminderMinuteOfDay, forKey: "reminder_minute_of_day") }
     }
 
+    /// Set once the first-launch program picker has been answered or skipped.
+    var programPickerDone: Bool = (UserDefaults.standard.object(forKey: "program_picker_done") as? Bool) ?? false {
+        didSet { defaults.set(programPickerDone, forKey: "program_picker_done") }
+    }
+
     // Round-trips through the AppleLanguages override, which iOS reads at launch — so a
     // change only takes effect after the app restarts.
     var appLanguage: AppLanguage = LanguageController.current() {

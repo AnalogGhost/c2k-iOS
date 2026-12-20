@@ -15,6 +15,7 @@ struct HomeView: View {
     @State private var shareTarget: WorkoutSession?
     @State private var deleteTarget: WorkoutSession?
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showPicker = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -85,7 +86,7 @@ struct HomeView: View {
                     }
                 }
 
-                Section("Choose a program") {
+                Section {
                     ForEach(Programs.all(), id: \.programId) { plan in
                         Button {
                             path.append(.program(programId: plan.programId))
@@ -108,6 +109,15 @@ struct HomeView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("program-custom")
+                } header: {
+                    HStack {
+                        Text("Choose a program")
+                        Spacer()
+                        Button("home_help_me_choose") { showPicker = true }
+                            .font(.footnote)
+                            .textCase(nil)
+                            .accessibilityIdentifier("home-help-me-choose")
+                    }
                 }
 
                 if !recentSessions.isEmpty {
@@ -132,6 +142,26 @@ struct HomeView: View {
             // they're redone whenever that could change, and on return to the app for a new day.
             .task(id: reminderInputs) {
                 await RunReminderScheduler.shared.reschedule(prefs: prefs, sessions: allSessions)
+            }
+            .onAppear {
+                if ProgramRecommender.shouldOffer(answered: prefs.programPickerDone,
+                                                  hasSessions: !allSessions.isEmpty,
+                                                  hasProgram: prefs.lastProgramId != nil) {
+                    showPicker = true
+                }
+            }
+            .fullScreenCover(isPresented: $showPicker) {
+                ProgramPickerView(
+                    onChoose: { id in
+                        prefs.programPickerDone = true
+                        showPicker = false
+                        path = [.program(programId: id)]
+                    },
+                    onSkip: {
+                        prefs.programPickerDone = true
+                        showPicker = false
+                    }
+                )
             }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
