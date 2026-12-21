@@ -241,6 +241,33 @@ final class FeatureUITests: XCTestCase {
                       || app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Week 3'")).count > 0)
     }
 
+    // MARK: - Apple Health
+
+    func testTurningOnAppleHealthAsksHealthForPermission() {
+        launch()
+        open("nav-settings", screen: "screen-settings")
+
+        let toggle = app.switches["settings-health"]
+        scrollTo(toggle)
+        XCTAssertTrue(toggle.exists)
+        XCTAssertEqual(toggle.value as? String, "0")
+        toggle.switches.firstMatch.tap()
+
+        // Health's own sheet, drawn by a system process, the first time: allow both kinds of data.
+        let health = XCUIApplication(bundleIdentifier: "com.apple.HealthPrivacyService")
+        let turnOnAll = health.cells["UIA.Health.AuthSheet.AllCategoryButton"]
+        if turnOnAll.waitForExistence(timeout: 10) {
+            turnOnAll.tap()
+            let allow = health.buttons["UIA.Health.Allow.Button"]
+            XCTAssertTrue(allow.waitForExistence(timeout: 5))
+            allow.tap()
+        }
+        let on = NSPredicate(format: "value == '1'")
+        expectation(for: on, evaluatedWith: toggle)
+        waitForExpectations(timeout: 10)
+        XCTAssertFalse(element("settings-health-no-permission").exists)
+    }
+
     // MARK: - History
 
     func testHistoryShowsTheWeeklyStreakAndUnits() {

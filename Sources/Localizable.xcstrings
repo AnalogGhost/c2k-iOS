@@ -19453,6 +19453,218 @@
           }
         }
       }
+    },
+    "settings_health": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save runs to Apple Health"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läufe in Apple Health sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar carreras en Apple Salud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les courses dans Apple Santé"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardar carreiras en Apple Saúde"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar corridas no Apple Saúde"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранять пробежки в Apple Здоровье"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşuları Apple Sağlık’a kaydet"
+          }
+        }
+      }
+    },
+    "settings_health_subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each run you finish, with its time and distance, so your rings and other fitness apps count it"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder beendete Lauf mit Zeit und Strecke, damit deine Ringe und andere Fitness-Apps ihn mitzählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada carrera que termines, con su tiempo y distancia, para que tus anillos y otras apps de fitness la cuenten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque course terminée, avec sa durée et sa distance, pour que vos anneaux et d'autres apps de forme la comptent"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada carreira que remates, co seu tempo e distancia, para que os teus aneis e outras apps de fitness a conten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada corrida que você terminar, com tempo e distância, para que seus anéis e outros apps de fitness a contem"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каждая завершённая пробежка со временем и дистанцией, чтобы её учитывали кольца и другие фитнес-приложения"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitirdiğin her koşu, süresi ve mesafesiyle; halkaların ve diğer fitness uygulamaları onu saysın diye"
+          }
+        }
+      }
+    },
+    "settings_health_no_permission": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Line isn't allowed to save workouts in Health, so runs aren't being saved there."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Line darf keine Trainings in Health sichern, daher werden Läufe dort nicht gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Line no tiene permiso para guardar entrenamientos en Salud, así que las carreras no se guardan allí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Line n'est pas autorisé à enregistrer des entraînements dans Santé, les courses n'y sont donc pas enregistrées."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Line non ten permiso para gardar adestramentos en Saúde, así que as carreiras non se gardan alí."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Starting Line não tem permissão para salvar treinos no Saúde, então as corridas não estão sendo salvas lá."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Line не может сохранять тренировки в Здоровье, поэтому пробежки туда не попадают."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting Line’ın Sağlık’a antrenman kaydetme izni yok, bu yüzden koşular oraya kaydedilmiyor."
+          }
+        }
+      }
+    },
+    "settings_health_open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Health"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Salud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Santé"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Saúde"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Saúde"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть Здоровье"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık’ı aç"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

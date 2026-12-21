@@ -220,6 +220,11 @@ final class UserPreferences {
         didSet { defaults.set(programPickerDone, forKey: "program_picker_done") }
     }
 
+    /// Save each finished run to Apple Health.
+    var healthEnabled: Bool = (UserDefaults.standard.object(forKey: "health_enabled") as? Bool) ?? false {
+        didSet { defaults.set(healthEnabled, forKey: "health_enabled") }
+    }
+
     // Round-trips through the AppleLanguages override, which iOS reads at launch — so a
     // change only takes effect after the app restarts.
     var appLanguage: AppLanguage = LanguageController.current() {

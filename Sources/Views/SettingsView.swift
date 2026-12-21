@@ -44,6 +44,8 @@ struct SettingsView: View {
 
             RemindersSection()
 
+            HealthSection()
+
             Section("Voice") {
                 Toggle("settings_tts_enabled", isOn: $prefs.ttsEnabled)
 

@@ -20,7 +20,11 @@ struct CtoKApp: App {
         let screenshotMode = false
         #endif
 
-        _prefs = State(initialValue: UserPreferences())
+        let prefs = UserPreferences()
+        _prefs = State(initialValue: prefs)
+        SessionRepository.listener = HealthSessionListener(
+            exporter: HealthExporter(sync: HealthService.shared, enabled: { prefs.healthEnabled }),
+            indoor: { prefs.treadmillMode })
 
         if screenshotMode {
             #if DEBUG

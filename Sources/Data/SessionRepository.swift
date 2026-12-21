@@ -6,9 +6,19 @@ struct WeekDay: Hashable {
     let day: Int
 }
 
+/// Told when a run ends or is deleted from history; Apple Health export listens.
+@MainActor
+protocol SessionRepositoryListener: AnyObject {
+    func sessionFinished(_ session: WorkoutSession)
+    func sessionDeleted(id: UUID)
+}
+
 @MainActor
 final class SessionRepository {
     private let context: ModelContext
+
+    /// Shared by every repository, as views make their own; set once at launch.
+    static var listener: SessionRepositoryListener?
 
     init(context: ModelContext) {
         self.context = context
@@ -29,6 +39,7 @@ final class SessionRepository {
         session.distanceMeters = distanceMeters
         session.completed = completed
         try? context.save()
+        Self.listener?.sessionFinished(session)
     }
 
     /// Saves a running workout's progress so far, so it survives the app being closed. Never
@@ -90,6 +101,7 @@ final class SessionRepository {
         routePoints.forEach { context.delete($0) }
         context.delete(session)
         try? context.save()
+        Self.listener?.sessionDeleted(id: sessionId)
     }
 
     func resetProgress(programId: String) {

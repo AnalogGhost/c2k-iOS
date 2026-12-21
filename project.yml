@@ -23,11 +23,13 @@ targets:
       - path: Shared
     dependencies:
       - target: CtoKWidgets
-    # Shares the next run with the Home Screen widget.
+    # Shares the next run with the Home Screen widget, and saves runs to Apple Health.
     entitlements:
       path: Sources/App/CtoK.entitlements
       properties:
         com.apple.security.application-groups: [group.com.hackerapps.c2k]
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
     info:
       path: Sources/App/Info.plist
       properties:
@@ -51,6 +53,9 @@ targets:
         NSLocationWhenInUseUsageDescription: >
           Starting Line can track your distance and pace using GPS.
           This is optional — the workout timer works without it.
+        NSHealthUpdateUsageDescription: >
+          Starting Line saves each run you finish to Apple Health, with its time and
+          distance, when you turn this on in Settings.
         ITSAppUsesNonExemptEncryption: false
         # The workout on the Lock Screen and in the Dynamic Island.
         NSSupportsLiveActivities: true
