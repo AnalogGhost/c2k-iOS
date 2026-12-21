@@ -25,6 +25,21 @@ final class WatchCueSpy: WatchCuePosting {
     func clear() { clears += 1 }
 }
 
+@MainActor
+final class LiveActivitySpy: WorkoutActivityControlling {
+    enum Call: Equatable { case start(String), update, end(finished: Bool) }
+    private(set) var calls: [Call] = []
+    private(set) var states: [WorkoutActivityAttributes.ContentState] = []
+    func start(workoutName: String, state: WorkoutActivityAttributes.ContentState) {
+        calls.append(.start(workoutName)); states.append(state)
+    }
+    func update(_ state: WorkoutActivityAttributes.ContentState) { calls.append(.update); states.append(state) }
+    func end(final: WorkoutActivityAttributes.ContentState?) {
+        calls.append(.end(finished: final != nil))
+        if let final { states.append(final) }
+    }
+}
+
 // Runs whole (seconds-long) workouts through WorkoutManager — engine, cue player, haptics, watch
 // cues and the session store together — so the wiring between them is covered, not just each part.
 @MainActor
@@ -37,6 +52,7 @@ final class WorkoutManagerTests: XCTestCase {
     private var repo: SessionRepository!
     private var haptics: HapticsSpy!
     private var watch: WatchCueSpy!
+    private var activity: LiveActivitySpy!
     private var manager: WorkoutManager!
 
     override func setUpWithError() throws {
@@ -56,7 +72,8 @@ final class WorkoutManagerTests: XCTestCase {
         repo = SessionRepository(context: context)
         haptics = HapticsSpy()
         watch = WatchCueSpy()
-        manager = WorkoutManager(haptics: haptics, watchCues: watch)
+        activity = LiveActivitySpy()
+        manager = WorkoutManager(haptics: haptics, watchCues: watch, liveActivity: activity)
     }
 
     override func tearDown() {
@@ -82,6 +99,33 @@ final class WorkoutManagerTests: XCTestCase {
     }
 
     private var sessions: [WorkoutSession] { (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? [] }
+
+    // MARK: - Live Activity
+
+    func testTheLiveActivityStartsUpdatesEachIntervalAndEndsShowingTheFinish() async {
+        start(shortDay([.warmup, .run, .cooldown]))
+        await waitUntil { !manager.isRunning }
+
+        XCTAssertEqual(activity.calls.first, .start("\(Programs.localizedName(for: Programs.idC25K)) · Week 1, Day 1"))
+        XCTAssertEqual(activity.calls.filter { $0 == .update }.count, 2, "one update for each new interval")
+        // Ended once with the finished state; the cleanup that follows has nothing left to end.
+        XCTAssertEqual(activity.calls.suffix(2), [.end(finished: true), .end(finished: false)])
+        XCTAssertEqual(activity.states.map(\.kind), [.warmup, .run, .cooldown, .complete])
+    }
+
+    func testPausingAndResumingUpdateTheLiveActivity() async {
+        start(shortDay([.run], seconds: 300))
+        await waitUntil { if case .active = manager.workoutState { return true }; return false }
+        manager.pause()
+        await waitUntil { activity.states.last?.isPaused == true }
+        XCTAssertEqual(activity.states.last?.pausedRemainingSeconds.map { $0 > 290 }, true)
+        manager.resume()
+        await waitUntil { activity.states.last?.isPaused == false && activity.states.count >= 3 }
+        XCTAssertEqual(activity.calls.dropFirst(), [.update, .update], "paused, then resumed")
+
+        manager.stop()
+        XCTAssertEqual(activity.calls.last, .end(finished: false), "a stopped workout leaves at once")
+    }
 
     // MARK: - Completing a workout
 

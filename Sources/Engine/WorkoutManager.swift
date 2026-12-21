@@ -26,15 +26,20 @@ final class WorkoutManager {
     private let nowPlaying = NowPlayingManager()
     private let haptics: HapticCuePlaying
     private let watchCues: WatchCuePosting
+    private let liveActivity: WorkoutActivityControlling
+    private var workoutTotalSeconds = 0
+    private var workoutName = ""
     private var pollingTask: Task<Void, Never>?
     private var currentSessionId: UUID?
     private var splitTracker: SplitCueTracker?
     private var repository: SessionRepository?
 
-    // `haptics` and `watchCues` are injectable so WorkoutManager can be exercised with spies.
-    init(haptics: HapticCuePlaying = HapticsPlayer(), watchCues: WatchCuePosting = WatchCueNotifier()) {
+    // `haptics`, `watchCues` and `liveActivity` are injectable so WorkoutManager can be exercised with spies.
+    init(haptics: HapticCuePlaying = HapticsPlayer(), watchCues: WatchCuePosting = WatchCueNotifier(),
+         liveActivity: WorkoutActivityControlling? = nil) {
         self.haptics = haptics
         self.watchCues = watchCues
+        self.liveActivity = liveActivity ?? WorkoutLiveActivity()
         self.cuePlayer = ttsManager
         ttsManager.ducking = backgroundAudio
     }
@@ -55,6 +60,8 @@ final class WorkoutManager {
 
         isRunning = true
         currentWorkoutInfo = (programId, week, day)
+        workoutTotalSeconds = workoutDay.totalDurationSeconds
+        workoutName = WorkoutActivityContent.workoutName(programId: programId, week: week, day: day)
         distanceMeters = 0
         hasGpsLock = false
 
@@ -200,6 +207,7 @@ final class WorkoutManager {
             var lastIntervalIndex = -1
             var lastCheckpointSeconds = 0
             var checkpointedPause = false
+            var shownActivity: WorkoutActivityContent.Shown?
             while !Task.isCancelled {
                 guard let self, let engine = self.engine else { return }
 
@@ -217,6 +225,7 @@ final class WorkoutManager {
                     }
                     lastIntervalIndex = s.intervalIndex
                     self.updateNowPlaying(s, isPlaying: true)
+                    self.syncLiveActivity(s, paused: false, shown: &shownActivity)
                     checkpointedPause = false
                     // Queued behind any interval cue rather than cutting it off.
                     if let distance = self.locationTracker?.totalDistanceMeters,
@@ -230,6 +239,7 @@ final class WorkoutManager {
 
                 case .paused(let s):
                     self.updateNowPlaying(s, isPlaying: false)
+                    self.syncLiveActivity(s, paused: true, shown: &shownActivity)
                     // A paused run is the likeliest to be closed by iOS: save it now.
                     if !checkpointedPause {
                         checkpointedPause = true
@@ -239,6 +249,7 @@ final class WorkoutManager {
 
                 case .completed(let sessionId, let elapsed, let skippedRun):
                     if vibrationEnabled { self.haptics.play(.workoutComplete) }
+                    self.liveActivity.end(final: WorkoutActivityContent.complete())
                     let distance = self.locationTracker?.totalDistanceMeters ?? 0
                     // A skipped run means the day's work wasn't done: it's saved as an early stop,
                     // so the runner repeats the day rather than moving on.
@@ -261,6 +272,20 @@ final class WorkoutManager {
         }
     }
 
+    private func syncLiveActivity(_ snapshot: WorkoutState.ActiveSnapshot, paused: Bool,
+                                  shown: inout WorkoutActivityContent.Shown?) {
+        let state = WorkoutActivityContent.state(snapshot, paused: paused, totalSeconds: workoutTotalSeconds)
+        let current = WorkoutActivityContent.Shown(intervalIndex: snapshot.intervalIndex, paused: paused,
+                                                   intervalEnd: state.intervalEnd)
+        guard WorkoutActivityContent.needsUpdate(previous: shown, current: current) else { return }
+        if shown == nil {
+            liveActivity.start(workoutName: workoutName, state: state)
+        } else {
+            liveActivity.update(state)
+        }
+        shown = current
+    }
+
     private func updateNowPlaying(_ snapshot: WorkoutState.ActiveSnapshot, isPlaying: Bool) {
         let elapsedInInterval = snapshot.currentInterval.durationSeconds - snapshot.secondsRemainingInInterval
         nowPlaying.update(
@@ -273,7 +298,7 @@ final class WorkoutManager {
     }
 
     // "Interval 3 of 9  •  2 runs left" — mirrors the text of Android's workout notification.
-    static func nowPlayingSubtitle(_ snapshot: WorkoutState.ActiveSnapshot) -> String {
+    nonisolated static func nowPlayingSubtitle(_ snapshot: WorkoutState.ActiveSnapshot) -> String {
         let progress = String(format: String(localized: "workout_interval_progress"),
                               snapshot.intervalIndex + 1, snapshot.totalIntervals)
         let runsLeft = String.localizedStringWithFormat(
@@ -304,6 +329,8 @@ final class WorkoutManager {
         watchCues.clear()
         backgroundAudio.stop()
         nowPlaying.stop()
+        // Already ended with the finished state if the workout ran to its end.
+        liveActivity.end(final: nil)
         UIApplication.shared.isIdleTimerDisabled = false
         isRunning = false
         currentWorkoutInfo = nil
