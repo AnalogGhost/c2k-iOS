@@ -13,6 +13,12 @@ struct NextWorkout {
     var minutes: Int { (workoutDay.totalDurationSeconds + 30) / 60 }
 }
 
+/// The runner's program once its last workout is done, with the programs to suggest next.
+struct FinishedProgram: Equatable {
+    let programId: String
+    let nextPrograms: [String]
+}
+
 /// Shared by the home screen's Continue card, run reminders, the widget and quick start, so they
 /// all point at the same day.
 enum NextWorkoutResolver {
@@ -23,6 +29,16 @@ enum NextWorkoutResolver {
               let plan = Programs.all().first(where: { $0.programId == programId }) else { return nil }
         return next(plan: plan, completedDays: completedDays(plan: plan, sessions: sessions),
                     repeated: repeated, sessions: sessions, skipWarmup: skipWarmup, skipCooldown: skipCooldown)
+    }
+
+    /// The program is finished once nothing is left to run in it: a plan's next workout only runs
+    /// out after its last day is done, since day one comes first for a new program.
+    static func finished(lastProgramId: String?, repeated: RepeatedWeek?, sessions: [WorkoutSession]) -> FinishedProgram? {
+        guard let programId = lastProgramId,
+              let plan = Programs.all().first(where: { $0.programId == programId }),
+              next(plan: plan, completedDays: completedDays(plan: plan, sessions: sessions),
+                   repeated: repeated, sessions: sessions) == nil else { return nil }
+        return FinishedProgram(programId: programId, nextPrograms: Programs.nextPrograms(after: programId))
     }
 
     static func completedDays(plan: WorkoutPlan, sessions: [WorkoutSession]) -> Set<WeekDay> {

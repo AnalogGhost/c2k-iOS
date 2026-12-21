@@ -92,6 +92,20 @@ enum ScreenshotSeed {
             }
         }
 
+        // `--seed-finished-program`: the rest of Couch to 5K done this morning, so Home shows the
+        // finished-program card (UI tests).
+        if CommandLine.arguments.contains("--seed-finished-program") {
+            let done = Set(sessions.map { "\($0.week)-\($0.day)" })
+            for day in Programs.c25K.weeks.joined() where !done.contains("\(day.week)-\(day.day)") {
+                let session = WorkoutSession(programId: programId, week: day.week, day: day.day)
+                session.startedAt = now.addingTimeInterval(-3 * 3600)
+                session.durationSeconds = day.totalDurationSeconds
+                session.completed = true
+                session.completedAt = session.startedAt.addingTimeInterval(Double(day.totalDurationSeconds))
+                context.insert(session)
+            }
+        }
+
         do {
             try context.save()
         } catch {

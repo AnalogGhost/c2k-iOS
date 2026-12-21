@@ -41,6 +41,18 @@ struct HomeView: View {
                     }
                 }
 
+                if !workoutManager.isRunning,
+                   let finished = NextWorkoutResolver.finished(lastProgramId: prefs.lastProgramId,
+                                                               repeated: prefs.repeatedWeek, sessions: allSessions) {
+                    Section {
+                        FinishedProgramCard(
+                            finished: finished,
+                            onSelectProgram: { path.append(.program(programId: $0)) },
+                            onDismiss: { prefs.lastProgramId = nil }
+                        )
+                    }
+                }
+
                 if !workoutManager.isRunning, let next = nextWorkout {
                     Section {
                         HStack {

@@ -209,6 +209,27 @@ final class FeatureUITests: XCTestCase {
         XCTAssertTrue(none.waitForExistence(timeout: 5))
     }
 
+    // MARK: - Finished program
+
+    func testAFinishedProgramSuggestsWhatsNextAndOpensIt() {
+        launch(["--seed-finished-program"])
+
+        XCTAssertTrue(element("home-finished-program").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["You finished Beginner to 5K!"].exists)
+        XCTAssertFalse(element("home-continue-dismiss").exists, "nothing left to continue")
+        app.buttons["home-finished-next-B210K"].tap()
+        XCTAssertTrue(app.navigationBars["Bridge to 10K"].waitForExistence(timeout: 10))
+    }
+
+    func testHidingTheFinishedCardRemovesIt() {
+        launch(["--seed-finished-program"])
+
+        let dismiss = app.buttons["home-finished-dismiss"]
+        XCTAssertTrue(dismiss.waitForExistence(timeout: 10))
+        dismiss.tap()
+        XCTAssertFalse(element("home-finished-program").waitForExistence(timeout: 2))
+    }
+
     // MARK: - History
 
     func testHistoryShowsTheWeeklyStreakAndUnits() {

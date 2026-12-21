@@ -18976,6 +18976,59 @@
           }
         }
       }
+    },
+    "home_finished_no_next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run any program again, or build your own workout."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lauf ein Programm noch einmal oder stell dir dein eigenes Training zusammen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repite cualquier programa o crea tu propio entrenamiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refaites un programme ou créez votre propre séance."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repite calquera programa ou crea o teu propio adestramento."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repita qualquer programa ou monte seu próprio treino."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пройдите любую программу снова или составьте свою тренировку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhangi bir programı yeniden koş ya da kendi antrenmanını oluştur."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
