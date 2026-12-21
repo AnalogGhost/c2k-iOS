@@ -230,6 +230,17 @@ final class FeatureUITests: XCTestCase {
         XCTAssertFalse(element("home-finished-program").waitForExistence(timeout: 2))
     }
 
+    // MARK: - Quick start
+
+    func testTheWidgetsLinkStartsTheNextRun() {
+        launch(["--fast-workout"])
+        // What the Home Screen widget opens.
+        app.open(URL(string: "startingline://start-next-run")!)
+        XCTAssertTrue(app.buttons["workout-pause"].waitForExistence(timeout: 15), "the next run should start")
+        XCTAssertTrue(app.navigationBars.staticTexts["Week 3, Day 3"].exists || app.staticTexts["Week 3, Day 3"].exists
+                      || app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Week 3'")).count > 0)
+    }
+
     // MARK: - History
 
     func testHistoryShowsTheWeeklyStreakAndUnits() {

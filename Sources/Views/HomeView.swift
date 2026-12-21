@@ -150,10 +150,19 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("Starting Line")
-            // Reminders are scheduled two weeks ahead with today's next workout in their text, so
-            // they're redone whenever that could change, and on return to the app for a new day.
-            .task(id: reminderInputs) {
+            // Reminders are scheduled two weeks ahead with today's next workout in their text, and
+            // the widget shows it too, so both are redone whenever that could change, and on
+            // return to the app for a new day.
+            .task(id: nextRunInputs) {
+                QuickStart.publish(QuickStart.snapshot(next: nextWorkout,
+                                                       streakWeeks: WorkoutStats.streak(sessions: allSessions)))
                 await RunReminderScheduler.shared.reschedule(prefs: prefs, sessions: allSessions)
+            }
+            .onOpenURL { url in
+                if QuickStartLink.matches(url) { QuickStartRequests.shared.request() }
+            }
+            .onChange(of: QuickStartRequests.shared.pending) { _, pending in
+                if pending { handleQuickStart() }
             }
             .onAppear {
                 if ProgramRecommender.shouldOffer(answered: prefs.programPickerDone,
@@ -161,6 +170,8 @@ struct HomeView: View {
                                                   hasProgram: prefs.lastProgramId != nil) {
                     showPicker = true
                 }
+                // A quick start that launched the app arrives before Home is on screen.
+                if QuickStartRequests.shared.pending { handleQuickStart() }
             }
             .fullScreenCover(isPresented: $showPicker) {
                 ProgramPickerView(
@@ -177,6 +188,8 @@ struct HomeView: View {
             }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
+                QuickStart.publish(QuickStart.snapshot(next: nextWorkout,
+                                                       streakWeeks: WorkoutStats.streak(sessions: allSessions)))
                 Task { await RunReminderScheduler.shared.reschedule(prefs: prefs, sessions: allSessions) }
             }
             .sessionActions(shareTarget: $shareTarget, deleteTarget: $deleteTarget)
@@ -249,8 +262,20 @@ struct HomeView: View {
         prefs.nextWorkout(sessions: allSessions)
     }
 
-    /// Changes whenever the reminders' times or text could: the settings, the program, a run.
-    private var reminderInputs: String {
+    /// Goes to the workout a quick start asked for: the one running, else the next one, which
+    /// starts as its screen opens. Without a program the runner stays on Home to pick one.
+    private func handleQuickStart() {
+        guard QuickStartRequests.shared.take() else { return }
+        showPicker = false
+        if let route = QuickStart.route(running: workoutManager.currentWorkoutInfo, next: nextWorkout) {
+            path = [route]
+        } else {
+            path = []
+        }
+    }
+
+    /// Changes whenever the reminders' or widget's text could: the settings, the program, a run.
+    private var nextRunInputs: String {
         let latest = allSessions.first
         return [
             "\(prefs.remindersEnabled)", prefs.reminderWeekdays.sorted().description, "\(prefs.reminderMinuteOfDay)",

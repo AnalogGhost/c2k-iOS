@@ -23,6 +23,11 @@ targets:
       - path: Shared
     dependencies:
       - target: CtoKWidgets
+    # Shares the next run with the Home Screen widget.
+    entitlements:
+      path: Sources/App/CtoK.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.hackerapps.c2k]
     info:
       path: Sources/App/Info.plist
       properties:
@@ -49,6 +54,10 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         # The workout on the Lock Screen and in the Dynamic Island.
         NSSupportsLiveActivities: true
+        # The widget's link, startingline://start-next-run.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.hackerapps.c2k
+            CFBundleURLSchemes: [startingline]
     settings:
       base:
         PRODUCT_NAME: CtoK
@@ -68,8 +77,8 @@ targets:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
           GCC_PREPROCESSOR_DEFINITIONS: "DEBUG=1 $(inherited)"
 
-  # The Live Activity (and the Home Screen widget). It shows only text the app has already
-  # localized, so it carries no strings of its own.
+  # The Live Activity and the Home Screen widget. They show text the app has already localized;
+  # the extension's own catalog holds only the widget's name and description for the gallery.
   CtoKWidgets:
     type: app-extension
     platform: iOS
@@ -84,6 +93,10 @@ targets:
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets/CtoKWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.hackerapps.c2k]
     settings:
       base:
         PRODUCT_NAME: CtoKWidgets

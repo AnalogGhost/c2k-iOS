@@ -84,4 +84,37 @@ final class TranslationIntegrityTests: XCTestCase {
             }
         }
     }
+
+    // The widget extension's own catalog: its name and description in the widget gallery.
+    func testTheWidgetsStringsAreInEveryLanguage() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Widgets/Localizable.xcstrings")
+        let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
+        let strings = try XCTUnwrap(json?["strings"] as? [String: [String: Any]])
+        XCTAssertEqual(Set(strings.keys), ["widget_label", "widget_description"])
+        for (key, entry) in strings {
+            let localizations = entry["localizations"] as? [String: Any] ?? [:]
+            for language in Self.languages + ["en"] {
+                XCTAssertFalse(forms(localizations[language]).isEmpty, "\(key) has no \(language) translation")
+            }
+        }
+    }
+
+    // Siri's phrases: every language has each, and each names the app so Siri can match it.
+    func testEverySiriPhraseIsInEveryLanguageAndNamesTheApp() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/AppShortcuts.xcstrings")
+        let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
+        let strings = try XCTUnwrap(json?["strings"] as? [String: [String: Any]])
+        XCTAssertEqual(strings.count, 3)
+        for (key, entry) in strings {
+            XCTAssertTrue(key.contains("${applicationName}"), key)
+            let localizations = entry["localizations"] as? [String: Any] ?? [:]
+            for language in Self.languages {
+                let values = ((localizations[language] as? [String: Any])?["stringSet"] as? [String: Any])?["values"] as? [String] ?? []
+                XCTAssertFalse(values.isEmpty, "\(key) has no \(language) phrase")
+                for value in values { XCTAssertTrue(value.contains("${applicationName}"), "\(key) [\(language)]: \(value)") }
+            }
+        }
+    }
 }
