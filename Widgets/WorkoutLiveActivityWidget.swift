@@ -49,11 +49,17 @@ private struct LockScreenView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
+                // The interval's name stays whole on one line ("Calentamiento", "Échauffement"):
+                // a running timer's Text takes all the width it's offered, so it's capped.
                 Label(state.title, systemImage: state.symbol)
                     .font(.title3.weight(.bold))
                     .foregroundStyle(state.tint)
-                Spacer()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .layoutPriority(1)
+                Spacer(minLength: 8)
                 Countdown(state: state).font(.title2.monospacedDigit().weight(.semibold)).foregroundStyle(.white)
+                    .frame(maxWidth: 96, alignment: .trailing)
             }
             ProgressView(value: state.workoutProgress).tint(state.tint)
             HStack {
