@@ -248,6 +248,47 @@ final class FeatureUITests: XCTestCase {
                       || app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Week 3'")).count > 0)
     }
 
+    // MARK: - Workout screen lock
+
+    func testTheLockIgnoresTapsUntilHeldAgain() {
+        launch()
+        app.open(URL(string: "startingline://start-next-run")!)
+        let pause = app.buttons["workout-pause"]
+        XCTAssertTrue(pause.waitForExistence(timeout: 15))
+        let lock = app.buttons["workout-lock"]
+        let hint = app.staticTexts["workout-lock-hint"]
+        XCTAssertTrue(lock.exists)
+
+        // A tap only says to hold it.
+        lock.tap()
+        XCTAssertTrue(hint.label.contains("3"), "the hint should say to hold for 3 seconds")
+        XCTAssertTrue(pause.isEnabled)
+
+        lock.press(forDuration: 3.5)
+        for id in ["workout-pause", "workout-stop", "workout-next"] {
+            XCTAssertFalse(app.buttons[id].isEnabled, "\(id) should ignore taps while locked")
+        }
+        pause.tap()
+        XCTAssertFalse(app.buttons["workout-resume"].exists, "a locked Pause mustn't pause")
+
+        lock.press(forDuration: 3.5)
+        XCTAssertTrue(pause.isEnabled)
+
+        // Paused, the lock guards Resume and Stop the same way.
+        pause.tap()
+        let resume = app.buttons["workout-resume"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 5))
+        lock.press(forDuration: 3.5)
+        XCTAssertFalse(resume.isEnabled)
+        XCTAssertFalse(app.buttons["workout-stop"].isEnabled)
+
+        // Unlock and stop, so no workout carries into the next test.
+        lock.press(forDuration: 3.5)
+        app.buttons["workout-stop"].tap()
+        app.buttons["workout-stop-confirm"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 10))
+    }
+
     // MARK: - Apple Health
 
     func testTurningOnAppleHealthAsksHealthForPermission() {

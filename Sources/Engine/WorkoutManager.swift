@@ -15,7 +15,9 @@ final class WorkoutManager {
     var hasGpsLock = false
     var gpsActive = false
     var currentWorkoutInfo: (programId: String, week: Int, day: Int)?
-    var currentSpeedMps: Float?
+    /// "5:07": pace over the last 15 seconds, rather than each fix's own speed, which jumps around.
+    var currentPace: String?
+    private var rollingPace = RollingPace()
 
     private var engine: WorkoutEngine?
     private var locationTracker: LocationTracker?
@@ -64,6 +66,8 @@ final class WorkoutManager {
         workoutName = WorkoutActivityContent.workoutName(programId: programId, week: week, day: day)
         distanceMeters = 0
         hasGpsLock = false
+        rollingPace.reset()
+        currentPace = nil
 
         backgroundAudio.start()
         ttsManager.setRate(prefs.ttsSpeechRate)
@@ -96,10 +100,12 @@ final class WorkoutManager {
                 guard let self else { return }
                 self.distanceMeters = tracker.totalDistanceMeters
                 self.hasGpsLock = tracker.hasGpsLock
-                self.currentSpeedMps = update.speedMps
-                if case .active = self.workoutState,
-                   let sessionId = self.currentSessionId {
-                    repository.addRoutePoint(RoutePoint(sessionId: sessionId, update: update))
+                if case .active = self.workoutState {
+                    self.rollingPace.add(at: update.timestamp, totalDistanceMeters: tracker.totalDistanceMeters)
+                    self.currentPace = self.rollingPace.secondsPerKm.map(RollingPace.format)
+                    if let sessionId = self.currentSessionId {
+                        repository.addRoutePoint(RoutePoint(sessionId: sessionId, update: update))
+                    }
                 }
             }
             // The manager keeps its request while Location is off and delivers fixes once it comes
@@ -158,6 +164,10 @@ final class WorkoutManager {
     func pause() {
         engine?.pause()
         locationTracker?.pause()
+        // Every pause comes through here (the screen, the Lock Screen, the Live Activity): time
+        // spent paused isn't running pace.
+        rollingPace.reset()
+        currentPace = nil
     }
 
     func resume() {
@@ -335,7 +345,8 @@ final class WorkoutManager {
         isRunning = false
         currentWorkoutInfo = nil
         currentSessionId = nil
-        currentSpeedMps = nil
+        rollingPace.reset()
+        currentPace = nil
         repository = nil
     }
 }

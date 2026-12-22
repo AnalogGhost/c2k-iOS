@@ -17,6 +17,10 @@ struct WorkoutView: View {
 
     @State private var permissionResolved = false
     @State private var showStopDialog = false
+    // The lock against stray touches, and "Hold to lock" / "Hold to unlock" for a moment after a
+    // short tap. The lock covers this screen only; the Lock Screen and Live Activity still work.
+    @State private var locked = false
+    @State private var lockHint: LocalizedStringKey?
     @State private var personalBest: WorkoutSession?
     @State private var celebration: Celebration?
     @State private var programSummary: ProgramSummary?
@@ -29,9 +33,20 @@ struct WorkoutView: View {
 
     private var isLandscape: Bool { verticalSizeClass == .compact }
 
+    private var isCompleted: Bool {
+        if case .completed = workoutManager.workoutState { return true }
+        return false
+    }
+
     private var navigationTitleText: String {
         guard let weekDay = Programs.weekDayLabel(programId: programId, week: week, day: day) else { return programName }
         return String(format: String(localized: "workout_title"), programName, weekDay)
+    }
+
+    private var lockControl: WorkoutLockControl {
+        WorkoutLockControl(locked: Binding(get: { locked }, set: { locked = $0; lockHint = nil }),
+                           hint: lockHint,
+                           onTooShort: { lockHint = locked ? "workout_hold_to_unlock" : "workout_hold_to_lock" })
     }
 
     var body: some View {
@@ -41,11 +56,13 @@ struct WorkoutView: View {
                 ActiveWorkoutContent(
                     state: s,
                     distanceMeters: workoutManager.distanceMeters,
-                    currentSpeedMps: workoutManager.currentSpeedMps,
+                    currentPace: workoutManager.currentPace,
                     gpsActive: workoutManager.gpsActive,
                     hasGpsLock: workoutManager.hasGpsLock,
                     treadmillMode: prefs.treadmillMode,
                     isLandscape: isLandscape,
+                    lock: lockControl,
+                    locked: locked,
                     onPause: { workoutManager.pause() },
                     onStop: { showStopDialog = true },
                     onPreviousInterval: { workoutManager.skipToPreviousInterval() },
@@ -55,6 +72,8 @@ struct WorkoutView: View {
                 PausedWorkoutContent(
                     state: s,
                     isLandscape: isLandscape,
+                    lock: lockControl,
+                    locked: locked,
                     onResume: { workoutManager.resume() },
                     onStop: { showStopDialog = true }
                 )
@@ -89,6 +108,15 @@ struct WorkoutView: View {
         .navigationTitle(navigationTitleText)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
+        .task(id: lockHint.map { "\($0)" }) {
+            guard lockHint != nil else { return }
+            try? await Task.sleep(for: .seconds(2.5))
+            lockHint = nil
+        }
+        .onChange(of: isCompleted) { _, completed in
+            // A finished workout has nothing left to guard.
+            if completed { locked = false }
+        }
         .toolbar {
             // Only the completed screen needs a back control; during an active or
             // paused run the on-screen Stop button handles leaving.
@@ -182,11 +210,13 @@ struct WorkoutView: View {
 private struct ActiveWorkoutContent: View {
     let state: WorkoutState.ActiveSnapshot
     let distanceMeters: Double
-    let currentSpeedMps: Float?
+    let currentPace: String?
     let gpsActive: Bool
     let hasGpsLock: Bool
     let treadmillMode: Bool
     let isLandscape: Bool
+    let lock: WorkoutLockControl
+    let locked: Bool
     let onPause: () -> Void
     let onStop: () -> Void
     let onPreviousInterval: () -> Void
@@ -268,12 +298,18 @@ private struct ActiveWorkoutContent: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else if distanceMeters > 0 {
-                HStack(spacing: 16) {
-                    Text(distanceText(distanceMeters)).font(.body)
-                    if let pace = paceString(speedMps: currentSpeedMps) {
-                        Text(String(format: String(localized: "workout_pace"), pace)).font(.body)
-                    }
+                // Large enough to read at a glance mid-run; over the last 15 seconds, so steady.
+                if let currentPace {
+                    Text(String(format: String(localized: "workout_pace"), currentPace))
+                        .font(.system(size: 34, weight: .semibold, design: .rounded).monospacedDigit())
+                        .padding(.top, 8)
+                        .accessibilityIdentifier("workout-current-pace")
+                    Text("workout_current_pace")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .padding(.bottom, 4)
                 }
+                Text(distanceText(distanceMeters)).font(.body)
             } else if gpsActive && !hasGpsLock {
                 Text("Acquiring GPS…").font(.subheadline).foregroundStyle(.secondary)
             }
@@ -288,6 +324,7 @@ private struct ActiveWorkoutContent: View {
                 }
                 .accessibilityIdentifier("workout-pause")
                 .buttonStyle(.borderedProminent)
+                .disabled(locked)
 
                 Button(action: onStop) {
                     Label("Stop", systemImage: "stop.fill")
@@ -295,20 +332,23 @@ private struct ActiveWorkoutContent: View {
                 .accessibilityIdentifier("workout-stop")
                 .buttonStyle(.bordered)
                 .tint(.secondary)
+                .disabled(locked)
             }
             HStack(spacing: 24) {
                 Button(action: onPreviousInterval) {
                     Label("workout_skip_back", systemImage: "backward.end.fill")
                 }
                 .accessibilityIdentifier("workout-previous")
-                .disabled(state.intervalIndex == 0)
+                .disabled(locked || state.intervalIndex == 0)
 
                 Button(action: onNextInterval) {
                     Label(nextLabel, systemImage: "forward.end.fill")
                 }
                 .accessibilityIdentifier("workout-next")
+                .disabled(locked)
             }
             .buttonStyle(.borderless)
+            lock
         }
     }
 
@@ -318,14 +358,6 @@ private struct ActiveWorkoutContent: View {
         case .cooldown:   return "workout_skip_cooldown"
         case .run, .walk: return "workout_skip_next"
         }
-    }
-
-    private func paceString(speedMps: Float?) -> String? {
-        guard let speed = speedMps, speed >= 0.5 else { return nil }
-        let paceMinPerKm = 1000.0 / (Double(speed) * 60.0)
-        let m = Int(paceMinPerKm)
-        let s = Int((paceMinPerKm.truncatingRemainder(dividingBy: 1)) * 60)
-        return String(format: "%d:%02d", m, s)
     }
 }
 
@@ -343,6 +375,8 @@ private func treadmillEffortCue(_ type: IntervalType) -> String {
 private struct PausedWorkoutContent: View {
     let state: WorkoutState.ActiveSnapshot
     let isLandscape: Bool
+    let lock: WorkoutLockControl
+    let locked: Bool
     let onResume: () -> Void
     let onStop: () -> Void
 
@@ -401,17 +435,24 @@ private struct PausedWorkoutContent: View {
     }
 
     private var controls: some View {
-        HStack(spacing: 16) {
-            Button(action: onResume) {
-                Label("Resume", systemImage: "play.fill")
-            }
-            .buttonStyle(.borderedProminent)
+        VStack(spacing: 8) {
+            HStack(spacing: 16) {
+                Button(action: onResume) {
+                    Label("Resume", systemImage: "play.fill")
+                }
+                .accessibilityIdentifier("workout-resume")
+                .buttonStyle(.borderedProminent)
+                .disabled(locked)
 
-            Button(action: onStop) {
-                Label("Stop", systemImage: "stop.fill")
+                Button(action: onStop) {
+                    Label("Stop", systemImage: "stop.fill")
+                }
+                .accessibilityIdentifier("workout-stop")
+                .buttonStyle(.bordered)
+                .tint(.secondary)
+                .disabled(locked)
             }
-            .buttonStyle(.bordered)
-            .tint(.secondary)
+            lock
         }
     }
 }
@@ -600,3 +641,23 @@ private extension Comparable {
     }
 }
 
+// MARK: - Lock
+
+/// The lock button, with the hint below it when there is one.
+struct WorkoutLockControl: View {
+    @Binding var locked: Bool
+    let hint: LocalizedStringKey?
+    let onTooShort: () -> Void
+
+    var body: some View {
+        VStack(spacing: 4) {
+            HoldToLockButton(locked: $locked, onTooShort: onTooShort)
+            // Always takes its line, so the controls above don't move when it appears.
+            Text(hint ?? " ")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("workout-lock-hint")
+        }
+        .padding(.top, 8)
+    }
+}
