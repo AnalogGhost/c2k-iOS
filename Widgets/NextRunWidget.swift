@@ -49,7 +49,27 @@ struct NextRunWidgetView: View {
                 if let detail = snapshot?.detail { Text(detail).font(.caption).lineLimit(1) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+        case .systemMedium:
+            HStack(spacing: 16) {
+                details
+                Spacer(minLength: 0)
+                // The whole widget opens the run; this says so at a glance.
+                ZStack {
+                    Circle().fill(orange)
+                    Image(systemName: snapshot?.detail == nil ? "list.bullet" : "play.fill")
+                        .font(.system(size: 30, weight: .bold))
+                        .foregroundStyle(.white)
+                }
+                .frame(width: 76, height: 76)
+                .accessibilityHidden(true)
+            }
         default:
+            details
+        }
+    }
+
+    private var details: some View {
+        Group {
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: "figure.run").font(.title2).foregroundStyle(orange)
                 Spacer(minLength: 0)
