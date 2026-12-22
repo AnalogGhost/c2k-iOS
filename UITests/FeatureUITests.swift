@@ -237,6 +237,13 @@ final class FeatureUITests: XCTestCase {
         // What the Home Screen widget opens.
         app.open(URL(string: "startingline://start-next-run")!)
         XCTAssertTrue(app.buttons["workout-pause"].waitForExistence(timeout: 15), "the next run should start")
+    }
+
+    func testTheWidgetsLinkStartsTheNextRunFromAColdLaunch() {
+        launch(["--fast-workout"])
+        app.terminate()
+        app.open(URL(string: "startingline://start-next-run")!)
+        XCTAssertTrue(app.buttons["workout-pause"].waitForExistence(timeout: 15), "the next run should start")
         XCTAssertTrue(app.navigationBars.staticTexts["Week 3, Day 3"].exists || app.staticTexts["Week 3, Day 3"].exists
                       || app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Week 3'")).count > 0)
     }
@@ -258,7 +265,9 @@ final class FeatureUITests: XCTestCase {
         let turnOnAll = health.cells["UIA.Health.AuthSheet.AllCategoryButton"]
         if turnOnAll.waitForExistence(timeout: 10) {
             turnOnAll.tap()
-            let allow = health.buttons["UIA.Health.Allow.Button"]
+            // A button under the list on iOS 26, the navigation bar's on iOS 18.
+            let allow = health.buttons.matching(NSPredicate(
+                format: "identifier IN {'UIA.Health.Allow.Button', 'UIA.Health.AuthSheet.DoneButton'}")).firstMatch
             XCTAssertTrue(allow.waitForExistence(timeout: 5))
             allow.tap()
         }

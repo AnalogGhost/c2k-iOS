@@ -46,6 +46,11 @@ struct CtoKApp: App {
             HomeView()
                 .environment(prefs)
                 .environment(WorkoutManager.shared)
+                // Here rather than on Home's content so a link that launches the app is never
+                // missed while Home is still being built; Home acts on the request.
+                .onOpenURL { url in
+                    if QuickStartLink.matches(url) { QuickStartRequests.shared.request() }
+                }
                 .task {
                     recoverInterruptedWorkouts()
                     repairGpsDistancesIfNeeded()

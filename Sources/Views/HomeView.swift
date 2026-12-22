@@ -158,9 +158,6 @@ struct HomeView: View {
                                                        streakWeeks: WorkoutStats.streak(sessions: allSessions)))
                 await RunReminderScheduler.shared.reschedule(prefs: prefs, sessions: allSessions)
             }
-            .onOpenURL { url in
-                if QuickStartLink.matches(url) { QuickStartRequests.shared.request() }
-            }
             .onChange(of: QuickStartRequests.shared.pending) { _, pending in
                 if pending { handleQuickStart() }
             }
