@@ -26,7 +26,19 @@ enum ScreenshotSeed {
             d.removeObject(forKey: key)
         }
         if CommandLine.arguments.contains("--seed-new-runner") { d.removeObject(forKey: "last_program_id") }
+        // `--store-screenshots`: the store walkthrough shows Settings with reminders and
+        // Apple Health switched on (see `showsHealthAsAllowed`).
+        if storeScreenshots {
+            d.set(true, forKey: "reminders_enabled")
+            d.set(true, forKey: "health_enabled")
+        }
     }
+
+    static var storeScreenshots: Bool { CommandLine.arguments.contains("--store-screenshots") }
+
+    /// The store screenshots show Apple Health switched on without a simulator that has been
+    /// through Health's permission sheet, so Settings doesn't warn that access is off.
+    static var showsHealthAsAllowed: Bool { storeScreenshots }
 
     /// A loop round a park for the newest workout, so the share image has a route to draw.
     private static func seedRoute(sessionId: UUID, started: Date, context: ModelContext) {

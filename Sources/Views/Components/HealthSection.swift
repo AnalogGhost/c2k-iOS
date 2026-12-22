@@ -31,7 +31,12 @@ struct HealthSection: View {
                     .font(.footnote)
                 }
             }
-            .onAppear { permitted = sync.canWrite() }
+            .onAppear {
+                permitted = sync.canWrite()
+                #if DEBUG
+                if ScreenshotSeed.showsHealthAsAllowed { permitted = true }
+                #endif
+            }
         }
     }
 

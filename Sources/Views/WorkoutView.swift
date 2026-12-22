@@ -112,6 +112,7 @@ struct WorkoutView: View {
                 workoutManager.stop()
                 path.removeAll()
             }
+            .accessibilityIdentifier("workout-stop-confirm")
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("Your progress will be saved as incomplete.")
@@ -291,6 +292,7 @@ private struct ActiveWorkoutContent: View {
                 Button(action: onStop) {
                     Label("Stop", systemImage: "stop.fill")
                 }
+                .accessibilityIdentifier("workout-stop")
                 .buttonStyle(.bordered)
                 .tint(.secondary)
             }
