@@ -273,11 +273,12 @@ final class FeatureUITests: XCTestCase {
     }
 
     func testTheWidgetsLinkStartsTheNextRunFromAColdLaunch() throws {
-        // A launch by the system drops the test's seed arguments, so this needs `app.open`, which
-        // only hands the app the link from iOS 26.
-        guard #available(iOS 26, *) else {
-            throw XCTSkip("app.open doesn't pass a link to a cold launch before iOS 26")
-        }
+        // A launch by the system drops the test's seed arguments, so this needs `app.open`. Built
+        // with Xcode 16 (Swift 6.1, as CI is), that relaunches the app without handing it the link;
+        // with later Xcodes it passes on iOS 17, 18 and 26.
+        #if !compiler(>=6.2)
+        throw XCTSkip("Xcode 16's app.open doesn't pass a link to a cold launch")
+        #endif
         launch(["--fast-workout", "--quick-start-trace"])
         app.terminate()
         XCTAssertTrue(openQuickStartLink(viaSystem: false), "the next run should start")
