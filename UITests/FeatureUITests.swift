@@ -244,8 +244,11 @@ final class FeatureUITests: XCTestCase {
     /// to SpringBoard, not the app, so answer it when it appears.
     /// Returns whether the run started. `--fast-workout` runs a whole workout in seconds, so it
     /// looks for the workout and the prompt together rather than waiting on either.
-    private func openQuickStartLink() -> Bool {
-        app.open(URL(string: "startingline://start-next-run")!)
+    private func openQuickStartLink(viaSystem: Bool = true) -> Bool {
+        let link = URL(string: "startingline://start-next-run")!
+        // Through the system, as the widget's tap is: on iOS 18 `app.open` relaunches the app
+        // without handing it the link.
+        if viaSystem { XCUIDevice.shared.system.open(link) } else { app.open(link) }
         let open = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Open"]
         let pause = app.buttons["workout-pause"]
         let deadline = Date().addingTimeInterval(15)
@@ -269,10 +272,15 @@ final class FeatureUITests: XCTestCase {
         XCTAssertTrue(openQuickStartLink(), "the next run should start")
     }
 
-    func testTheWidgetsLinkStartsTheNextRunFromAColdLaunch() {
+    func testTheWidgetsLinkStartsTheNextRunFromAColdLaunch() throws {
+        // A launch by the system drops the test's seed arguments, so this needs `app.open`, which
+        // only hands the app the link from iOS 26.
+        guard #available(iOS 26, *) else {
+            throw XCTSkip("app.open doesn't pass a link to a cold launch before iOS 26")
+        }
         launch(["--fast-workout", "--quick-start-trace"])
         app.terminate()
-        XCTAssertTrue(openQuickStartLink(), "the next run should start")
+        XCTAssertTrue(openQuickStartLink(viaSystem: false), "the next run should start")
         XCTAssertTrue(app.navigationBars.staticTexts["Week 3, Day 3"].exists || app.staticTexts["Week 3, Day 3"].exists
                       || app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Week 3'")).count > 0)
     }

@@ -143,9 +143,11 @@ struct HomeView: View {
                                     .foregroundStyle(.primary)
                                     .contentShape(Rectangle())
                             }
-                            // Without a button style, iOS 17 and 18 give the tap to the list row,
-                            // so the menu never opens, and tint the row's text as a link.
-                            .buttonStyle(.plain)
+                            // As in History: without a borderless button style, iOS 17 and 18 give
+                            // the tap to the list row, so the menu never opens. The tint keeps the
+                            // row's text from looking like a link.
+                            .buttonStyle(.borderless)
+                            .tint(.primary)
                             .accessibilityHint(Text("cd_more_options"))
                             .accessibilityIdentifier("home-recent-session")
                         }
