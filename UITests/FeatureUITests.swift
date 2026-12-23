@@ -38,6 +38,14 @@ final class FeatureUITests: XCTestCase {
         }
     }
 
+    /// The whole screen, system prompts included, kept with the result: CI's iOS can differ from
+    /// the one these tests are written on, and the app's own hierarchy can't show a system prompt.
+    private func attachScreen(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name; shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     private func scrollTo(_ target: XCUIElement, maxSwipes: Int = 8) {
         var swipes = 0
         while !target.isHittable && swipes < maxSwipes {
@@ -232,18 +240,34 @@ final class FeatureUITests: XCTestCase {
 
     // MARK: - Quick start
 
+    /// Opens the widget's link. iOS 18 can ask "Open in Starting Line?" first; that prompt belongs
+    /// to SpringBoard, not the app, so answer it when it appears.
+    /// Returns whether the run started. `--fast-workout` runs a whole workout in seconds, so it
+    /// looks for the workout and the prompt together rather than waiting on either.
+    private func openQuickStartLink() -> Bool {
+        app.open(URL(string: "startingline://start-next-run")!)
+        let open = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Open"]
+        let pause = app.buttons["workout-pause"]
+        let deadline = Date().addingTimeInterval(15)
+        while Date() < deadline {
+            if pause.exists { return true }
+            if open.exists { open.tap() }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+        attachScreen("after-quick-start-link")
+        return false
+    }
+
     func testTheWidgetsLinkStartsTheNextRun() {
         launch(["--fast-workout"])
         // What the Home Screen widget opens.
-        app.open(URL(string: "startingline://start-next-run")!)
-        XCTAssertTrue(app.buttons["workout-pause"].waitForExistence(timeout: 15), "the next run should start")
+        XCTAssertTrue(openQuickStartLink(), "the next run should start")
     }
 
     func testTheWidgetsLinkStartsTheNextRunFromAColdLaunch() {
         launch(["--fast-workout"])
         app.terminate()
-        app.open(URL(string: "startingline://start-next-run")!)
-        XCTAssertTrue(app.buttons["workout-pause"].waitForExistence(timeout: 15), "the next run should start")
+        XCTAssertTrue(openQuickStartLink(), "the next run should start")
         XCTAssertTrue(app.navigationBars.staticTexts["Week 3, Day 3"].exists || app.staticTexts["Week 3, Day 3"].exists
                       || app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Week 3'")).count > 0)
     }
@@ -252,7 +276,12 @@ final class FeatureUITests: XCTestCase {
 
     func testTheLockIgnoresTapsUntilHeldAgain() {
         launch()
-        app.open(URL(string: "startingline://start-next-run")!)
+        // Started the way a runner starts one, so this test doesn't depend on the widget's link.
+        app.buttons["program-C25K"].tap()
+        XCTAssertTrue(app.buttons["day-3-3"].waitForExistence(timeout: 10))
+        app.buttons["day-3-3"].tap()
+        XCTAssertTrue(app.buttons["start-workout"].waitForExistence(timeout: 10))
+        app.buttons["start-workout"].tap()
         let pause = app.buttons["workout-pause"]
         XCTAssertTrue(pause.waitForExistence(timeout: 15))
         let lock = app.buttons["workout-lock"]
@@ -354,9 +383,19 @@ final class FeatureUITests: XCTestCase {
     func testARecentRunOnHomeOpensTheSameMenu() {
         launch()
         let recent = app.buttons["home-recent-session"].firstMatch
-        scrollTo(recent, maxSwipes: 10)
+        XCTAssertTrue(app.navigationBars["Starting Line"].waitForExistence(timeout: 10))
+        // Slow swipes until the row is on screen (the list is lazy, so it only exists once
+        // scrolled to), then a pause: a tap on a list that's still moving only stops it.
+        for _ in 0..<12 where !(recent.exists && recent.isHittable) {
+            app.swipeUp(velocity: .slow)
+        }
+        if !recent.isHittable { attachScreen("recent-run-not-found") }
+        Thread.sleep(forTimeInterval: 1)
         recent.tap()
-        XCTAssertTrue(app.buttons["session-share"].waitForExistence(timeout: 5))
+        let share = app.buttons["session-share"]
+        let opened = share.waitForExistence(timeout: 5)
+        attachScreen("recent-run-menu")
+        XCTAssertTrue(opened)
         XCTAssertTrue(app.buttons["session-delete"].exists)
     }
 
