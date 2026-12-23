@@ -255,17 +255,22 @@ final class FeatureUITests: XCTestCase {
             Thread.sleep(forTimeInterval: 0.2)
         }
         attachScreen("after-quick-start-link")
+        let trace = app.staticTexts["debug-quick-start-trace"]
+        let log = XCTAttachment(string: trace.exists ? trace.label : "no trace on screen")
+        log.name = "quick-start-trace"; log.lifetime = .keepAlways
+        add(log)
+        print("quick-start-trace: \(trace.exists ? trace.label : "none")")
         return false
     }
 
     func testTheWidgetsLinkStartsTheNextRun() {
-        launch(["--fast-workout"])
+        launch(["--fast-workout", "--quick-start-trace"])
         // What the Home Screen widget opens.
         XCTAssertTrue(openQuickStartLink(), "the next run should start")
     }
 
     func testTheWidgetsLinkStartsTheNextRunFromAColdLaunch() {
-        launch(["--fast-workout"])
+        launch(["--fast-workout", "--quick-start-trace"])
         app.terminate()
         XCTAssertTrue(openQuickStartLink(), "the next run should start")
         XCTAssertTrue(app.navigationBars.staticTexts["Week 3, Day 3"].exists || app.staticTexts["Week 3, Day 3"].exists

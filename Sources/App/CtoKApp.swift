@@ -49,6 +49,7 @@ struct CtoKApp: App {
                 // Here rather than on Home's content so a link that launches the app is never
                 // missed while Home is still being built; Home acts on the request.
                 .onOpenURL { url in
+                    QuickStartRequests.shared.note("url \(url.absoluteString)")
                     if QuickStartLink.matches(url) { QuickStartRequests.shared.request() }
                 }
                 .task {

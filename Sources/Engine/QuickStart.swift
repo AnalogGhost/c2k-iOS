@@ -43,7 +43,19 @@ final class QuickStartRequests {
     static let shared = QuickStartRequests()
     private(set) var pending = false
 
-    func request() { pending = true }
+    func request() {
+        pending = true
+        note("request")
+    }
+
+    #if DEBUG
+    /// What happened to quick starts in this process, for UI tests that can't otherwise see why
+    /// a link didn't start a run (`--quick-start-trace`).
+    private(set) var trace: [String] = []
+    func note(_ event: String) { trace.append(event) }
+    #else
+    func note(_ event: String) {}
+    #endif
 
     /// True once per request.
     func take() -> Bool {

@@ -143,6 +143,9 @@ struct HomeView: View {
                                     .foregroundStyle(.primary)
                                     .contentShape(Rectangle())
                             }
+                            // Without a button style, iOS 17 and 18 give the tap to the list row,
+                            // so the menu never opens, and tint the row's text as a link.
+                            .buttonStyle(.plain)
                             .accessibilityHint(Text("cd_more_options"))
                             .accessibilityIdentifier("home-recent-session")
                         }
@@ -150,6 +153,16 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("Starting Line")
+            #if DEBUG
+            .overlay(alignment: .bottomLeading) {
+                if CommandLine.arguments.contains("--quick-start-trace") {
+                    Text(QuickStartRequests.shared.trace.joined(separator: "; "))
+                        .font(.system(size: 2))
+                        .opacity(0.02)
+                        .accessibilityIdentifier("debug-quick-start-trace")
+                }
+            }
+            #endif
             // Reminders are scheduled two weeks ahead with today's next workout in their text, and
             // the widget shows it too, so both are redone whenever that could change, and on
             // return to the app for a new day.
@@ -159,6 +172,7 @@ struct HomeView: View {
                 await RunReminderScheduler.shared.reschedule(prefs: prefs, sessions: allSessions)
             }
             .onChange(of: QuickStartRequests.shared.pending) { _, pending in
+                QuickStartRequests.shared.note("change \(pending)")
                 if pending { handleQuickStart() }
             }
             .onAppear {
@@ -168,6 +182,7 @@ struct HomeView: View {
                     showPicker = true
                 }
                 // A quick start that launched the app arrives before Home is on screen.
+                QuickStartRequests.shared.note("appear \(QuickStartRequests.shared.pending)")
                 if QuickStartRequests.shared.pending { handleQuickStart() }
             }
             .fullScreenCover(isPresented: $showPicker) {
@@ -265,6 +280,7 @@ struct HomeView: View {
         guard QuickStartRequests.shared.take() else { return }
         showPicker = false
         if let route = QuickStart.route(running: workoutManager.currentWorkoutInfo, next: nextWorkout) {
+            QuickStartRequests.shared.note("route \(route)")
             path = [route]
         } else {
             path = []
