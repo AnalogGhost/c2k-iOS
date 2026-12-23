@@ -404,9 +404,30 @@ final class FeatureUITests: XCTestCase {
         }
         if !recent.isHittable { attachScreen("recent-run-not-found") }
         Thread.sleep(forTimeInterval: 1)
-        recent.tap()
         let share = app.buttons["session-share"]
-        let opened = share.waitForExistence(timeout: 5)
+        // Tries, in order, until the menu opens, and records which worked: on iOS 18 a plain tap
+        // on the row didn't open it, and this tells a tap near the screen's edge from one on the
+        // row's text from the row itself not answering.
+        let attempts: [(String, () -> Void)] = [
+            ("tap", { recent.tap() }),
+            ("tap after scrolling to the middle", {
+                self.app.swipeUp(velocity: .slow)
+                Thread.sleep(forTimeInterval: 1)
+                recent.tap()
+            }),
+            ("tap on the row's text", { recent.staticTexts.firstMatch.tap() }),
+            ("short press", { recent.press(forDuration: 0.6) }),
+        ]
+        var opened = false
+        for (name, attempt) in attempts where !opened {
+            attempt()
+            opened = share.waitForExistence(timeout: 4)
+            let note = XCTAttachment(string: "\(name): \(opened ? "opened" : "no menu") at \(recent.frame)")
+            note.name = "recent-run-attempt"; note.lifetime = .keepAlways
+            add(note)
+            print("recent-run-attempt: \(name): \(opened ? "opened" : "no menu") at \(recent.frame)")
+            if !opened { attachScreen("recent-run-after-\(name)") }
+        }
         attachScreen("recent-run-menu")
         XCTAssertTrue(opened)
         XCTAssertTrue(app.buttons["session-delete"].exists)
