@@ -1,3 +1,7 @@
-• Neues Programm: Brücke zum Halbmarathon. 12 Wochen, drei Läufe pro Woche, vom 60-Minuten-Lauf bis zum 2-Stunden-Lauf. Vorgeschlagen nach Ein-Stunden-Läufer, Brücke zu 10K und Einsteiger bis 10K.
-• Eigene Trainings: Laufzeit, Gehzeit, Wiederholungen und Aufwärmen selbst festlegen. Die letzten 20 bleiben gespeichert.
-• Läufe im Verlauf über ein Menü löschen, teilen oder exportieren, oder auf dem Startbildschirm antippen. Die Karte „Fortsetzen“ lässt sich jetzt ausblenden.
+• Bildschirmsperre im Training: Halte die Sperrtaste 3 Sekunden, dann überspringt keine versehentliche Berührung ein Intervall. Zum Entsperren erneut halten.
+• Größeres, ruhigeres aktuelles Tempo bei GPS-Läufen.
+• Intervall und Restzeit auf dem Sperrbildschirm und in der Dynamic Island.
+• Ein Widget auf dem Home-Bildschirm zeigt dein nächstes Training und startet es.
+• Lauf-Erinnerungen: ein Hinweis an deinen Lauftagen.
+• Unsicher, wo du anfangen sollst? Beantworte zwei Fragen und Starting Line schlägt ein Programm vor, und nach dem Abschluss das nächste.
+• Fertige Läufe in Apple Health speichern.

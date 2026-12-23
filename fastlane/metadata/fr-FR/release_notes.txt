@@ -1,3 +1,7 @@
-• Nouveau programme : Pont vers le semi-marathon. 12 semaines, 3 sorties par semaine, d'une course de 60 minutes à une sortie longue de 2 heures. Proposé après Coureur d'une heure, Pont vers 10K et Débutant jusqu'au 10 km.
-• Séances personnalisées : choisissez course, marche, répétitions et échauffement. Les 20 dernières sont gardées.
-• Supprimez, partagez ou exportez une course depuis un menu dans l'Historique ou en la touchant sur l'accueil. La carte « Continuer » peut être masquée.
+• Verrouillage de la séance : maintenez le cadenas 3 secondes et aucun toucher accidentel ne saute un intervalle. Maintenez à nouveau pour déverrouiller.
+• Allure actuelle plus grande et plus stable avec le GPS.
+• Intervalle et temps restant sur l'écran verrouillé et dans la Dynamic Island.
+• Un widget sur l'écran d'accueil affiche votre prochaine séance et la lance.
+• Rappels de course : un rappel les jours de course.
+• Vous ne savez pas par où commencer ? Répondez à deux questions et Starting Line vous propose un programme, puis la suite une fois terminé.
+• Enregistrez vos courses terminées dans Santé.

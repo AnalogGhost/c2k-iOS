@@ -1,3 +1,7 @@
-• New program: Bridge to Half Marathon. 12 weeks, three runs a week, from a 60-minute run to a 2-hour long run. It's suggested after One Hour Runner, Bridge to 10K and Beginner to 10K.
-• Custom workouts: set your own run time, walk time, repeats and warm-up. Your last 20 are saved so you can run them again.
-• Delete, share or export a run from a menu in History or by tapping it on the home screen. The Continue card can now be hidden.
+• Workout lock: hold the lock button for 3 seconds and stray taps can't skip an interval. Hold it again to unlock.
+• A larger, steadier current pace on GPS runs.
+• Interval and time left on your Lock Screen and in the Dynamic Island.
+• A Home Screen widget shows your next workout and starts it.
+• Run reminders: a nudge on your run days.
+• Not sure where to start? Answer two questions and Starting Line suggests a program, and what to run next when you finish one.
+• Save finished runs to Apple Health.

@@ -1,3 +1,7 @@
-• Novo programa: Ponte para a meia maratona. 12 semanas, três corridas por semana, de uma corrida de 60 minutos a um longão de 2 horas. Sugerido depois de Corredor de uma hora, Ponte para os 10K e De iniciante aos 10 km.
-• Treinos personalizados: defina tempo de corrida, de caminhada, repetições e aquecimento. Os últimos 20 ficam salvos.
-• Exclua, compartilhe ou exporte uma corrida por um menu no Histórico ou tocando nela na tela inicial. Agora dá para ocultar o cartão "Continuar".
+• Bloqueio do treino: segure o cadeado por 3 segundos e nenhum toque acidental pula um intervalo. Segure de novo para desbloquear.
+• Ritmo atual maior e mais estável em corridas com GPS.
+• Intervalo e tempo restante na Tela Bloqueada e na Dynamic Island.
+• Um widget na Tela de Início mostra seu próximo treino e o inicia.
+• Lembretes de corrida: um aviso nos dias de corrida.
+• Não sabe por onde começar? Responda duas perguntas e o Starting Line sugere um programa, e o que fazer depois de concluí-lo.
+• Salve as corridas concluídas no app Saúde.

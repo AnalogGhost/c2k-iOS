@@ -1,3 +1,7 @@
-• Yeni program: Yarı Maratona Köprü. 12 hafta, haftada üç koşu; 60 dakikalık koşudan 2 saatlik uzun koşuya. 1 Saat Koşucusu, 10K'ya Köprü ve Yeni Başlayanlara 10K'dan sonra önerilir.
-• Özel antrenmanlar: koşu süresini, yürüyüş süresini, tekrar sayısını ve ısınmayı kendin belirle. Son 20 antrenman tekrar koşabilmen için kaydedilir.
-• Geçmiş'teki bir menüden ya da ana ekranda dokunarak bir koşuyu sil, paylaş veya dışa aktar. "Devam et" kartı artık gizlenebilir.
+• Antrenman kilidi: kilit düğmesini 3 saniye basılı tut, yanlışlıkla dokunmak bir aralığı atlamasın. Açmak için yine basılı tut.
+• GPS'li koşularda daha büyük ve daha sakin anlık tempo.
+• Aralık ve kalan süre Kilitli Ekran'da ve Dynamic Island'da.
+• Ana Ekran widget'ı sıradaki antrenmanını gösterir ve başlatır.
+• Koşu hatırlatıcıları: koşu günlerinde bir hatırlatma.
+• Nereden başlayacağını bilmiyor musun? İki soruyu yanıtla, Starting Line sana bir program önersin; bitirince de sıradakini.
+• Biten koşuları Sağlık'a kaydet.

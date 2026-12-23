@@ -1,3 +1,7 @@
-• Nuevo programa: Cambiar a media maratón. 12 semanas, tres carreras por semana, de una carrera de 60 minutos a una tirada larga de 2 horas. Se sugiere después de Corre Una Hora, Cambiar a 10K y De principiante a 10K.
-• Entrenamientos personalizados: elige tu tiempo de carrera, de caminata, las repeticiones y el calentamiento. Se guardan los últimos 20.
-• Borra, comparte o exporta una carrera desde un menú en Historial o tocándola en el inicio. Ahora puedes ocultar la tarjeta «Continuar».
+• Bloqueo del entrenamiento: mantén pulsado el candado 3 segundos y ningún toque accidental saltará un intervalo. Vuelve a mantenerlo para desbloquear.
+• Ritmo actual más grande y estable en carreras con GPS.
+• Intervalo y tiempo restante en la pantalla bloqueada y en la Dynamic Island.
+• Un widget en la pantalla de inicio muestra tu próximo entrenamiento y lo inicia.
+• Recordatorios para correr: un aviso en tus días de carrera.
+• ¿No sabes por dónde empezar? Responde dos preguntas y Starting Line te sugiere un programa, y qué hacer al terminarlo.
+• Guarda las carreras terminadas en Salud.
