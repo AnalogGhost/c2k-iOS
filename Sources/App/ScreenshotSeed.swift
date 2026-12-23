@@ -31,10 +31,20 @@ enum ScreenshotSeed {
         if storeScreenshots {
             d.set(true, forKey: "reminders_enabled")
             d.set(true, forKey: "health_enabled")
+            // GPS on, fed by the simulated run below, so the workout shot shows distance and pace.
+            d.set(false, forKey: "treadmill_mode")
+            d.set(true, forKey: "gps_enabled")
+            // Open on a run interval, as Android's store shots do: a jogging pace on a warm-up
+            // walk would look wrong.
+            d.set(true, forKey: "skip_warmup")
         }
     }
 
     static var storeScreenshots: Bool { CommandLine.arguments.contains("--store-screenshots") }
+
+    /// The store workout shot is a GPS run: `LocationTracker` feeds itself a steady jog instead of
+    /// asking Core Location, so no permission prompt appears and the pace is the same every time.
+    static var simulatesRun: Bool { storeScreenshots }
 
     /// The store screenshots show Apple Health switched on without a simulator that has been
     /// through Health's permission sheet, so Settings doesn't warn that access is off.

@@ -64,7 +64,9 @@ final class ScreenshotTests: XCTestCase {
         // Generous timeout: start() spins up the audio session + first TTS announce,
         // which can lag on a loaded CI machine before the active screen renders.
         XCTAssertTrue(app.buttons["workout-pause"].waitForExistence(timeout: 60))
-        Thread.sleep(forTimeInterval: 2)       // let the elapsed clock tick past 0:00
+        // The simulated GPS run (ScreenshotSeed.simulatesRun) needs a few fixes before the pace shows.
+        XCTAssertTrue(app.staticTexts["workout-current-pace"].waitForExistence(timeout: 30))
+        Thread.sleep(forTimeInterval: 8)       // let the distance and the pace settle
         snapshot("04_workout")
 
         // The same workout on the Lock Screen, as its Live Activity.

@@ -14,7 +14,7 @@
   ],
   "copy": {
     "en-US": [
-      ["{Run.}|Walk.|Repeat.", "Beginner to 5K coaching that tells you when to switch."],
+      ["{Run.}|Walk.|Repeat.", "Clear cues, your pace at a glance, and a lock for stray taps."],
       ["Glance,|{don't unlock.}", "Interval and time left on your Lock Screen and in the Dynamic Island."],
       ["A plan|for every|{stage.}", "Seven programs, from 30-second runs to a 2-hour long run."],
       ["Not sure|where to|{start?}", "Answer two questions and Starting Line suggests a program."],
@@ -26,7 +26,7 @@
       ["Share|{your run.}", "Your stats and route on a photo, made on your iPhone."]
     ],
     "de-DE": [
-      ["{Laufen.}|Gehen.|Wiederholen.", "Vom ersten Lauf bis 5 km, mit Ansagen für jeden Wechsel."],
+      ["{Laufen.}|Gehen.|Wiederholen.", "Klare Ansagen, dein Tempo im Blick und eine Tastensperre."],
       ["Ein Blick,|{kein Entsperren.}", "Intervall und Restzeit auf dem Sperrbildschirm und in der Dynamic Island."],
       ["Ein Plan|für jede|{Stufe.}", "Sieben Programme, von 30-Sekunden-Läufen bis zu einem 2-Stunden-Lauf."],
       ["Wo soll ich|{anfangen?}", "Beantworte zwei Fragen und Starting Line schlägt ein Programm vor."],
@@ -38,7 +38,7 @@
       ["Teile|{deinen Lauf.}", "Werte und Strecke auf einem Foto, erstellt auf deinem iPhone."]
     ],
     "es-ES": [
-      ["{Corre.}|Camina.|Repite.", "De tu primera carrera a los 5K, con avisos que te dicen cuándo cambiar."],
+      ["{Corre.}|Camina.|Repite.", "Avisos claros, tu ritmo a la vista y un bloqueo contra toques sin querer."],
       ["Echa un vistazo,|{sin desbloquear.}", "Intervalo y tiempo restante en la pantalla bloqueada y en la Dynamic Island."],
       ["Un plan|para cada|{etapa.}", "Siete programas, de carreras de 30 segundos a una tirada larga de 2 horas."],
       ["¿No sabes|por dónde|{empezar?}", "Responde dos preguntas y Starting Line te sugiere un programa."],
@@ -50,7 +50,7 @@
       ["Comparte|{tu carrera.}", "Tus datos y tu ruta sobre una foto, creada en tu iPhone."]
     ],
     "fr-FR": [
-      ["{Courez.}|Marchez.|Recommencez.", "De la première course au 5 km, avec des signaux qui vous disent quand changer."],
+      ["{Courez.}|Marchez.|Recommencez.", "Signaux clairs, votre allure en un coup d'œil et un verrouillage des touches."],
       ["Un coup d'œil,|{sans déverrouiller.}", "Intervalle et temps restant sur l'écran verrouillé et dans la Dynamic Island."],
       ["Un plan|pour chaque|{étape.}", "Sept programmes, de 30 secondes de course à une sortie longue de 2 heures."],
       ["Par où|{commencer ?}", "Répondez à deux questions et Starting Line vous propose un programme."],
@@ -62,7 +62,7 @@
       ["Partagez|{votre course.}", "Vos stats et votre parcours sur une photo, créée sur votre iPhone."]
     ],
     "pt-BR": [
-      ["{Corra.}|Caminhe.|Repita.", "Da primeira corrida aos 5K, com avisos que dizem quando trocar."],
+      ["{Corra.}|Caminhe.|Repita.", "Avisos claros, seu ritmo à vista e um bloqueio contra toques sem querer."],
       ["Dê uma olhada,|{sem desbloquear.}", "Intervalo e tempo restante na Tela Bloqueada e na Dynamic Island."],
       ["Um plano|para cada|{fase.}", "Sete programas, de corridas de 30 segundos a um longão de 2 horas."],
       ["Não sabe|por onde|{começar?}", "Responda duas perguntas e o Starting Line sugere um programa."],
@@ -74,7 +74,7 @@
       ["Compartilhe|{sua corrida.}", "Seus dados e seu percurso numa foto, criada no seu iPhone."]
     ],
     "ru": [
-      ["{Бег.}|Шаг.|Повтор.", "От первой пробежки до 5 км: подсказки скажут, когда сменить темп."],
+      ["{Бег.}|Шаг.|Повтор.", "Чёткие подсказки, темп на виду и блокировка от случайных касаний."],
       ["Взгляните —|{без разблокировки.}", "Интервал и оставшееся время на экране блокировки и в Dynamic Island."],
       ["План|для каждого|{этапа.}", "Семь программ: от 30-секундных пробежек до 2-часовой длительной."],
       ["Не знаете,|с чего|{начать?}", "Ответьте на два вопроса, и Starting Line предложит программу."],
@@ -86,7 +86,7 @@
       ["Поделитесь|{пробежкой.}", "Результаты и маршрут на фото, созданном на вашем iPhone."]
     ],
     "tr": [
-      ["{Koş.}|Yürü.|Tekrarla.", "İlk koşudan 5K'ya, ne zaman geçeceğini söyleyen uyarılarla."],
+      ["{Koş.}|Yürü.|Tekrarla.", "Net uyarılar, bir bakışta tempo ve dokunma kilidi."],
       ["Bir bak,|{kilidi açmadan.}", "Aralık ve kalan süre Kilitli Ekran'da ve Dynamic Island'da."],
       ["Her seviye|için bir|{plan.}", "30 saniyelik koşulardan 2 saatlik uzun koşuya, yedi program."],
       ["Nereden|{başlamalı?}", "İki soruyu yanıtla, Starting Line sana bir program önersin."],

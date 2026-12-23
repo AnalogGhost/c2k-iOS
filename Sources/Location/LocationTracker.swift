@@ -27,17 +27,26 @@ final class LocationTracker: NSObject, CLLocationManagerDelegate {
     }
 
     func start() {
+        #if DEBUG
+        if ScreenshotSeed.simulatesRun { startSimulatedRun(); return }
+        #endif
         manager.allowsBackgroundLocationUpdates = true
         manager.pausesLocationUpdatesAutomatically = false
         manager.startUpdatingLocation()
     }
 
     func stop() {
+        #if DEBUG
+        simulatedRun?.invalidate(); simulatedRun = nil
+        #endif
         manager.stopUpdatingLocation()
         manager.allowsBackgroundLocationUpdates = false
     }
 
     func pause() {
+        #if DEBUG
+        simulatedRun?.invalidate(); simulatedRun = nil
+        #endif
         manager.stopUpdatingLocation()
     }
 
@@ -45,8 +54,34 @@ final class LocationTracker: NSObject, CLLocationManagerDelegate {
         // Drop the pre-pause fix so the first post-resume update doesn't compute a distance
         // delta spanning however far the user moved (or GPS drifted) while paused.
         lastLocation = nil
+        #if DEBUG
+        if ScreenshotSeed.simulatesRun { startSimulatedRun(); return }
+        #endif
         manager.startUpdatingLocation()
     }
+
+    #if DEBUG
+    private var simulatedRun: Timer?
+    private var simulatedLatitude = 51.5045
+
+    /// A jog north at about 6:25 per km, one fix every two seconds, through the same
+    /// `didUpdateLocations` path as a real run. Store screenshots only (see `ScreenshotSeed`).
+    private func startSimulatedRun() {
+        isAvailable = true
+        onAvailabilityChange?(true)
+        let speed = 2.6, interval = 2.0, metersPerDegree = 111_320.0
+        simulatedRun?.invalidate()
+        simulatedRun = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            let fix = CLLocation(coordinate: CLLocationCoordinate2D(latitude: self.simulatedLatitude, longitude: -0.1520),
+                                 altitude: 20, horizontalAccuracy: 4, verticalAccuracy: 4,
+                                 course: 0, speed: speed, timestamp: Date())
+            self.locationManager(self.manager, didUpdateLocations: [fix])
+            self.simulatedLatitude += speed * interval / metersPerDegree
+        }
+        simulatedRun?.fire()
+    }
+    #endif
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let location = locations.last else { return }

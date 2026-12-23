@@ -26,6 +26,11 @@ struct WorkoutView: View {
     @State private var programSummary: ProgramSummary?
     @State private var shareCard: (stats: ShareCardStats, route: [CGPoint])?
     @State private var locationManager = CLLocationManager()
+    #if DEBUG
+    private let simulatesRun = ScreenshotSeed.simulatesRun
+    #else
+    private let simulatesRun = false
+    #endif
 
     private var programName: String {
         Programs.byId(programId).localizedName
@@ -147,7 +152,7 @@ struct WorkoutView: View {
         }
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = prefs.keepScreenOn
-            if prefs.gpsEnabled {
+            if prefs.gpsEnabled && !simulatesRun {
                 locationManager.requestWhenInUseAuthorization()
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
