@@ -20,7 +20,7 @@ No login, account, or sample data is required. The app has no account system at 
 
 5. External services used
 
-None. The app makes no network requests and integrates no third-party SDKs, analytics, crash reporting, or ad networks. Voice coaching uses Apple's on-device AVSpeechSynthesizer. GPS distance/pace uses Apple's on-device CoreLocation. All workout history and settings are stored locally on-device; nothing is transmitted anywhere. This is documented in the app's Privacy Policy and reflected in its Privacy Manifest (no tracking, no collected data types).
+None. The app makes no network requests and integrates no third-party SDKs, analytics, crash reporting, or ad networks. Voice coaching uses Apple's on-device AVSpeechSynthesizer. GPS distance/pace uses Apple's on-device CoreLocation. All workout history and settings are stored locally on-device; nothing is transmitted anywhere. The optional Apple Health integration (section 8) writes to HealthKit on the device and sends nothing off it. This is documented in the app's Privacy Policy and reflected in its Privacy Manifest (no tracking, no collected data types).
 
 6. Regional differences
 
@@ -29,3 +29,9 @@ The app functions identically in every region. The only regional variation is la
 7. Regulated industry / protected material
 
 Not applicable. Starting Line is a general-fitness training app, not a medical or regulated-industry product, and contains no licensed or protected third-party material.
+
+8. Apple Health (new in 1.4.0)
+
+Optional and off by default. When the user turns on Settings > "Save runs to Apple Health", Starting Line asks for permission to write workouts and walking + running distance. It writes each run to Health when it ends, as a running workout with its time and distance (marked indoor for treadmill runs), and removes it from Health if the user deletes that run in the app. It requests no read access and reads nothing from Health. Health data stays on the device, and the app has no server.
+
+To test: open Settings, turn on "Save runs to Apple Health", allow access, then start any workout and finish or stop it. The run appears in the Health app under Browse > Activity > Workouts.
