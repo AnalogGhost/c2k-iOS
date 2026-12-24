@@ -18,16 +18,21 @@ Fonctionnalités :
 • Alertes sur l'Apple Watch — une notification à chaque changement d'intervalle, pour que votre montre vibre au poignet
 • Réglez l'intensité des vibrations et la langue
 • Minuteur d'entraînement en arrière-plan — continue même écran éteint
-• Commandes sur l'écran verrouillé — progression de l'intervalle et pause/reprise depuis l'écran verrouillé ou le Centre de contrôle
-• Suivi GPS (optionnel) — enregistre la distance et l'allure ; fonctionne aussi sans GPS
+• Écran verrouillé et Dynamic Island — l'intervalle et le temps restant d'un coup d'œil, avec pause/reprise depuis l'écran verrouillé ou le Centre de contrôle
+• Suivi GPS (optionnel) — enregistre la distance, avec une allure actuelle grande et stable ; fonctionne aussi sans GPS
 • Mode tapis de course — pour courir en intérieur sans GPS
 • Séances personnalisées — choisissez votre temps de course, de marche et le nombre de répétitions
 • Ignorez l'échauffement ou la récupération — dans les Réglages ou d'un simple appui pendant la séance
 • Passez d'un intervalle à l'autre — avancez, ou revenez en arrière pour refaire une course, pendant la séance
+• Verrouillage de la séance — maintenez le cadenas 3 secondes et aucun toucher accidentel ne saute un intervalle
+• Widget sur l'écran d'accueil — affiche votre prochaine séance et la lance
+• Rappels de course — les jours et à l'heure de votre choix
+• Vous ne savez pas par où commencer ? Répondez à deux questions et Starting Line vous propose un programme, puis la suite une fois terminé
 • Historique d'entraînement — journal des séances avec distance totale, temps, meilleure allure, course la plus longue et calories estimées
 • Suivi de la progression — se souvient des semaines et jours que vous avez complétés, avec option de réinitialisation
 • Un pas en arrière quand c'est dur — arrêtez deux fois la même séance avant la fin et Starting Line propose de refaire la semaine précédente
 • Sauvegarde — enregistrez votre historique et vos parcours dans un fichier, puis importez-le sur un nouveau téléphone
+• Santé (optionnel) — enregistrez vos courses avec leur durée et leur distance
 • Guide de course intégré — FAQ sur l'allure, l'équipement et le vocabulaire
 • Disponible en 8 langues — anglais, allemand, espagnol, français, galicien, portugais (Brésil), russe, turc
 • Fonctionne hors ligne — Starting Line ne se connecte jamais à internet

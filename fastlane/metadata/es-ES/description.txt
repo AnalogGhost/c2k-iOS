@@ -18,16 +18,21 @@ Características:
 • Avisos en el Apple Watch — una notificación en cada cambio de intervalo, para que el reloj vibre en tu muñeca
 • Ajusta la intensidad de vibración y el idioma
 • Temporizador en segundo plano — continúa funcionando con la pantalla apagada
-• Controles en la pantalla bloqueada — ver el progreso del intervalo y pausar/reanudar desde la pantalla bloqueada o el Centro de Control
-• Registro con GPS (opcional) — graba la distancia y ritmo; funciona igualmente sin GPS
+• Pantalla bloqueada y Dynamic Island — el intervalo y el tiempo restante de un vistazo, y pausar/reanudar desde la pantalla bloqueada o el Centro de Control
+• Registro con GPS (opcional) — graba la distancia, con un ritmo actual grande y estable; funciona igualmente sin GPS
 • Modo cinta de correr — para entrenar en interiores sin GPS
 • Entrenamientos personalizados — elige tu tiempo de carrera, de caminata y las repeticiones
 • Omite el calentamiento o el enfriamiento — en Ajustes o con un toque durante el entrenamiento
 • Muévete entre intervalos — avanza, o vuelve atrás para repetir una carrera, durante el entrenamiento
+• Bloqueo del entrenamiento — mantén pulsado el candado 3 segundos y ningún toque accidental saltará un intervalo
+• Widget en la pantalla de inicio — muestra tu próximo entrenamiento y lo inicia
+• Recordatorios para correr — los días y a la hora que elijas
+• ¿No sabes por dónde empezar? Responde dos preguntas y Starting Line te sugiere un programa, y qué hacer al terminarlo
 • Historial de entrenamientos — registro de sesiones con distancia total, tiempo, mejor ritmo, carrera más larga y calorías estimadas
 • Seguimiento de progreso — registra cuantos días y semanas has completado, con opción de reiniciar
 • Un paso atrás cuando cuesta — si dejas el mismo entrenamiento a medias dos veces, Starting Line te sugiere repetir la semana anterior
 • Copia de seguridad — guarda tu historial y tus rutas en un archivo e impórtalo en un móvil nuevo
+• Salud (opcional) — guarda tus carreras con su tiempo y distancia
 • Guía de carrera integrada — preguntas frecuentes sobre ritmo, equipo y terminología
 • Disponible en 8 idiomas — inglés, alemán, español, francés, gallego, portugués (Brasil), ruso, turco
 • Funciona sin conexión — Starting Line nunca se conecta a internet

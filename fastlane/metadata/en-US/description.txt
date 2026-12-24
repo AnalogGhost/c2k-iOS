@@ -18,16 +18,21 @@ Features:
 • Apple Watch alerts — a notification at each interval change, so your watch taps your wrist
 • Manual language selection, independent of your device language
 • Background workout timer — continues with the screen off
-• Lock screen controls — see interval progress and pause/resume from the lock screen or Control Center
-• GPS tracking (optional) — records distance and pace; works without GPS too
+• Lock Screen and Dynamic Island — the interval and time left at a glance, with pause/resume from the Lock Screen or Control Center
+• GPS tracking (optional) — records distance, with a large, steady current pace; works without GPS too
 • Treadmill mode — indoor runs without GPS
 • Custom workouts — set your own run time, walk time and repeats
 • Skip the warm-up or cool-down — in Settings, or with one tap during a workout
 • Move between intervals — skip ahead, or go back to repeat a run, during a workout
+• Workout lock — hold the lock for 3 seconds, and stray taps can't skip an interval
+• Home Screen widget — shows your next workout and starts it
+• Run reminders — on the days and at the time you choose
+• Not sure where to start? Answer two questions and Starting Line suggests a program, and what to run next when you finish one
 • Workout history — session log with total distance, time, best pace, longest run, and calorie estimates
 • Progress tracking — remembers which weeks and days you've completed, with the option to reset
 • Step back when it's tough — stop the same workout early twice and Starting Line suggests repeating the week before
 • Backup — save your workout history and routes to a file, and import it on a new phone
+• Apple Health (optional) — save your runs, with their time and distance
 • In-app running guide — FAQ covering pacing, gear, and terminology
 • Available in 8 languages — English, German, Spanish, French, Galician, Portuguese (Brazil), Russian, Turkish
 • Works offline — Starting Line never connects to the internet

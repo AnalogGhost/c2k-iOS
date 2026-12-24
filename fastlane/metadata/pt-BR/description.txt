@@ -18,16 +18,21 @@ Recursos:
 • Alertas no Apple Watch — uma notificação a cada troca de intervalo, para o relógio vibrar no seu pulso
 • Ajuste a intensidade da vibração e o idioma
 • Cronômetro de treino em segundo plano — continua com a tela desligada
-• Controles na tela bloqueada — veja o progresso do intervalo e pause/retome pela tela bloqueada ou pela Central de Controle
-• Rastreamento por GPS (opcional) — registra distância e ritmo; também funciona sem GPS
+• Tela Bloqueada e Dynamic Island — o intervalo e o tempo restante num relance, e pause/retome pela Tela Bloqueada ou pela Central de Controle
+• Rastreamento por GPS (opcional) — registra a distância, com um ritmo atual grande e estável; também funciona sem GPS
 • Modo esteira — para treinos internos sem GPS
 • Treinos personalizados — defina seu tempo de corrida, de caminhada e as repetições
 • Pule o aquecimento ou o desaquecimento — nas Configurações ou com um toque durante o treino
 • Navegue entre intervalos — avance, ou volte para repetir uma corrida, durante o treino
+• Bloqueio do treino — segure o cadeado por 3 segundos e nenhum toque acidental pula um intervalo
+• Widget na Tela de Início — mostra seu próximo treino e o inicia
+• Lembretes de corrida — nos dias e no horário que você escolher
+• Não sabe por onde começar? Responda duas perguntas e o Starting Line sugere um programa, e o que fazer depois de concluí-lo
 • Histórico de treinos — registro de sessões com distância total, tempo, melhor ritmo, corrida mais longa e calorias estimadas
 • Acompanhamento de progresso — lembra quais semanas e dias você já completou, com opção de redefinir
 • Um passo atrás quando está difícil — interrompa o mesmo treino cedo duas vezes e o Starting Line sugere repetir a semana anterior
 • Backup — salve seu histórico de treinos e rotas em um arquivo e importe em um celular novo
+• App Saúde (opcional) — salve suas corridas com tempo e distância
 • Guia de corrida integrado — perguntas frequentes sobre ritmo, equipamentos e terminologia
 • Disponível em 8 idiomas — inglês, alemão, espanhol, francês, galego, português (Brasil), russo, turco
 • Funciona offline — o Starting Line nunca se conecta à internet

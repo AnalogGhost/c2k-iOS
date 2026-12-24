@@ -18,16 +18,21 @@ Funktionen:
 • Hinweise auf der Apple Watch — bei jedem Intervallwechsel eine Benachrichtigung, sodass deine Uhr am Handgelenk vibriert
 • Vibrationsstärke und Sprache anpassen
 • Trainings-Timer im Hintergrund — läuft weiter, auch wenn der Bildschirm aus ist
-• Sperrbildschirm-Steuerung — Intervallfortschritt sehen und vom Sperrbildschirm oder Kontrollzentrum aus pausieren/fortsetzen
-• GPS-Tracking (optional) — zeichnet Distanz und Tempo auf; funktioniert auch ohne GPS
+• Sperrbildschirm und Dynamic Island — Intervall und Restzeit auf einen Blick, pausieren/fortsetzen vom Sperrbildschirm oder Kontrollzentrum aus
+• GPS-Tracking (optional) — zeichnet die Distanz auf, mit großem, ruhigem aktuellem Tempo; funktioniert auch ohne GPS
 • Laufbandmodus — für Läufe drinnen ohne GPS
 • Eigene Trainings — Laufzeit, Gehzeit und Wiederholungen selbst festlegen
 • Aufwärmen oder Abkühlen überspringen — in den Einstellungen oder mit einem Tipp während des Trainings
 • Zwischen Intervallen wechseln — während des Trainings vorspringen oder zurückgehen, um einen Lauf zu wiederholen
+• Bildschirmsperre im Training — Sperrtaste 3 Sekunden halten, dann überspringt keine versehentliche Berührung ein Intervall
+• Widget auf dem Home-Bildschirm — zeigt dein nächstes Training und startet es
+• Lauf-Erinnerungen — an den Tagen und zur Uhrzeit deiner Wahl
+• Unsicher, wo du anfangen sollst? Beantworte zwei Fragen und Starting Line schlägt ein Programm vor, und nach dem Abschluss das nächste
 • Trainingsverlauf — Sitzungsprotokoll mit Gesamtdistanz, -zeit, bestem Tempo, längstem Lauf und geschätztem Kalorienverbrauch
 • Fortschrittsverfolgung — merkt sich, welche Wochen und Tage du abgeschlossen hast, mit Zurücksetzen-Option
 • Schritt zurück, wenn es zu hart wird — brichst du dasselbe Training zweimal vorzeitig ab, schlägt Starting Line vor, die Woche davor zu wiederholen
 • Backup — Trainingsverlauf und Strecken in einer Datei sichern und auf einem neuen Handy importieren
+• Apple Health (optional) — speichere deine Läufe mit Zeit und Distanz
 • Integrierter Lauf-Ratgeber — FAQ zu Lauftempo, Ausrüstung und Fachbegriffen
 • Verfügbar in 8 Sprachen — Englisch, Deutsch, Spanisch, Französisch, Galicisch, brasilianisches Portugiesisch, Russisch, Türkisch
 • Funktioniert offline — Starting Line verbindet sich nie mit dem Internet

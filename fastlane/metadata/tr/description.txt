@@ -18,16 +18,21 @@ Programlar:
 • Apple Watch uyarıları — her aralık değişiminde bir bildirim, böylece saatiniz bileğinizde titreşir
 • Cihaz dilinden bağımsız, elle dil seçimi
 • Arka planda çalışan antrenman zamanlayıcısı — ekran kapalıyken çalışmaya devam eder
-• Kilit ekranı denetimleri — aralık ilerlemesini görün, kilit ekranından ya da Kontrol Merkezi'nden duraklatın/sürdürün
-• GPS takibi (isteğe bağlı) — mesafe ve tempoyu kaydeder; GPS olmadan da çalışır
+• Kilitli Ekran ve Dynamic Island — aralığı ve kalan süreyi bir bakışta görün, Kilitli Ekran'dan ya da Kontrol Merkezi'nden duraklatın/sürdürün
+• GPS takibi (isteğe bağlı) — mesafeyi kaydeder, büyük ve sakin anlık tempoyla; GPS olmadan da çalışır
 • Koşu bandı modu — GPS olmadan kapalı alan koşuları
 • Özel antrenmanlar — koşu süresini, yürüyüş süresini ve tekrar sayısını kendiniz belirleyin
 • Isınmayı veya soğumayı atlayın — Ayarlar'dan veya antrenman sırasında tek dokunuşla
 • Aralıklar arasında geçiş — antrenman sırasında ileri atlayın ya da bir koşuyu tekrarlamak için geri dönün
+• Antrenman kilidi — kilidi 3 saniye basılı tutun, yanlışlıkla dokunmak bir aralığı atlamasın
+• Ana Ekran widget'ı — sıradaki antrenmanınızı gösterir ve başlatır
+• Koşu hatırlatıcıları — seçtiğiniz günlerde ve saatte
+• Nereden başlayacağınızdan emin değil misiniz? İki soruyu yanıtlayın, Starting Line bir program önersin; bitirince de sıradakini
 • Antrenman geçmişi — toplam mesafe, süre, en iyi tempo, en uzun koşu ve kalori tahminlerini içeren oturum günlüğü
 • İlerleme takibi — tamamladığınız haftaları ve günleri hatırlar, sıfırlama seçeneği sunar
 • Zorlandığınızda bir adım geri — aynı antrenmanı iki kez erken bırakırsanız Starting Line bir önceki haftayı tekrarlamayı önerir
 • Yedekleme — antrenman geçmişinizi ve rotalarınızı bir dosyaya kaydedin, yeni bir telefona aktarın
+• Sağlık (isteğe bağlı) — koşularınızı süre ve mesafeleriyle kaydedin
 • Uygulama içi koşu rehberi — tempo, ekipman ve terimleri kapsayan SSS
 • 8 dilde — İngilizce, Almanca, İspanyolca, Fransızca, Galiçyaca, Portekizce (Brezilya), Rusça, Türkçe
 • Çevrimdışı çalışır — Starting Line internete hiç bağlanmaz
