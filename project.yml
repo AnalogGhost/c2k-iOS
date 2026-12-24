@@ -56,6 +56,11 @@ targets:
         NSHealthUpdateUsageDescription: >
           Starting Line saves each run you finish to Apple Health, with its time and
           distance, when you turn this on in Settings.
+        # App Store Connect requires this with the HealthKit capability, though Starting Line
+        # asks to read nothing, so iOS never shows it.
+        NSHealthShareUsageDescription: >
+          Starting Line doesn't read your health data. It only saves the runs you finish
+          to Apple Health, when you turn this on in Settings.
         ITSAppUsesNonExemptEncryption: false
         # The workout on the Lock Screen and in the Dynamic Island.
         NSSupportsLiveActivities: true
